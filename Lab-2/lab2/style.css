@@ -1,0 +1,11 @@
+@import url('1-hero/hero.css');
+@import url('2-partner/partner.css');
+@import url('3-services/services.css');
+@import url('4-our-process/our-process.css');
+@import url('5-article/article.css');
+@import url('6-footer/footer.css');
+
+.container {
+  display: flex;
+  flex-direction: column;
+}
