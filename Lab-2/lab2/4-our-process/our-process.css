@@ -1,3 +1,7 @@
 .our-process {
 display: grid;
+height: 664px;
+width: 100%;
+background-color: rgba(255, 0, 0, 0.2);
+border: 2px dashed #ff0000;
 }

@@ -5,7 +5,16 @@
 @import url('5-article/article.css');
 @import url('6-footer/footer.css');
 
+body {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  overflow-x: hidden;
+}
 .container {
   display: flex;
   flex-direction: column;
+  justify-content: center;
+  width: 1440px;
 }
