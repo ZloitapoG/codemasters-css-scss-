@@ -1,7 +1,17 @@
 .hero {
-display: grid;
+display: flex;
+justify-content: center;
 height: 852px;
 width: 100%;
-background-color: rgba(255, 0, 0, 0.2);
 border: 2px dashed #ff0000;
+background-image: url('./images/hero.png');
+}
+.hero__info {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 1170px;
+  height: 609px;
+  border: 2px dashed #ff0000;
+  margin-top: 40px;
 }
