@@ -1,10 +1,13 @@
 .hero {
-display: flex;
+display: inline-flex;
 justify-content: center;
 height: 852px;
-width: 100%;
-border: 2px dashed #ff0000;
+width: 1440px;
+
 background-image: url('./images/hero.png');
+ background-size: cover;
+ background-position: center;
+ background-repeat: no-repeat;
 }
 .hero__info {
   display: flex;
@@ -12,6 +15,97 @@ background-image: url('./images/hero.png');
   align-items: center;
   width: 1170px;
   height: 609px;
-  border: 2px dashed #ff0000;
   margin-top: 40px;
 }
+.hero__info__menu{
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 1170px;
+  height: 55px;
+}
+.hero__info__menu__name{
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 5px;
+  width: 189px;
+  height: 31px;
+  font-weight: 600;
+  font-size: 26px;
+  letter-spacing: 0.02em;
+  color: white;
+}
+.hero__info__menu__links{
+  display: flex;
+  justify-content: space-between;
+  width: 404px;
+  height: 19px;
+}
+.link{
+  font-weight: 400;
+  font-size: 16px;
+  color: white;
+  text-decoration: none; 
+}
+.hero__info__menu__button{
+  width: 140px;
+  height: 55px;
+  border-radius: 116px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(237, 255, 129, 0.4);
+  color: white;
+  font-weight: 600;
+  font-size: 16px;
+}
+.hero__info__header{
+  margin-top: 98px;
+  display: flex;
+  justify-content: space-between;
+  flex-direction: column;
+  align-items: center;
+  width: 810px;
+  height: 180px;
+}
+.hero__info__header__h2 {
+    font-weight: 500;
+    font-size: 36px;
+    color: white;
+    line-height: 43px;
+    opacity: 80%;
+    text-align: center;
+}
+.hero__info__header__h1 {
+    font-weight: 600;
+    font-size: 90px;
+    color: white;
+    text-align: center;
+    line-height: 100%;
+    width: 100%;
+    letter-spacing: 0.04em;
+    white-space: nowrap;
+}
+.hero__info__todo {
+    margin-top: 40px;
+    font-weight: 400;
+    font-size: 22px;
+    color: white;
+    line-height: 40px;
+    opacity: 60%;
+    text-align: center;
+}
+.hero__info__button-start {
+    font-weight: 600;
+    font-size: 20px;
+    box-shadow: 0px 4px 20px 0px rgba(0, 0, 0, 0.25);
+    color:white;
+    width: 243px;
+    height: 78px;
+    background: linear-gradient(328.68deg, #98AA28 13.03%, #D6FF7E 120.61%);
+    border: none;
+    border-image: linear-gradient(283.81deg, rgba(255, 255, 255, 0.69) 11.22%, rgba(255, 255, 255, 0.25) 89.57%);
+    border-radius: 192px;
+    letter-spacing: 2%;
+    margin-top: 65px;
+}
+
