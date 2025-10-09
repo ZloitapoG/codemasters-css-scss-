@@ -12,6 +12,7 @@ body {
   width: 100%;
   overflow-x: hidden;
   font-family: 'Rubik', sans-serif;
+  background-color: black;
 }
 .container {
   display: flex;

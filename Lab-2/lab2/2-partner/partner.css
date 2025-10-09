@@ -1,6 +1,7 @@
 .partner {
 display: flex;
 justify-content: center;
+align-items: center;
 height: 140px;
 background-color: rgba(246, 251, 249,1);
 gap: 120px

@@ -13,6 +13,7 @@ background-image: url('./images/hero.png');
   display: flex;
   flex-direction: column;
   align-items: center;
+  align-content: space-between;
   width: 1170px;
   height: 609px;
   margin-top: 40px;
@@ -60,11 +61,11 @@ background-image: url('./images/hero.png');
   cursor: pointer;
 }
 .hero__info__menu__button:active {
-    filter: brightness(0.9);
-    transform: translateY(1px);
+  filter: brightness(0.9);
+  transform: translateY(1px);
 }
 .hero__info__header{
-  margin-top: 98px;
+  margin-top: 102px;
   display: flex;
   justify-content: space-between;
   flex-direction: column;
@@ -91,7 +92,13 @@ background-image: url('./images/hero.png');
     white-space: nowrap;
 }
 .hero__info__todo {
-    margin-top: 40px;
+  margin-top: 30px;
+  display: flex;
+   justify-content: space-between;
+  flex-direction: column;
+  align-items: center;
+  max-width: 686px;
+  height: 230px;
     font-weight: 400;
     font-size: 22px;
     color: white;
@@ -111,7 +118,6 @@ background-image: url('./images/hero.png');
     border-image: linear-gradient(283.81deg, rgba(255, 255, 255, 0.69) 11.22%, rgba(255, 255, 255, 0.25) 89.57%);
     border-radius: 192px;
     letter-spacing: 2%;
-    margin-top: 65px;
     cursor: pointer;
 }
 .hero__info__button-start:active {
