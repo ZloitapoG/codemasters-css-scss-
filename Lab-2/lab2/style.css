@@ -8,16 +8,33 @@
 body {
   display: flex;
   justify-content: center;
-  align-items: center;
   width: 100%;
   overflow-x: hidden;
   font-family: 'Rubik', sans-serif;
   background-color: black;
+  min-height: 100vh;
 }
 .container {
   display: flex;
-  margin: auto;
   flex-direction: column;
-  justify-content: center;
-  width: 1440px;
+  align-items: center;
+  justify-content: flex-start;
+  margin: 0 auto;
+  width: 100%;
+  max-width: 1440px;
+}
+@media (max-width: 1440px){
+  .container{
+    width: 90%;
+  }
+}
+@media (max-width: 1024px){
+  .container{
+    width: 95%;
+  }
+}
+@media (max-width: 425px){
+  .container{
+    width: 100%;
+  }
 }

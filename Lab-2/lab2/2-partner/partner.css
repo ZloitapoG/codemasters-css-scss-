@@ -1,8 +1,33 @@
 .partner {
  display: flex;
- justify-content: center;
+ justify-content: space-around;
  align-items: center;
+ width: 100%;
  height: 140px;
  background-color: rgba(246, 251, 249,1);
- gap: 120px
+}
+.partner img {
+  max-width: clamp(30px, 15vw, 150px);
+  height: auto; 
+  object-fit: contain; 
+}
+@media (max-width: 1440px){
+ .partner{
+  height: 110px;
+ }
+}
+@media (max-width: 1024px){
+ .partner{
+  height: 90px;
+ }
+}
+@media (max-width: 768px){
+ .partner{
+  height: 70px;
+ }
+}
+@media (max-width: 425px){
+ .partner{
+  height: 50px;
+ }
 }
