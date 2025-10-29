@@ -2,17 +2,18 @@
  display: flex;
  flex-direction: column;
  align-items: center;
+ justify-content: center;
  min-height: 1378px;
  height: auto;
  width: 100%;
  background-color: rgba(255, 255, 255,1);
+  padding: 0 20px;
 }
 .services__container-1 {
  display: grid;
- height: 600px;
- width: 1170px;
- margin-left: 65px;
- margin-top: 110px;
+ min-height: 600px;
+ height: auto;
+ width: min(1170px, 90vw);
  grid-template-columns: 500px 250px 300px;
  column-gap:  75px;
  grid-template-rows: 240px 240px;
@@ -26,23 +27,44 @@
  display: flex;
  flex-direction: column;
  justify-content: space-between;
- max-height: 388px;
+ min-height: 388px;
+ height: auto;
 }
 .services__content_str {
  grid-area: B;
 }
+.services__content_str img {
+ max-width: clamp(20px, 10vw, 50px);
+ height: auto; 
+ object-fit: contain; 
+}
 .services__content_dev {
  grid-area: C;
+}
+.services__content_dev img {
+ max-width: clamp(20px, 10vw, 50px);
+ height: auto; 
+ object-fit: contain; 
 }
 .services__content_cre {
  grid-area: D;
 }
+.services__content_cre img {
+ max-width: clamp(20px, 10vw, 50px);
+ height: auto; 
+ object-fit: contain; 
+}
 .services__content_opt {
  grid-area: E;
 }
+.services__content_opt img {
+ max-width: clamp(20px, 10vw, 50px);
+ height: auto; 
+ object-fit: contain; 
+}
 .services__head {
  font-weight: 700;
- font-size: 42px;
+ font-size: clamp(26px, 6vw,42px);
  letter-spacing: 0.02em;
  color: rgba(37,61,50,1);
  line-height: 65px;
@@ -50,7 +72,7 @@
 .services__text {
  max-width: 424px;
  font-weight: 400;
- font-size: 22px;
+ font-size: clamp(18px, 5vw,22px);
  color: rgba(120, 132, 125, 1);
  line-height: 40px;
 }
@@ -64,13 +86,13 @@
  width: 150px;
  height: 28px;
  font-weight: 500;
- font-size: 24px;
+ font-size: clamp(12px, 5vw,24px);
  color: rgba(163, 185, 56, 1);
  text-decoration: underline; 
 }
 .content__head {
  margin-top: 40px;
- font-weight: 500;
+ font-weight: 600;
  font-size: 24px;
  color: rgba(37, 61, 50, 1);
 }
@@ -78,7 +100,7 @@
  margin-top: 25px;
  max-width: 228px;
  font-weight: 400;
- font-size: 18px;
+ font-size: clamp(14px, 5vw,18px);
  color: rgba(120, 132, 125, 1);
  line-height: 32px;
 }
@@ -88,7 +110,8 @@
 .services__container-2 {
  display: grid;
  width: auto;
- height: 368px;
+ min-height: 368px;
+ height: auto;
  margin-top: 120px;
  grid-template-columns: auto 488px;
  column-gap:  80px;
@@ -98,8 +121,9 @@
 }
 .services__strategy_start {
  grid-area: G;
- width: 488px;
- max-height: none;
+ max-width: 488px;
+ width: 100%;
+ height: 368px;
 }
 .services__pic{
  position: relative;
@@ -131,11 +155,11 @@
 .corp_cube{
  margin-left: -88%;
  margin-bottom: 5px;
- width: auto;
+ width: 25%;
 }
 .corp_pyramid {
  margin-left: 80%;
- width: auto;
+ width: 27%;
 }
 .screen {
  grid-area: pixel;
@@ -148,9 +172,12 @@
  align-self: center;
  width: auto;
  height: 59px;
- font-size: 50px;
+ font-size: clamp(25px, 7vw,50px);
  line-height: 100%;
  gap: 10px;
+}
+.name_services img{
+  width: clamp(20px, 8vw,60px);
 }
 .facebook {
  grid-area: pixel;
@@ -159,6 +186,7 @@
  margin-left: -65%;
  backdrop-filter: blur(5px) brightness(0.95);
  border-radius: 38%;
+ width: 16%;
 }
 .inst {
  grid-area: pixel;
@@ -169,24 +197,28 @@
  backdrop-filter: blur(5px) brightness(0.95);
  border-radius: 38%;
  rotate: -60deg;
+ width:  clamp(30px, 15vw,104px);
 }
 .vk {
  grid-area: pixel;
  align-self: center;
  margin-top: 20%;
  margin-left: 40%;
+ width: clamp(15px, 8vw,47px);
 }
 .t-ico {
  grid-area: pixel;
  align-self: center;
- margin-top: 22%;
+ margin-top: 25%;
  margin-left: -55%;
+width: 7.5%;
 }
 .bubble {
  position: absolute; 
  margin-bottom: -8%;
  margin-left: 10%;
  transform: translateX(-50%);
+ width: 11%;
 }
 .n-ico {
  position: absolute; 
@@ -195,4 +227,122 @@
  transform: translateX(-50%);
  backdrop-filter: blur(5px) brightness(0.95);
  border-radius: 38%;
+  width: 17%;
+}
+/*-------------------------------------------1440-----------------------------------*/
+@media (max-width: 1440px){
+  .services__container-1{
+     column-gap:  40px;
+  }
+  .services__container-2{
+    column-gap:  50px;
+  }
+}
+/*-------------------------------------------1300-----------------------------------*/
+@media (max-width: 1300px){
+.services__container-1 {
+ grid-template-columns: 1fr 1fr;
+ grid-template-rows: none;
+ column-gap:  50px;
+ row-gap:  50px;
+ grid-template-areas:
+  "A  A" 
+  "B  C"
+  "D  E";   
+  padding: 0 50px;
+}
+.services__text{
+  max-width: 1000px;
+}
+.services__strategy{
+  min-height: 250px;
+  height: auto;
+}
+.content__text{
+  max-width: 350px;
+}
+}
+/*-------------------------------------------1200-----------------------------------*/
+@media (max-width: 1200px){
+.services__container-2{
+  grid-template-columns: auto;
+  grid-template-rows: 1fr, 1fr;
+  row-gap: 90px;
+  grid-template-areas:
+   "F"
+   "G";
+}
+}
+/*-------------------------------------------1024-----------------------------------*/
+@media (max-width: 1024px){
+.services__head{
+  letter-spacing: 0.01em;
+  line-height: 55px;
+}
+  .content__text{
+    line-height:30px;
+  }
+  .services__text{
+    line-height: 30px;
+  }
+  .services__strategy{
+    padding: 0 15px;
+  }
+  .services__strategy_start{
+    justify-content: none;
+    gap:40px;
+  }
+}
+/*-------------------------------------------768-----------------------------------*/
+@media (max-width: 768px){
+   .services__container-1{
+     column-gap: 25px;
+     row-gap:  40px;
+     padding: 0 30px;
+   }
+    .services__container-2{
+     padding: 0 30px;
+   }
+  .services__head{
+     letter-spacing: 0em;
+     line-height: 40px;
+  }
+    .content__text{
+    line-height:25px;
+  }
+    .services__text{
+    line-height: 25px;
+  }
+  .content__head{
+    margin-top: 20px;
+  }
+    .services__strategy_start{
+    gap:30px;
+  }
+}
+/*-------------------------------------------425-----------------------------------*/
+@media (max-width: 425px){
+  .services__container-1{
+     column-gap: 25px;
+     row-gap:  40px;
+     padding: 0 15px;
+  }
+     .services__container-2{
+     padding: 0 15px;
+     row-gap: 40px;
+   }
+  .services__strategy{
+    margin-top: 30px;
+  }
+  .services__head{
+     letter-spacing: 0em;
+     line-height: 25px;
+  }
+     .content__text{
+    line-height:20px;
+  }
+      .services__strategy_start{
+    gap:10px;
+  }
+
 }

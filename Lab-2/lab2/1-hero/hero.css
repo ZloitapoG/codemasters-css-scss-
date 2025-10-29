@@ -36,12 +36,12 @@
 }
 .button {
  font-weight: 600;
- font-size: 20px;
+ font-size: clamp(12px, 4vw,20px);
  box-shadow: 0px 4px 20px 0px rgba(0, 0, 0, 0.25);
  color:white;
  width: 100%;
  max-width: 243px;
- height: clamp(38px, 8vh, 78px);
+ height: clamp(45px, 10vw, 78px);
  background: linear-gradient(328.68deg, #98AA28 13.03%, #D6FF7E 120.61%);
  border: none;
  border-image: linear-gradient(283.81deg, rgba(255, 255, 255, 0.69) 11.22%, rgba(255, 255, 255, 0.25) 89.57%);
