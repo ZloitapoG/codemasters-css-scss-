@@ -1,18 +1,20 @@
 .article {
  display: grid;
- height: 955px;
- align-items: center;
+ min-height: 955px;
+ height: auto;
+ place-items: center;
  width: 100%;
  background-color: rgba(255, 255, 255,1);
+ padding: 0 20px;
 }
 .article__container{
  display: grid;
- height: 775px;
- width: 1170px;
- margin-left: 135px;
- margin-top: 70px;
- grid-template-columns: 540px repeat(2, 1fr);
- column-gap:  40px;
+ min-height: 775px;
+ height: auto;
+ max-width: 1170px;
+ width: 100%;
+ grid-template-columns: minmax(300px, 540px) repeat(2, 1fr);
+ column-gap: 40px;
  grid-template-rows: 130px 585px;
  row-gap:  50px;
  grid-template-areas:
@@ -35,7 +37,8 @@
  width: 100%;
 }
 .content_readmore-seo {
- height: 476px;
+ min-height: 476px;
+ height: auto;
  width: 100%;
 }
 .content_title{
@@ -48,7 +51,7 @@
 }
 .article__content{
  font-weight: 400;
- font-size: 18px;
+ font-size: clamp(13px, 3vw, 18px);
  line-height: 30px;
  color:rgba(120, 132, 125, 1);
 }
@@ -60,20 +63,21 @@
 .article__content_date-content{
  line-height: 100%;
  letter-spacing: 2%;
- font-size: 14px;
+ font-size: clamp(10px, 3vw,14px);
  color: rgba(128, 131, 113, 1);
 }
 .readmore__head {
  font-weight: 700;
- font-size: 42px;
+ font-size: clamp(26px, 4vw, 42px);
  line-height: 65px;
  letter-spacing: 2%;
  color:rgba(37, 61, 50, 1);
  max-width: 488px;
 }
 .readmore__article-img {
- width: 100%;
- height: 343px;
+ max-width: clamp(240px, 50vw, 540px);
+  height: auto; 
+  object-fit: contain; 
 }
 .readmore__article-date{
  font-weight: 400;
@@ -84,19 +88,19 @@
 }
 .readmore__article-title{
  font-weight: 500;
- font-size: 26px;
+ font-size: clamp(12px, 3vw,26px);
  line-height: 36px;
  color:rgba(37, 61, 50, 1);
 }
 .readmore__article-button{
- width: 206px;
- height: 68px;
+ max-width: clamp(100px, 30vw,206px);
+ height: clamp(30px, 10vw,68px);
  border-radius: 116px;
  background: white;
  border: 1px solid rgba(163, 185, 56, 1);
  color: rgba(163, 185, 56, 1);
  font-weight: 600;
- font-size: 20px;
+ font-size: clamp(12px, 4vw, 20px);
  line-height: 100%;
  letter-spacing: 2%;
  cursor: pointer;
@@ -109,7 +113,7 @@
  background: none;
  border: none; 
  font-weight: 400;
- font-size: 24px;
+ font-size: clamp(14px,4vw,24px);
  line-height: 100%;
  letter-spacing: 2%;
  color: rgba(128, 131, 113, 1);
@@ -145,11 +149,95 @@
 }
 .content-head {
  font-weight: 500;
- font-size: 24px;
+ font-size: clamp(14px, 3vw,26px);
  line-height: 36px;
  color: rgba(37, 61, 50, 1);
 }
 .eye {
- width: 68px;
- height: 68px;
+ max-width: clamp(30px, 10vw,68px);
+}
+.content-img{
+ max-width: clamp(70px, 20vw, 270px);
+ object-fit: contain; 
+}
+/*-------------------------------------------1024-----------------------------------*/
+@media (max-width: 1024px){
+.article{
+ place-items: start;
+}
+.article__container{
+ grid-template-rows: 100px 550px;
+ column-gap: 20px;
+ row-gap: 25px;
+ margin-top: 30px;
+}
+.readmore__head{
+ line-height: 45px;
+ vertical-align: bottom;
+}
+.content_readmore{
+ justify-content: flex-start;
+ gap:20px;
+}
+.content_readmore-seo { 
+ min-height: 376px;
+ justify-content: flex-start;
+ gap:30px;
+}
+.content-head{
+line-height: normal;
+}
+}
+/*-------------------------------------------768-----------------------------------*/
+@media (max-width: 768px){
+.article__container{
+ grid-template-columns: 1fr 1fr;
+ column-gap: 15px;
+ grid-template-rows: auto 60px auto;
+ row-gap: 10px;
+ grid-template-areas:
+  "A  A"
+  "B  B" 
+  "C  D"; 
+}
+.article__content{
+ line-height: 25px;
+}
+.content_readmore-seo {
+ justify-content: space-between;
+ min-height: 330px;
+}
+.readmore__article-img{
+ display: block;
+ max-width: unset;
+ width: 90%;
+ align-self: center;
+}
+.readmore__article-title{
+ line-height: normal;
+ font-size: clamp(12px, 5vw, 26px);
+}
+.content{
+ justify-content: flex-start;
+ gap:15px;
+}
+.content_readmore{
+ justify-content: space-between;
+ gap: 20px;
+}
+.content-img{
+  max-width: clamp(70px, 35vw, 270px);
+}
+.eye{
+ margin-top: auto;
+}
+.content_title{
+ gap:50px;
+}
+}
+/*-------------------------------------------425-----------------------------------*/
+@media (max-width: 425px){
+.content_title{
+ justify-content: center;
+}
 }

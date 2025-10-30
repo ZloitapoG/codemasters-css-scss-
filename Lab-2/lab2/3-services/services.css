@@ -211,7 +211,7 @@
  align-self: center;
  margin-top: 25%;
  margin-left: -55%;
-width: 7.5%;
+ width: 7.5%;
 }
 .bubble {
  position: absolute; 
@@ -272,6 +272,9 @@ width: 7.5%;
    "F"
    "G";
 }
+  .services__container-1{
+    margin-top: 40px;
+  }
 }
 /*-------------------------------------------1024-----------------------------------*/
 @media (max-width: 1024px){
@@ -295,20 +298,20 @@ width: 7.5%;
 }
 /*-------------------------------------------768-----------------------------------*/
 @media (max-width: 768px){
-   .services__container-1{
-     column-gap: 25px;
-     row-gap:  40px;
-     padding: 0 30px;
-   }
-    .services__container-2{
-     padding: 0 30px;
-   }
-  .services__head{
-     letter-spacing: 0em;
-     line-height: 40px;
+  .services__container-1{
+   column-gap: 25px;
+   row-gap:  40px;
+   padding: 0 30px;
   }
-    .content__text{
-    line-height:25px;
+  .services__container-2{
+   padding: 0 30px;
+  }
+  .services__head{
+   letter-spacing: 0em;
+   line-height: 40px;
+  }
+   .content__text{
+   line-height:25px;
   }
     .services__text{
     line-height: 25px;
@@ -323,26 +326,28 @@ width: 7.5%;
 /*-------------------------------------------425-----------------------------------*/
 @media (max-width: 425px){
   .services__container-1{
-     column-gap: 25px;
-     row-gap:  40px;
-     padding: 0 15px;
+  column-gap: 25px;
+  row-gap:  40px;
+  padding: 0 15px;
+  margin-top: 20px;
   }
-     .services__container-2{
-     padding: 0 15px;
-     row-gap: 40px;
+  .services__container-2{
+   padding: 0 15px;
+   row-gap: 40px;
+   margin-top: 60px;
    }
   .services__strategy{
-    margin-top: 30px;
+   margin-top: 30px;
   }
   .services__head{
-     letter-spacing: 0em;
-     line-height: 25px;
+  letter-spacing: 0em;
+  line-height: 25px;
   }
-     .content__text{
-    line-height:20px;
+  .content__text{
+   line-height:20px;
   }
-      .services__strategy_start{
-    gap:10px;
+  .services__strategy_start{
+   gap:10px;
   }
 
 }
