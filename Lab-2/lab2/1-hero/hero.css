@@ -205,13 +205,13 @@
 /*-------------------------------------------768-----------------------------------*/
 @media (max-width: 768px) {
 .link{
-   font-size: 14px;
-  }
-.name{
+ font-size: 14px;
+ }
+ .name{
  width: 150px;
  font-size: 20px;
-}
-.hero__container_nav-links{
+ }
+ .hero__container_nav-links{
   flex-direction: column;
  }
  .hero__container_task{
@@ -227,23 +227,21 @@
  .hero{
   height: 450px;
  }
- .hero__container {
-  width: 90%;
- }
-   .hero__container_nav-links{
+  .hero__container_nav-links{
   flex-direction: column;
  }
-   .header__text{
-    width: 300px;
-  }
-  .header__text_digital {
-    flex-direction: column;
-    gap: 10px;
-    margin-top: 20px;
-  }
-  .hero__container_task{
-     line-height: 30px;
-  }
-  .button{max-width: 200px;}
-  
+  .header__text{
+  width: 300px;
+ }
+ .header__text_digital {
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 20px;
+ }
+ .hero__container_task{
+  line-height: 30px;
+ }
+ .button{
+  max-width: 200px;
+ } 
 }
