@@ -1,19 +1,19 @@
-@import url('1-hero/hero.css');
-@import url('2-partner/partner.css');
-@import url('3-services/services.css');
-@import url('4-our-process/our-process.css');
-@import url('5-article/article.css');
-@import url('6-footer/footer.css');
-
+@import '1-hero/hero.css';
+@import '2-partner/partner.css';
+@import '3-services/services.css';
+@import '4-our-process/our-process.css';
+@import '5-article/article.css';
+@import '6-footer/footer.css';
 body {
   display: flex;
   justify-content: center;
   width: 100%;
   overflow-x: hidden;
-  font-family: 'Rubik', sans-serif;
+  font-family: "Rubik", sans-serif;
   background-color: black;
   min-height: 100vh;
 }
+
 .container {
   display: flex;
   flex-direction: column;
@@ -23,18 +23,21 @@ body {
   width: 100%;
   max-width: 1440px;
 }
-@media (max-width: 1440px){
-  .container{
+
+@media (max-width: 1440px) {
+  .container {
     width: 90%;
   }
 }
-@media (max-width: 1024px){
-  .container{
+@media (max-width: 1024px) {
+  .container {
     width: 95%;
   }
 }
-@media (max-width: 425px){
-  .container{
+@media (max-width: 425px) {
+  .container {
     width: 100%;
   }
 }
+
+/*# sourceMappingURL=style.css.map */

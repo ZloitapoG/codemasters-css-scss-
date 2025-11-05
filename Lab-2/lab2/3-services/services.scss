@@ -1,0 +1,359 @@
+@mixin icon-styles {
+  img {
+   max-width: clamp(20px, 10vw, 50px);
+   height: auto; 
+   object-fit: contain; 
+  }
+}
+.services {
+ display: flex;
+ flex-direction: column;
+ align-items: center;
+ justify-content: center;
+ min-height: 1378px;
+ height: auto;
+ width: 100%;
+ background-color: rgba(255, 255, 255,1);
+ padding: 0 20px;
+
+ &__container-1{
+  display: grid;
+  min-height: 600px;
+  height: auto;
+  width: min(1170px, 90vw);
+  grid-template-columns: 500px 250px 300px;
+  column-gap:  75px;
+  grid-template-rows: 240px 240px;
+  row-gap:  50px;
+  grid-template-areas:
+   "A  B  C" 
+   "A  D  E"; 
+ }
+ &__container-2{
+  display: grid;
+  width: auto;
+  min-height: 368px;
+  height: auto;
+  margin-top: 120px;
+  grid-template-columns: auto 488px;
+  column-gap:  80px;
+  grid-template-rows: auto;
+  grid-template-areas:
+   "F G"; 
+ }
+ &__strategy{
+  grid-area: A;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 388px;
+  height: auto;
+
+  &_start{
+  grid-area: G;
+  max-width: 488px;
+  width: 100%;
+  height: 368px;
+  }
+ }
+ &__content{
+
+  &_str{
+   grid-area: B;
+   @include icon-styles;
+  }
+  &_dev{
+    grid-area: C;
+    @include icon-styles;
+  }
+  &_cre {
+    grid-area: D;
+    @include icon-styles;
+  }
+  &_opt {
+    grid-area: E;
+    @include icon-styles;
+  }
+ }
+
+ &__head{
+  font-weight: 700;
+  font-size: clamp(24px, 5vw,42px);
+  letter-spacing: 0.02em;
+  color: rgba(37,61,50,1);
+  line-height: 65px;
+ }
+
+ &__text {
+  max-width: 424px;
+  font-weight: 400;
+  font-size: clamp(18px, 5vw,22px);
+  color: rgba(120, 132, 125, 1);
+  line-height: 40px;
+
+    &_start{
+     max-width: 460px;
+    }
+ }
+
+ &__pic{
+  position: relative;
+  grid-area: F;
+  display: flex;
+  max-width: 708px;
+  align-items: flex-end;
+
+    &-img{
+     display: grid;
+     max-width: 615px;
+     grid-template-areas: 
+      "low",
+      "pixel";
+     justify-items: center;
+     align-items: end;
+    }
+ }
+}
+.content{
+  &__head {
+  margin-top: 40px;
+  font-weight: 600;
+  font-size: 24px;
+  color: rgba(37, 61, 50, 1);
+  }
+  &__text{
+  margin-top: 25px;
+  max-width: 228px;
+  font-weight: 400;
+  font-size: clamp(14px, 5vw,18px);
+  color: rgba(120, 132, 125, 1);
+  line-height: 32px;
+    &_dev {
+      max-width: 244px;
+    }
+  }
+}
+
+.corp {
+ grid-area: low;
+ width: 80%;
+  &_bottom {
+    width: 100%;
+  }
+  &_touch {
+   width: 16%;
+   margin-bottom: 2px;
+  }
+  &_cube {
+   margin-left: -88%;
+   margin-bottom: 5px;
+   width: 25%;
+  }
+  &_pyramid{
+   margin-left: 80%;
+   width: 27%;
+  }
+}
+.screen {
+ grid-area: pixel;
+ align-self: center;
+ width: 76%;
+ margin-top: -5px;
+}
+.facebook {
+ grid-area: pixel;
+ align-self: center;
+ margin-top: -50%;
+ margin-left: -65%;
+ backdrop-filter: blur(5px) brightness(0.95);
+ border-radius: 38%;
+ width: 16%;
+}
+.inst {
+ grid-area: pixel;
+ align-self: center;
+ max-width: 105px;
+ margin-top: -58%;
+ margin-left: 70%;
+ backdrop-filter: blur(5px) brightness(0.95);
+ border-radius: 38%;
+ rotate: -60deg;
+ width:  clamp(30px, 15vw,104px);
+}
+.vk {
+ grid-area: pixel;
+ align-self: center;
+ margin-top: 20%;
+ margin-left: 40%;
+ width: clamp(15px, 8vw,47px);
+}
+.t-ico {
+ grid-area: pixel;
+ align-self: center;
+ margin-top: 25%;
+ margin-left: -55%;
+ width: 7.5%;
+}
+.bubble {
+ position: absolute; 
+ margin-bottom: -8%;
+ margin-left: 10%;
+ transform: translateX(-50%);
+ width: 11%;
+}
+.n-ico {
+ position: absolute; 
+ margin-bottom: -33px;
+ margin-left: 92%;
+ transform: translateX(-50%);
+ backdrop-filter: blur(5px) brightness(0.95);
+ border-radius: 38%;
+ width: 17%;
+}
+/*-------------------------------------------1440-----------------------------------*/
+@media (max-width: 1440px){
+  .services{
+    &__container-1{
+      column-gap:  40px;
+    }
+    &__container-2{
+      column-gap:  50px;
+    }
+  }
+}
+/*-------------------------------------------1300-----------------------------------*/
+@media (max-width: 1300px){
+.services{
+  &__container-1{
+   grid-template-columns: 1fr 1fr;
+   grid-template-rows: none;
+   column-gap:  50px;
+   row-gap:  50px;
+   grid-template-areas:
+    "A  A" 
+    "B  C"
+    "D  E";   
+   padding: 0 50px;
+  }
+  &__text{
+    max-width: 1000px;
+  }
+  &__strategy{
+   min-height: 250px;
+   height: auto;
+  }
+}
+.content__text{
+ max-width: 350px;
+}
+}
+/*-------------------------------------------1200-----------------------------------*/
+@media (max-width: 1200px){
+.services{
+  &__container-1{
+   margin-top: 40px;
+  }
+  &__container-2{
+   grid-template-columns: auto;
+   grid-template-rows: 1fr, 1fr;
+   row-gap: 90px;
+   grid-template-areas:
+    "F"
+    "G";
+  }
+  &__strategy_start{
+   max-width: 800px;
+   gap: 20px;
+   padding-bottom: 40px;
+  }
+}
+}
+/*-------------------------------------------1024-----------------------------------*/
+@media (max-width: 1024px){
+.services{
+  &__head{
+   letter-spacing: 0.01em;
+   line-height: 55px;
+  }
+  &__text{
+   line-height: 30px;
+  }
+  &__strategy{
+   padding: 0 15px;
+
+   &_start{
+    justify-content: none;
+    gap:40px;
+   }
+  }
+ }
+ .content__text{
+  line-height:30px;
+ }
+}
+/*-------------------------------------------768-----------------------------------*/
+@media (max-width: 768px){
+ .services{
+  &__container-1{
+   column-gap: 25px;
+   row-gap:  40px;
+   padding: 0 30px;
+  }
+  &__container-2{
+   padding: 0 30px;
+  }
+  &__head{
+   letter-spacing: 0em;
+   line-height: 40px;
+  }
+  &__text{
+   line-height: 25px;
+  }
+  &__strategy_start{
+    gap:30px;
+  }
+ }
+ .content{
+  &__text{
+    line-height:25px;
+  }
+  &__head{
+   margin-top: 20px;
+  }
+ }
+ .name_services{
+  width: auto;
+  gap:10px;
+  font-size: clamp(20px, 6vw, 50px);
+ }
+}
+/*-------------------------------------------425-----------------------------------*/
+@media (max-width: 425px){
+  .services{
+   &__container-1{
+   column-gap: 25px;
+   row-gap:  40px;
+   padding: 0 15px;
+   margin-top: 20px;
+   }
+   &__container-2{
+    padding: 0 15px;
+    row-gap: 40px;
+    margin-top: 60px;
+   }
+   &__head{
+    letter-spacing: 0em;
+    line-height: 25px;
+   }
+   &__strategy{
+   margin-top: 30px;
+
+    &_start{
+     gap:10px;
+    }
+   }
+  }
+ .content__text{
+ line-height:20px;
+ }
+}
