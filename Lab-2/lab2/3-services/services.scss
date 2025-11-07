@@ -1,10 +1,12 @@
 @mixin icon-styles {
   img {
    max-width: clamp(20px, 10vw, 50px);
-   height: auto; 
-   object-fit: contain; 
+   height: auto;
+   object-fit: contain;
   }
 }
+// ❌ КРИТИЧНО! У БЭМ-блока .services есть внешняя геометрия (min-height, height)
+// Решение: перенеси в БЭМ-элемент (например main__services)
 .services {
  display: flex;
  flex-direction: column;

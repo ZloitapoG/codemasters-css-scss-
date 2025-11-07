@@ -1,3 +1,5 @@
+// ❌ КРИТИЧНО! У БЭМ-блока .article есть внешняя геометрия (min-height, height)
+// Решение: перенеси в БЭМ-элемент (например main__article)
 .article {
  display: grid;
  min-height: 955px;

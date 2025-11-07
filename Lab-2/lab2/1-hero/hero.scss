@@ -1,3 +1,8 @@
+// ❌ КРИТИЧНО! У БЭМ-блока hero есть внешняя геометрия (min-height, height)
+// Внешняя геометрия не допускается у БЭМ-блоков, только у БЭМ-элементов
+// Это критично, потому что если захочешь переиспользовать блок hero в другом месте,
+// то у него автоматически будут эти стили, и тебе придется их перезаписывать
+// Решение: перенеси min-height и height в БЭМ-элемент, например main__hero
 .hero {
  display: flex;
  justify-content: center;
@@ -75,6 +80,9 @@
  }
 }
 
+// ❌  .name - это БЭМ-блок
+// У него есть внешняя геометрия (width, height, gap). Это плохо для переиспользования
+// Решение: сделай его БЭМ-элементом, например .header__name или .services__name
 .name {
  display: flex;
  justify-content: space-between;
@@ -96,6 +104,9 @@
   line-height: 100%;
   gap: 10px;
 
+  // ❌ КРИТИЧНО! Обсуждали, что по БЭМу нельзя использовать "сложные" селекторы - только классы
+  // Здесь у тебя селектор "& img", то есть ".name_services img"
+  // Решение: создай отдельный класс, например .name__icon или .name_services__icon
   img {
    width: clamp(20px, 8vw,60px);
   }
@@ -148,7 +159,7 @@
  font-weight: 400;
  font-size: 16px;
  color: white;
- text-decoration: none; 
+ text-decoration: none;
 
  &_footer{
   font-weight: 400;
@@ -165,7 +176,7 @@
   font-weight: 500;
   font-size: clamp(12px, 5vw,24px);
   color: rgba(163, 185, 56, 1);
-  text-decoration: underline; 
+  text-decoration: underline;
  }
 }
 .header__text {
@@ -182,7 +193,7 @@
 
  &::before,&::after {
   content: '';
-  flex-grow: 1; 
+  flex-grow: 1;
   flex-shrink: 1;
   flex-basis: 0%;
   height: 1px;
@@ -247,10 +258,12 @@
     width: 50%;
     }
   }
- } 
+ }
  .header__text_digital{
   gap:40px;
  }
+ // ❌ КРИТИЧНО! Сложный селектор ".pyramid img". По БЭМу нельзя так делать
+ // Решение: добавь класс к img, например .pyramid__image
  .pyramid img{
   width: 50%;
   max-width: 200px;

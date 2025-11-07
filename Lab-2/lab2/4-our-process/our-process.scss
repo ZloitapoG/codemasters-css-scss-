@@ -1,3 +1,5 @@
+// ❌ КРИТИЧНО! У БЭМ-блока .our-process есть внешняя геометрия (min-height, height)
+// Решение: перенеси в БЭМ-элемент (например main__our-process)
 .our-process {
  display: grid;
  min-height: 664px;

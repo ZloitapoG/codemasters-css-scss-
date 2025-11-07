@@ -1,3 +1,9 @@
+// ❌  У БЭМ-блока .partner есть внешняя геометрия (height)
+// Если ты захочешь переиспользовать блок partner где-то еще, у тебя автоматом будет height 140px
+// А что если там высота должна быть 220px? Тебе придется заморачиваться со стилями и каскадами, чтобы перезаписать это значение
+// Именно поэтому мы и не задаем БЭМ-блоку внешнюю геометрию, чтобы блок был обособленным и встраивался куда угодно
+// Решение: убери height отсюда, и перенеси в БЭМ-элемент (например main__partner)
+// Ниже то же самое
 .partner {
  display: flex;
  justify-content: space-around;
@@ -6,10 +12,12 @@
  height: 140px;
  background-color: rgba(246, 251, 249,1);
 }
+// ❌Сложный селектор ".partner img". По БЭМу нельзя так делать
+// Решение: добавь класс к img, например .partner__logo
 .partner img {
   max-width: clamp(30px, 15vw, 150px);
-  height: auto; 
-  object-fit: contain; 
+  height: auto;
+  object-fit: contain;
 }
 @media (max-width: 1440px){
  .partner{
