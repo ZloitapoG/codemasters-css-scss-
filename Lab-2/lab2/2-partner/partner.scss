@@ -8,17 +8,17 @@
  display: flex;
  justify-content: space-around;
  align-items: center;
- width: 100%;
- height: 140px;
+ height: inherit;
  background-color: rgba(246, 251, 249,1);
-}
 // ❌Сложный селектор ".partner img". По БЭМу нельзя так делать
 // Решение: добавь класс к img, например .partner__logo
-.partner img {
+ &__brand-logo{
   max-width: clamp(30px, 15vw, 150px);
   height: auto;
   object-fit: contain;
+ }
 }
+
 @media (max-width: 1440px){
  .partner{
   height: 110px;

@@ -6,15 +6,12 @@
 .hero {
  display: flex;
  justify-content: center;
- min-height: 852px;
- height: auto;
- width: 100%;
- margin: 0 auto;
- background-image: url('./images/hero.svg');
+ height: 100%;
+ min-height: inherit;
+ background-image: url('./1-hero/images/hero.svg');
  background-size: cover;
  position: relative;
  overflow: hidden;
- padding: 0 20px;
 
  &__container{
   display: flex;
@@ -24,6 +21,7 @@
   width: 100%;
   max-width: clamp(425px, 90vw, 1170px);
   height: 609px;
+  padding: 0 20px;
 
   &_content {
    margin-top: 40px;
@@ -64,10 +62,21 @@
   text-align: center;
   color:white;
  }
-
  }
-}
-.pyramid {
+&__name{
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-weight: 600;
+  font-size: 26px;
+  letter-spacing: 0.02em;
+  color: white;
+  gap: 5px;
+  width: 189px;
+  min-height: 31px;
+ }
+
+ &__pyramid {
  width: 100%;
  max-width: 415px;
  position: absolute;
@@ -79,54 +88,7 @@
   bottom: -2%;
  }
 }
-
-// ❌  .name - это БЭМ-блок
-// У него есть внешняя геометрия (width, height, gap). Это плохо для переиспользования
-// Решение: сделай его БЭМ-элементом, например .header__name или .services__name
-.name {
- display: flex;
- justify-content: space-between;
- align-items: center;
- gap: 5px;
- width: 189px;
- min-height: 31px;
- font-weight: 600;
- font-size: 26px;
- letter-spacing: 0.02em;
- color: white;
-
- &_services {
-  grid-area: pixel;
-  align-self: center;
-  width: auto;
-  height: 59px;
-  font-size: clamp(25px, 7vw,50px);
-  line-height: 100%;
-  gap: 10px;
-
-  // ❌ КРИТИЧНО! Обсуждали, что по БЭМу нельзя использовать "сложные" селекторы - только классы
-  // Здесь у тебя селектор "& img", то есть ".name_services img"
-  // Решение: создай отдельный класс, например .name__icon или .name_services__icon
-  img {
-   width: clamp(20px, 8vw,60px);
-  }
- }
- &_footer{
-   gap: 10px;
-   line-height: 100%;
-   font-size: clamp(26px, 4vw,32px);
-   height: 42px;
-   align-self: flex-start;
-
-   &-nav{
-    color:#253D32;
-    font-size: 26px;
-    font-weight: 700;
-    width: 188px;
-   }
- }
-}
-.button {
+&__button{
  font-weight: 600;
  font-size: clamp(12px, 4vw,20px);
  box-shadow: 0px 4px 20px 0px rgba(0, 0, 0, 0.25);
@@ -155,6 +117,25 @@
   font-size: 16px;
  }
 }
+}
+// ❌ .name - это БЭМ-блок
+// У него есть внешняя геометрия (width, height, gap). Это плохо для переиспользования
+// Решение: сделай его БЭМ-элементом, например .header__name или .services__name
+//.name {
+//&_services {
+// ❌ КРИТИЧНО! Обсуждали, что по БЭМу нельзя использовать "сложные" селекторы - только классы
+// Здесь у тебя селектор "& img", то есть ".name_services img"
+// Решение: создай отдельный класс, например .name__icon или .name_services__icon
+//&__markething-logo {
+// width: clamp(20px, 8vw,60px);
+//}
+//}
+// &_footer{
+//   &-nav{
+//   }
+// }
+//}
+
 .link{
  font-weight: 400;
  font-size: 16px;
@@ -228,7 +209,7 @@
   left: 0;
   width: 100%;
   height: 10px;
-  background-image: url('./images/courly.svg');
+  background-image: url('./1-hero/images/courly.svg');
  }
 }
 /*-------------------------------------------1440-----------------------------------*/
@@ -264,7 +245,7 @@
  }
  // ❌ КРИТИЧНО! Сложный селектор ".pyramid img". По БЭМу нельзя так делать
  // Решение: добавь класс к img, например .pyramid__image
- .pyramid img{
+ .pyramid__image{
   width: 50%;
   max-width: 200px;
  }

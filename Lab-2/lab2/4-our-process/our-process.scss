@@ -2,10 +2,8 @@
 // Решение: перенеси в БЭМ-элемент (например main__our-process)
 .our-process {
  display: grid;
- min-height: 664px;
- height: auto;
- width: 100%;
  align-items: center;
+ height: inherit;
  justify-items: center;
  background-color: rgba(246, 251, 249,1);
  

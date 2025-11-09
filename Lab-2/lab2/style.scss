@@ -4,14 +4,13 @@
 @import '4-our-process/our-process';
 @import '5-article/article';
 @import '6-footer/footer';
-
 body {
   display: flex;
   justify-content: center;
   width: 100%;
   overflow-x: hidden;
   font-family: 'Rubik', sans-serif;
-  background-color: black;
+  //background-color: black;
   min-height: 100vh;
 }
 .container {
@@ -22,7 +21,41 @@ body {
   margin: 0 auto;
   width: 100%;
   max-width: 1440px;
+
+  &__hero{
+   width: 100%;   
+   min-height: 852px;     
+   margin: 0 auto; 
+  }
+  &__partner{
+   width: 100%;
+   height: 140px;
+  }
+  &__services{
+   min-height: 1378px;
+   height: auto;
+   width: 100%;
+   padding: 0 20px;
+  }
+  &__our-process{
+   height: 664px;
+   width: 100%;
+  }
+  &__article{
+   min-height: 955px;
+   height: auto;
+   width: 100%;
+   padding: 0 20px;
+  }
+  &__footer{
+   min-height: 1114px;
+   height: auto;
+   width: 100%;
+   padding-left: 30px;
+   padding-right: 20px;
+  }
 }
+
 @media (max-width: 1440px){
   .container{
     width: 90%;

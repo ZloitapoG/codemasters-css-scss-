@@ -1,15 +1,12 @@
 .hero {
   display: flex;
   justify-content: center;
-  min-height: 852px;
-  height: auto;
-  width: 100%;
-  margin: 0 auto;
-  background-image: url("./images/hero.svg");
+  height: 100%;
+  min-height: inherit;
+  background-image: url("./1-hero/images/hero.svg");
   background-size: cover;
   position: relative;
   overflow: hidden;
-  padding: 0 20px;
 }
 .hero__container {
   display: flex;
@@ -19,6 +16,7 @@
   width: 100%;
   max-width: clamp(425px, 90vw, 1170px);
   height: 609px;
+  padding: 0 20px;
 }
 .hero__container_content {
   margin-top: 40px;
@@ -57,59 +55,31 @@
   text-align: center;
   color: white;
 }
-
-.pyramid {
+.hero__name {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-weight: 600;
+  font-size: 26px;
+  letter-spacing: 0.02em;
+  color: white;
+  gap: 5px;
+  width: 189px;
+  min-height: 31px;
+}
+.hero__pyramid {
   width: 100%;
   max-width: 415px;
   position: absolute;
   left: 0%;
   bottom: -2%;
 }
-.pyramid-small {
+.hero__pyramid-small {
   position: absolute;
   right: 0%;
   bottom: -2%;
 }
-
-.name {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 5px;
-  width: 189px;
-  min-height: 31px;
-  font-weight: 600;
-  font-size: 26px;
-  letter-spacing: 0.02em;
-  color: white;
-}
-.name_services {
-  grid-area: pixel;
-  align-self: center;
-  width: auto;
-  height: 59px;
-  font-size: clamp(25px, 7vw, 50px);
-  line-height: 100%;
-  gap: 10px;
-}
-.name_services img {
-  width: clamp(20px, 8vw, 60px);
-}
-.name_footer {
-  gap: 10px;
-  line-height: 100%;
-  font-size: clamp(26px, 4vw, 32px);
-  height: 42px;
-  align-self: flex-start;
-}
-.name_footer-nav {
-  color: #253D32;
-  font-size: 26px;
-  font-weight: 700;
-  width: 188px;
-}
-
-.button {
+.hero__button {
   font-weight: 600;
   font-size: clamp(12px, 4vw, 20px);
   box-shadow: 0px 4px 20px 0px rgba(0, 0, 0, 0.25);
@@ -124,11 +94,11 @@
   letter-spacing: 2%;
   cursor: pointer;
 }
-.button:active {
+.hero__button:active {
   filter: brightness(0.9);
   transform: translateY(1px);
 }
-.button_free-trial {
+.hero__button_free-trial {
   width: 140px;
   height: 55px;
   border-radius: 116px;
@@ -208,7 +178,7 @@
   left: 0;
   width: 100%;
   height: 10px;
-  background-image: url("./images/courly.svg");
+  background-image: url("./1-hero/images/courly.svg");
 }
 
 /*-------------------------------------------1440-----------------------------------*/
@@ -240,7 +210,7 @@
   .header__text_digital {
     gap: 40px;
   }
-  .pyramid img {
+  .pyramid__image {
     width: 50%;
     max-width: 200px;
   }

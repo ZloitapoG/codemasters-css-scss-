@@ -1,11 +1,8 @@
 .article {
   display: grid;
-  min-height: 955px;
-  height: auto;
   place-items: center;
-  width: 100%;
+  height: inherit;
   background-color: rgb(255, 255, 255);
-  padding: 0 20px;
 }
 .article__container {
   display: grid;
@@ -13,6 +10,7 @@
   height: auto;
   max-width: 1170px;
   width: 100%;
+  margin-top: 120px;
   grid-template-columns: minmax(300px, 540px) repeat(2, 1fr);
   column-gap: 40px;
   grid-template-rows: 130px 585px;

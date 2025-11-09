@@ -2,18 +2,15 @@
   display: grid;
   align-items: center;
   justify-content: center;
-  min-height: 1114px;
-  height: auto;
-  width: 100%;
+  height: inherit;
   background-color: rgb(255, 255, 255);
-  padding-left: 30px;
-  padding-right: 20px;
 }
 .footer__container {
   display: flex;
   flex-direction: column;
   min-height: 988px;
   height: auto;
+  margin-top: 40px;
   align-items: center;
   max-width: 1170px;
 }
@@ -54,7 +51,7 @@
 }
 .footer__nav_footer {
   grid-area: none;
-  margin-top: 5%;
+  margin-top: 2%;
   align-items: center;
   width: 100%;
   height: 64px;
@@ -95,10 +92,6 @@
   min-height: 542px;
   height: auto;
 }
-.footer-img img {
-  grid-area: 1/1;
-  width: 100%;
-}
 .footer-img__sub {
   display: flex;
   justify-content: space-between;
@@ -124,9 +117,11 @@
   height: auto;
   gap: 20px;
 }
-.footer-img-background {
+.footer-img__background {
   background: linear-gradient(149.33deg, #395C4D 0.87%, #132D1F 94.27%);
   opacity: 0.2em;
+  grid-area: 1/1;
+  width: 100%;
 }
 .footer-img-pyramid {
   display: block;
@@ -167,6 +162,7 @@
 }
 .footer-line {
   border: 1px solid rgba(20, 24, 62, 0.1490196078);
+  margin-top: 60px;
   width: 100%;
 }
 .footer-txt {
@@ -174,6 +170,48 @@
   font-size: 16px;
   line-height: 34px;
   color: #78847D;
+}
+.footer__name {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: white;
+  width: 189px;
+  min-height: 31px;
+  gap: 10px;
+  font-size: clamp(26px, 4vw, 32px);
+  height: 42px;
+  align-self: flex-start;
+}
+.footer__name-nav {
+  color: #253D32;
+  font-size: 26px;
+  font-weight: 700;
+  width: 188px;
+}
+.footer__name-logo {
+  width: clamp(30px, 7vw, 42px);
+}
+.footer__button {
+  font-weight: 600;
+  font-size: clamp(12px, 4vw, 20px);
+  box-shadow: 0px 4px 20px 0px rgba(0, 0, 0, 0.25);
+  color: white;
+  width: 100%;
+  max-width: clamp(150px, 40vw, 243px);
+  height: clamp(45px, 10vw, 78px);
+  background: linear-gradient(328.68deg, #98AA28 13.03%, #D6FF7E 120.61%);
+  border: none;
+  border-image: linear-gradient(283.81deg, rgba(255, 255, 255, 0.69) 11.22%, rgba(255, 255, 255, 0.25) 89.57%);
+  border-radius: 192px;
+  letter-spacing: 2%;
+  cursor: pointer;
+}
+.footer__button:active {
+  filter: brightness(0.9);
+  transform: translateY(1px);
 }
 
 /*-------------------------------------------1440-----------------------------------*/

@@ -57,12 +57,12 @@
 ```
 
 **Затронутые блоки:**
-- `.hero` (hero.scss:9-10)
-- `.partner` (partner.scss:6)
-- `.services` (services.scss:13-14)
-- `.our-process` (our-process.scss:3-4)
-- `.article` (article.scss:3-4)
-- `.footer` (footer.scss:5-6)
+- //`.hero` (hero.scss:9-10)
+- // `.partner` (partner.scss:6)
+- //`.services` (services.scss:13-14)
+- //`.our-process` (our-process.scss:3-4)
+- //`.article` (article.scss:3-4)
+- //`.footer` (footer.scss:5-6)
 - `.name` (hero.scss:83-96) - это отдельный блок с внешней геометрией
 - `.button` (hero.scss:123-125) - то же самое
 - `.pyramid` (hero.scss:65-76) - то же самое
@@ -116,81 +116,81 @@
 - `footer.scss:104` - `.footer-img img`
 - `services.scss:2` - `img` в миксине
 
----
+-
 
-## 3. Отсутствие alt у изображений
+//## 3. Отсутствие alt у изображений
 
-Очень много изображений без атрибута alt. Это плохо как для доступности (accessibility), так и для SEO.
+//Очень много изображений без атрибута alt. Это плохо как для доступности (accessibility), так и для SEO.
 
-**Примеры в index.html:**
-- Строка 47: `<img src="./1-hero/images/pyramid.svg" />` - нет alt
-- Строка 59: `<img src="./1-hero/images/pyramid_small.svg" />` - нет alt
-- Строка 67: `<img src="./1-hero/images/logo30.svg" />` - нет alt
-- И много других мест...
+//**Примеры в index.html:**
+//- Строка 47: `<img src="./1-hero/images/pyramid.svg" />` - нет alt
+//- Строка 59: `<img src="./1-hero/images/pyramid_small.svg" />` - нет alt
+//- Строка 67: `<img src="./1-hero/images/logo30.svg" />` - нет alt
+//- И много других мест...
 
-**Решение:**
+//**Решение:**
 
-Добавь alt ко всем изображениям:
-- Для декоративных элементов используй пустой alt: `alt=""`
-- Для логотипов: `alt="Markethink logo"`
-- Для иконок: `alt="Content Strategy icon"` и т.д.
-
----
-
-## 4. Неправильный путь к файлу
-
-В index.html на строке 372 есть путь без `./` в начале:
-
-```html
-<!-- ❌ НЕПРАВИЛЬНО -->
-<img src="6-footer/images/logo-dark.svg" />
-
-<!-- ✅ ПРАВИЛЬНО -->
-<img src="./6-footer/images/logo-dark.svg" />
-```
-
-Это может привести к тому, что изображение не загрузится.
+//Добавь alt ко всем изображениям:
+//- Для декоративных элементов используй пустой alt: `alt=""`
+//- Для логотипов: `alt="Markethink logo"`
+//- Для иконок: `alt="Content Strategy icon"` и т.д.
 
 ---
 
-# 🟡 РЕКОМЕНДАЦИИ
+//## 4. Неправильный путь к файлу
 
-## 1. Пробелы в названиях файлов
+//В index.html на строке 372 есть путь без `./` в начале:
 
-В файле index.html на строке 121 есть файл с пробелами в названии:
+/```html
+//<!-- ❌ НЕПРАВИЛЬНО -->
+//<img src="6-footer/images/logo-dark.svg" />
+//
+//<!-- ✅ ПРАВИЛЬНО -->
+//<img src="./6-footer/images/logo-dark.svg" />
+//```
 
-```html
-<img src="./3-services/images/content/Arrow - Right.svg" />
-```
-
-Лучше переименовать в `arrow-right.svg` (kebab-case).
-
----
-
-## 2. Использование value вместо placeholder
-
-В index.html на строке 356 используется value для отображения текста-заглушки:
-
-```html
-<!-- ❌ НЕПРАВИЛЬНО -->
-<input type="text" value="Your email" class="footer-img-input" />
-
-<!-- ✅ ПРАВИЛЬНО -->
-<input type="text" placeholder="Your email" class="footer-img-input" />
-```
-
-Это плохо, потому что пользователю придется удалять этот текст перед вводом своего email.
+//Это может привести к тому, что изображение не загрузится.
 
 ---
 
-## 3. Пустой тег img
+//# 🟡 РЕКОМЕНДАЦИИ
 
-В index.html на строке 67 есть пустой тег `<img />`:
+//## 1. Пробелы в названиях файлов
 
-```html
-<img src="./1-hero/images/logo30.svg" /><img />
-```
----
+//В файле index.html на строке 121 есть файл с пробелами в названии:
+
+//```html
+//<img src="./3-services/images/content/Arrow - Right.svg" />
+//```
+
+//Лучше переименовать в `arrow-right.svg` (kebab-case).
+
+//---
+
+//## 2. Использование value вместо placeholder
+
+//В index.html на строке 356 используется value для отображения текста-заглушки:
+
+//```html
+//<!-- ❌ НЕПРАВИЛЬНО -->
+//<input type="text" value="Your email" class="footer-img-input" />
+//
+//<!-- ✅ ПРАВИЛЬНО -->
+//<input type="text" placeholder="Your email" class="footer-img-input" />/
+//```
+
+//Это плохо, потому что пользователю придется удалять этот текст перед вводом своего email.
+//
+//---
+//
+//## 3. Пустой тег img
+//
+//В index.html на строке 67 есть пустой тег `<img />`:
+//
+//```html
+//<img src="./1-hero/images/logo30.svg" /><img />
+//```
+//---
 
 ## 4. FontAwesome вместо SVG
 
@@ -200,6 +200,7 @@
 - Иконки социальных сетей (Facebook, Twitter, Instagram)
 - Стрелки (Arrow - Right.svg)
 - Геометрические фигуры можно оставить как SVG
+![alt text](image.png) - либо я что то не то делаю, но иконки не такие как в макете...
 
 ---
 
