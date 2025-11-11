@@ -1,0 +1,55 @@
+body {
+ display: flex;
+ font-family: 'Fira Code', monospace;
+ background-color: rgba(243, 240, 41, 0.603);
+ min-height: 100vh;
+ padding: 0 20px;
+}
+.container {
+ display:flex;
+ align-items: center;
+ margin: 0 auto;
+ width: 100%;
+ max-width: clamp(700px, 80vw, 1200px);  
+}
+.container__quiz{
+ width: 100%;
+ min-height: 700px;
+ margin: 0 auto;
+}
+.container__quiz-background {
+ display: flex;
+ justify-content: center;
+ align-items: center;
+ height: 100%;
+ min-height: inherit;
+ background-image: url(../image/background.png);
+ background-size: cover;
+ background-position: center;
+ background-repeat: no-repeat;
+ border-radius: 15px;
+ box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+.beehive{
+  display: grid;
+  height: auto;
+  width: min(970px, 90vw);
+  grid-template-columns: 1fr 1fr;
+  column-gap:  15px;
+  row-gap:  10px;
+  grid-template-areas:
+   "A  A " 
+   "B  C "; 
+ }
+ .beehive__message{
+  grid-area: A;
+  border: 1px solid blue;
+ }
+ .beehive__bee{ 
+  grid-area: B;
+  border: 1px solid rgb(16, 231, 9);
+ }
+ .beehive__quiz{
+  grid-area: C;
+  border: 1px solid rgb(233, 14, 167);
+ }
