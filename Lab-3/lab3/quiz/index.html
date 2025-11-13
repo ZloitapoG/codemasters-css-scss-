@@ -1,33 +1,54 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport"
-        content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
-    <meta http-equiv="X-UA-Compatible" content="ie=edge">
-    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0"
+    />
+    <meta http-equiv="X-UA-Compatible" content="ie=edge" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
     <link rel="stylesheet" href="./reset.css" />
-    <link rel="icon" href="../image/favicon-quiz.svg">
+    <link rel="icon" href="../image/favicon-quiz.svg" />
     <link rel="stylesheet" href="./style.css" />
     <title>Quiz JS</title>
-</head>
-<body>
- <div class="container">
-  <div class="container__quiz">
-   <main class="container__quiz-background">
-    <div class="beehive">
-        <div class="beehive__message">
-            <img src="../image/message.svg" alt="">
-        </div>
-        <div class="beehive__bee">
-            <img src="../image/bee.svg" alt="quiz-mascot">
-        </div>  
-        <div class="beehive__quiz">
-            
-        </div>
-    </div> 
-   </main>
-  </div>
- </div>
-</body>
+  </head>
+  <body>
+    <div class="container">
+      <div class="container__quiz">
+        <main class="container__quiz-background">
+          <div class="beehive">
+            <div class="beehive__message">
+              <div class="beehive__message-img">
+                <div class="message">Не правильно! Не правильно! Не правильно!  </div>
+              </div>
+            </div>
+            <div class="beehive__bee">
+              <img
+                src="../image/bee.svg"
+                class="beehive__bee-img"
+                alt="quiz-mascot"
+              />
+            </div>
+            <div class="beehive__quiz">
+              <div class="beehive__quiz-window">
+                <h1 class="head">Quiz JavaScript</h1>
+                <h2 class="question"> <span>1. </span>Сколько будет 2 + 2 ?(170)</h2>
+                <div class="variants__container">
+                 <button type="button" class="button button__D">55555555555</button>
+                 <button type="button" class="button button__E">33333333333</button>                
+                 <button type="button" class="button button__F">44444444444</button>
+                 <button type="button" class="button button__G">00000000000</button>
+                </div>                
+                <button type="button" class="button button_next" >Дальше</button>
+              </div>
+            </div>
+          </div>
+        </main>
+      </div>
+    </div>
+  </body>
 </html>
