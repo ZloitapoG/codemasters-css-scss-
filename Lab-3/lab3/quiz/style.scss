@@ -79,24 +79,28 @@ body {
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: space-between;
       width: 90%;
       height: 350px;
       border-radius: 15px;
       background-color: rgb(243, 233, 233);
       padding: 10px 0;
+         &_start{
+            justify-content: space-between;
+            background-color: aqua;
+         }
      }
    }
  }
 
  .message{
   text-align: center;
-  font-size: 22px;
+  font-size: 18px;
   letter-spacing: -2.5px;
   max-height: 100px;
   max-width: 200px;
   padding: 0 20px;
   margin-bottom: 50px;
+  margin-right: 10%;
  }
 
  .head{
