@@ -15,7 +15,7 @@
     <link rel="icon" href="../image/favicon-quiz.svg" />
     <link rel="stylesheet" href="./style.css" />
     <title>Quiz JS</title>
-    <script defer src="./script.js"></script>
+    <script defer type = "module" src="./script.js"></script>
   </head>
   <body>
     <div class="container">
@@ -37,10 +37,9 @@
             <div class="beehive__quiz">
               <div id="quizWindow" class="beehive__quiz-window">
                 <h1 class="head">Quiz JavaScript</h1>
-                <h2 class="question"> <span></span></h2>
-                <div class="variants__container">
+                <h2 id = questionText class="question"> <span id="number" ></span></h2>
+                <div id="quizVariants" class="variants__container">
                 </div>                
-                <!--<button type="button" class="button button_next" onclick="startQuiz()" >Начинаем!</button>-->
               </div>
             </div>
           </div>
