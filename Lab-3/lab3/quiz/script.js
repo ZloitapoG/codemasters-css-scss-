@@ -2,6 +2,7 @@ import { correctAnswers } from "./correctAnswer.js";
 let quizQuestions, quizMessages, quizMove;
 let quizMoveButton;
 let indexQuestions = 0;
+let goodResult = 0;
 document.addEventListener('DOMContentLoaded', function () {
     Promise.all([
         fetch('http://localhost:3000/questions'),
@@ -33,13 +34,15 @@ function preQuiz() {
     document.getElementById('quizWindow').classList.add('beehive__quiz-window_start');
     quizMoveButton.textContent = quizMove[1];
     quizMoveButton.onclick = null;
+    document.getElementById('quizVariants').innerHTML = '';
     startQuiz();
 }
-function showResults() {
-
-    alert("Молодец!");
-    
-    quizMoveButton.onclick = preQuiz;
+function reStart() {
+  quizMoveButton = clearButton(quizMoveButton);
+  quizMoveButton.textContent = quizMove[0];
+  document.getElementById('questionText').innerHTML = '<span id="number" ></span>';
+  document.getElementById('quizVariants').innerHTML = 'Попробовать еще раз?';
+  quizMoveButton.addEventListener('click', () => preQuiz());
 }
 function startQuiz() {
     indexQuestions = 0;
@@ -67,15 +70,12 @@ function clearButton(button){
 }
 function nextQuestion() {
     indexQuestions++;
-
     if (indexQuestions >= quizQuestions.length) {
         quizMoveButton.textContent = quizMove[2];
-        quizMoveButton.removeEventListener('click', nextQuestion);
-        document.getElementById('questionText').innerHTML = '<span id="number" ></span>';
-        document.getElementById('quizVariants').innerHTML = '';
-        quizMoveButton.textContent = quizMove[0];
-
-        quizMoveButton.addEventListener('click', () => showResults());
+        quizMoveButton = clearButton(quizMoveButton);
+        document.getElementById('questionText').innerHTML = '<div>Квиз подошел к концу, твой результат:</div>';
+        document.getElementById('quizVariants').innerHTML = `<div>Из ${quizQuestions.length} вопросов ты ответил на ${goodResult}, поздравляем!</div>`;
+        quizMoveButton.addEventListener('click', () => reStart());
     }
     else {
         quizMoveButton.textContent = quizMove[1];
@@ -97,6 +97,7 @@ function analizeAnswer(numberOfAnswer, index) {
         if (numberOfAnswer == correctAnswers[index + 1]) {
             document.getElementById(`${numberOfAnswer}`).classList.remove('button_check');
             document.getElementById(`${numberOfAnswer}`).classList.add('button_correct');
+            goodResult++;
         }
         else {
             document.getElementById(`${numberOfAnswer}`).classList.remove('button_check');
@@ -104,7 +105,7 @@ function analizeAnswer(numberOfAnswer, index) {
             document.getElementById(`${correctAnswers[index + 1]}`).classList.add('button_correct');
             console.log(`${correctAnswers[index + 1]}`);
         }
-        quizMoveButton.removeEventListener('click', colorAnswer);
+        quizMoveButton = clearButton(quizMoveButton);
         quizMoveButton.addEventListener('click', nextQuestion);
         quizMoveButton.textContent = quizMove[3];
     })
