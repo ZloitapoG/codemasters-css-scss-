@@ -1,6 +1,7 @@
 import { correctAnswers } from "./correctAnswer.js";
 let quizQuestions, quizMessages, quizMove;
 let quizMoveButton;
+let indexQuestions = 0;
 document.addEventListener('DOMContentLoaded', function () {
     Promise.all([
         fetch('http://localhost:3000/questions'),
@@ -29,48 +30,83 @@ document.addEventListener('DOMContentLoaded', function () {
 });
 
 function preQuiz() {
-
     document.getElementById('quizWindow').classList.add('beehive__quiz-window_start');
     quizMoveButton.textContent = quizMove[1];
     quizMoveButton.onclick = null;
     startQuiz();
 }
-function startQuiz() {
+function showResults() {
+
+    alert("Молодец!");
     
-    let indexQuestions = 0;
+    quizMoveButton.onclick = preQuiz;
+}
+function startQuiz() {
+    indexQuestions = 0;
+    quizMoveButton.addEventListener('click', nextQuestion);
     showQuestions(indexQuestions);
-
-    quizMoveButton.addEventListener('click', nextAnswer);
-
-    function nextAnswer() {
-        indexQuestions++;
-        console.log(`${indexQuestions}`);
-        if(indexQuestions>=quizQuestions.length){
-            quizMoveButton.textContent = quizMove[3];
-            quizMoveButton.removeEventListener('click', nextAnswer);
-            quizMoveButton.onclick = showResults;
-        }
-    }
-
-    function showQuestions(index) {
-        document.getElementById('number').append(quizQuestions[index].number);
-        document.getElementById('questionText').append(quizQuestions[index].question);
-        const countAnswers = quizQuestions[index].answers.length;
-        for (let i = 0; i < countAnswers; i++) {
-            const answer = document.createElement('button');
-            answer.type = 'button';
-            answer.id = i+1;
-            answer.classList = 'button';
-            answer.textContent = `${quizQuestions[index].answers[i]}`;
-            answer.addEventListener('click', () => console.log(`${answer.id}`) );
-            document.getElementById('quizVariants').append(answer);
-        }
-        //console.log();
+}
+function showQuestions(index) {
+    document.getElementById('number').append(quizQuestions[index].number);
+    document.getElementById('questionText').append(quizQuestions[index].question);
+    const countAnswers = quizQuestions[index].answers.length;
+    for (let i = 0; i < countAnswers; i++) {
+        const answer = document.createElement('button');
+        answer.type = 'button';
+        answer.id = i + 1;
+        answer.classList = 'button';
+        answer.textContent = `${quizQuestions[index].answers[i]}`;
+        answer.addEventListener('click', () => analizeAnswer(i + 1, index));
+        document.getElementById('quizVariants').append(answer);
     }
 }
-    function showResults(){
-        console.log("Молодец!");
-        //Удалить вопросы и ответы
+function clearButton(button){
+ const newButton = button.cloneNode(true);
+    button.parentNode.replaceChild(newButton, button);
+    return newButton;
+}
+function nextQuestion() {
+    indexQuestions++;
+
+    if (indexQuestions >= quizQuestions.length) {
+        quizMoveButton.textContent = quizMove[2];
+        quizMoveButton.removeEventListener('click', nextQuestion);
+        document.getElementById('questionText').innerHTML = '<span id="number" ></span>';
+        document.getElementById('quizVariants').innerHTML = '';
         quizMoveButton.textContent = quizMove[0];
-        quizMoveButton.onclick = preQuiz;
+
+        quizMoveButton.addEventListener('click', () => showResults());
     }
+    else {
+        quizMoveButton.textContent = quizMove[1];
+        document.getElementById('questionText').innerHTML = '<span id="number" ></span>';
+        document.getElementById('quizVariants').innerHTML = '';
+        showQuestions(indexQuestions);
+    }
+
+}
+function analizeAnswer(numberOfAnswer, index) {
+   
+    quizMoveButton = clearButton(quizMoveButton);
+    document.getElementById(`${numberOfAnswer}`).classList.add('button_check');
+    for (let elem of document.querySelectorAll('button[id]')) {
+        elem.disabled = true;
+    }
+
+    quizMoveButton.addEventListener('click', function colorAnswer() {
+        if (numberOfAnswer == correctAnswers[index + 1]) {
+            document.getElementById(`${numberOfAnswer}`).classList.remove('button_check');
+            document.getElementById(`${numberOfAnswer}`).classList.add('button_correct');
+        }
+        else {
+            document.getElementById(`${numberOfAnswer}`).classList.remove('button_check');
+            document.getElementById(`${numberOfAnswer}`).classList.add('button_wrong');
+            document.getElementById(`${correctAnswers[index + 1]}`).classList.add('button_correct');
+            console.log(`${correctAnswers[index + 1]}`);
+        }
+        quizMoveButton.removeEventListener('click', colorAnswer);
+        quizMoveButton.addEventListener('click', nextQuestion);
+        quizMoveButton.textContent = quizMove[3];
+    })
+
+}
