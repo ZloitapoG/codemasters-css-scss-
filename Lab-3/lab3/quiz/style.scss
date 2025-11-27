@@ -135,6 +135,15 @@ body {
    "D  E " 
    "F  G ";
   padding: 0 15px;
+  &_result{
+   grid-template-columns: 1fr;
+   grid-template-rows: 1fr;
+   grid-template-areas:
+   "D";
+   justify-content: center; 
+   align-content: center;
+   text-align: center;
+  }
  }
  .button{
   font-size: clamp(12px, 4vw,18px);

@@ -21,6 +21,7 @@ document.addEventListener('DOMContentLoaded', function () {
             moveButton.type = "button";
             moveButton.onclick = preQuiz;
             moveButton.textContent = move[0];
+            document.querySelector('.message').textContent = quizMessages.startEnd[0];
             document.getElementById('quizWindow').append(moveButton);
             quizMoveButton = moveButton;
         })
@@ -29,10 +30,17 @@ document.addEventListener('DOMContentLoaded', function () {
         });
 
 });
+function msgBee(elemJson){
+    const randomIndex = Math.floor(Math.random() * elemJson.length);
+    const randomElement = elemJson[randomIndex];
+    return randomElement;
+}
 
 function preQuiz() {
     document.getElementById('quizWindow').classList.add('beehive__quiz-window_start');
+    document.getElementById('quizVariants').classList.remove('variants__container_result');
     quizMoveButton.textContent = quizMove[1];
+    document.querySelector('.message').textContent = quizMessages.startEnd[0];
     quizMoveButton.onclick = null;
     document.getElementById('quizVariants').innerHTML = '';
     startQuiz();
@@ -46,6 +54,7 @@ function reStart() {
 }
 function startQuiz() {
     indexQuestions = 0;
+    goodResult = 0;
     quizMoveButton.addEventListener('click', nextQuestion);
     showQuestions(indexQuestions);
 }
@@ -73,8 +82,10 @@ function nextQuestion() {
     if (indexQuestions >= quizQuestions.length) {
         quizMoveButton.textContent = quizMove[2];
         quizMoveButton = clearButton(quizMoveButton);
+        document.getElementById('quizVariants').classList.add('variants__container_result');
         document.getElementById('questionText').innerHTML = '<div>Квиз подошел к концу, твой результат:</div>';
         document.getElementById('quizVariants').innerHTML = `<div>Из ${quizQuestions.length} вопросов ты ответил на ${goodResult}, поздравляем!</div>`;
+        document.querySelector('.message').textContent = quizMessages.startEnd[1];
         quizMoveButton.addEventListener('click', () => reStart());
     }
     else {
@@ -97,12 +108,14 @@ function analizeAnswer(numberOfAnswer, index) {
         if (numberOfAnswer == correctAnswers[index + 1]) {
             document.getElementById(`${numberOfAnswer}`).classList.remove('button_check');
             document.getElementById(`${numberOfAnswer}`).classList.add('button_correct');
+            document.querySelector('.message').textContent = msgBee(quizMessages.correctMessage);
             goodResult++;
         }
         else {
             document.getElementById(`${numberOfAnswer}`).classList.remove('button_check');
             document.getElementById(`${numberOfAnswer}`).classList.add('button_wrong');
             document.getElementById(`${correctAnswers[index + 1]}`).classList.add('button_correct');
+            document.querySelector('.message').textContent = msgBee(quizMessages.wrongMessage);
             console.log(`${correctAnswers[index + 1]}`);
         }
         quizMoveButton = clearButton(quizMoveButton);
