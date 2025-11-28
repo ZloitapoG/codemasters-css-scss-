@@ -1,56 +1,50 @@
-import { correctAnswers } from "./correctAnswer.js";
+const { getQuizData } = require( './modules/api.js');
+const { correctAnswers } = require( './modules/correctAnswer.js');
+const { msgBee, clearButton } = require( './modules/utils.js');
+require( './reset.scss');
+require( './style.scss');
+
 let quizQuestions, quizMessages, quizMove;
 let quizMoveButton;
 let indexQuestions = 0;
 let goodResult = 0;
-document.addEventListener('DOMContentLoaded', function () {
-    Promise.all([
-        fetch('http://localhost:3000/questions'),
-        fetch('http://localhost:3000/message'),
-        fetch('http://localhost:3000/move')
-    ])
-        .then(responses => Promise.all(responses.map(r => r.json())))
-        .then(([questions, message, move]) => {
-            quizQuestions = questions;
-            quizMessages = message;
-            quizMove = move;
-            console.log('Данные загружены!');
+document.addEventListener('DOMContentLoaded', async function () {
+    try {
+        const { questions, message, move } = await getQuizData();
 
-            let moveButton = document.createElement('button');
-            moveButton.className = "button button_next";
-            moveButton.type = "button";
-            moveButton.onclick = preQuiz;
-            moveButton.textContent = move[0];
-            document.querySelector('.message').textContent = quizMessages.startEnd[0];
-            document.getElementById('quizWindow').append(moveButton);
-            quizMoveButton = moveButton;
-        })
-        .catch(error => {
-            console.error('Ошибка загрузки:', error);
-        });
+        quizQuestions = questions;
+        quizMessages = message;
+        quizMove = move;
+
+        let moveButton = document.createElement('button');
+        moveButton.className = "button button_next";
+        moveButton.type = "button";
+        moveButton.onclick = preQuiz;
+        moveButton.textContent = move[0];
+        document.querySelector('.message').textContent = quizMessages.startEnd[0];
+        document.getElementById('quizWindow').append(moveButton);
+        quizMoveButton = moveButton;
+
+    } catch (error) {
+        console.error('Ошибка загрузки:', error);
+    };
 
 });
-function msgBee(elemJson){
-    const randomIndex = Math.floor(Math.random() * elemJson.length);
-    const randomElement = elemJson[randomIndex];
-    return randomElement;
-}
 
 function preQuiz() {
     document.getElementById('quizWindow').classList.add('beehive__quiz-window_start');
     document.getElementById('quizVariants').classList.remove('variants__container_result');
     quizMoveButton.textContent = quizMove[1];
     document.querySelector('.message').textContent = quizMessages.startEnd[0];
-    quizMoveButton.onclick = null;
     document.getElementById('quizVariants').innerHTML = '';
     startQuiz();
 }
 function reStart() {
-  quizMoveButton = clearButton(quizMoveButton);
-  quizMoveButton.textContent = quizMove[0];
-  document.getElementById('questionText').innerHTML = '<span id="number" ></span>';
-  document.getElementById('quizVariants').innerHTML = 'Попробовать еще раз?';
-  quizMoveButton.addEventListener('click', () => preQuiz());
+    quizMoveButton = clearButton(quizMoveButton);
+    quizMoveButton.textContent = quizMove[0];
+    document.getElementById('questionText').innerHTML = '<span id="number" ></span>';
+    document.getElementById('quizVariants').innerHTML = 'Попробовать еще раз?';
+    quizMoveButton.addEventListener('click', () => preQuiz());
 }
 function startQuiz() {
     indexQuestions = 0;
@@ -72,11 +66,7 @@ function showQuestions(index) {
         document.getElementById('quizVariants').append(answer);
     }
 }
-function clearButton(button){
- const newButton = button.cloneNode(true);
-    button.parentNode.replaceChild(newButton, button);
-    return newButton;
-}
+
 function nextQuestion() {
     indexQuestions++;
     if (indexQuestions >= quizQuestions.length) {
@@ -94,10 +84,9 @@ function nextQuestion() {
         document.getElementById('quizVariants').innerHTML = '';
         showQuestions(indexQuestions);
     }
-
 }
 function analizeAnswer(numberOfAnswer, index) {
-   
+
     quizMoveButton = clearButton(quizMoveButton);
     document.getElementById(`${numberOfAnswer}`).classList.add('button_check');
     for (let elem of document.querySelectorAll('button[id]')) {

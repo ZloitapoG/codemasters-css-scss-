@@ -23,7 +23,7 @@ body {
     align-items: center;
     height: 100%;
     min-height: inherit;
-    background-image: url(../image/background.png);
+    background-image: url(../public/image/background.png);
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
@@ -52,7 +52,7 @@ body {
        justify-content: center;
        align-items: center;
        position: relative;
-       background-image: url('../image/message.svg');
+       background-image: url('../public/image/message.svg');
        background-size: contain;
        background-repeat: no-repeat;
        background-position: center;
@@ -214,7 +214,7 @@ body {
     &__message{
       justify-content: flex-start;
       &-img{
-       background-image: url('../image/message-phone.png');
+       background-image: url('../public/image/message-phone.png');
       }
     }
  }
