@@ -1,7 +1,14 @@
 const correctAnswers = {
 
-    1: 2,
-    2: 3,
+    1: parseInt(process.env.QUIZ_ANSWER_1),
+    2: parseInt(process.env.QUIZ_ANSWER_2),
 };
 
-module.exports = { correctAnswers };
+function checkAnswer(questionId, userAnswer) {
+    return correctAnswers[questionId] === userAnswer;
+}
+
+function getCorrectAnswer(questionId, maxAnswers ) {
+    return correctAnswers[questionId] || null;
+}
+module.exports = { checkAnswer, getCorrectAnswer };

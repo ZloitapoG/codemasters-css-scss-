@@ -1,5 +1,5 @@
 const { getQuizData } = require( './modules/api.js');
-const { correctAnswers } = require( './modules/correctAnswer.js');
+const { checkAnswer, getCorrectAnswer } = require( './modules/correctAnswer.js');
 const { msgBee, clearButton } = require( './modules/utils.js');
 require( './reset.scss');
 require( './style.scss');
@@ -11,7 +11,6 @@ let goodResult = 0;
 document.addEventListener('DOMContentLoaded', async function () {
     try {
         const { questions, message, move } = await getQuizData();
-
         quizQuestions = questions;
         quizMessages = message;
         quizMove = move;
@@ -94,18 +93,20 @@ function analizeAnswer(numberOfAnswer, index) {
     }
 
     quizMoveButton.addEventListener('click', function colorAnswer() {
-        if (numberOfAnswer == correctAnswers[index + 1]) {
+        const questionId = index + 1;
+        const isCorrect = checkAnswer(questionId, numberOfAnswer);
+        if (isCorrect) {
             document.getElementById(`${numberOfAnswer}`).classList.remove('button_check');
             document.getElementById(`${numberOfAnswer}`).classList.add('button_correct');
             document.querySelector('.message').textContent = msgBee(quizMessages.correctMessage);
             goodResult++;
         }
         else {
+            const correctAnswer = getCorrectAnswer(questionId, quizQuestions[index].answers.length);
             document.getElementById(`${numberOfAnswer}`).classList.remove('button_check');
             document.getElementById(`${numberOfAnswer}`).classList.add('button_wrong');
-            document.getElementById(`${correctAnswers[index + 1]}`).classList.add('button_correct');
+            document.getElementById(`${correctAnswer}`).classList.add('button_correct');
             document.querySelector('.message').textContent = msgBee(quizMessages.wrongMessage);
-            console.log(`${correctAnswers[index + 1]}`);
         }
         quizMoveButton = clearButton(quizMoveButton);
         quizMoveButton.addEventListener('click', nextQuestion);
