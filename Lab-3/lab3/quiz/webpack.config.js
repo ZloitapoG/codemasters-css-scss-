@@ -39,8 +39,8 @@ module.exports = {
 
     plugins: [
         new webpack.DefinePlugin({
-            'process.env.QUIZ_ANSWER_1': JSON.stringify(process.env.QUIZ_ANSWER_1 || '2'),
-            'process.env.QUIZ_ANSWER_2': JSON.stringify(process.env.QUIZ_ANSWER_2 || '3'),
+            'process.env.QUIZ_ANSWER_1': JSON.stringify(process.env.QUIZ_ANSWER_1),
+            'process.env.QUIZ_ANSWER_2': JSON.stringify(process.env.QUIZ_ANSWER_2),
         }),
         new HtmlWebpackPlugin({
             template: './src/index.html'
