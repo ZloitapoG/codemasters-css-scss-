@@ -1,4 +1,4 @@
-function msgBee(elemJson){
+function getRandomMessage(elemJson){
     const randomIndex = Math.floor(Math.random() * elemJson.length);
     const randomElement = elemJson[randomIndex];
     return randomElement;
@@ -9,4 +9,4 @@ function clearButton(button){
     return newButton;
 }
 
-module.exports = { msgBee, clearButton };
+module.exports = { getRandomMessage, clearButton };

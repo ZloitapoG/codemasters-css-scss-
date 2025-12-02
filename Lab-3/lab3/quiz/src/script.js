@@ -1,8 +1,8 @@
 const { getQuizData } = require( './modules/api.js');
 const { checkAnswer, getCorrectAnswer } = require( './modules/correctAnswer.js');
-const { msgBee, clearButton } = require( './modules/utils.js');
-require( './reset.scss');
-require( './style.scss');
+const { getRandomMessage, clearButton } = require( './modules/utils.js');
+require( './styles/reset.scss');
+require( './styles/style.scss');
 
 let quizQuestions, quizMessages, quizMove;
 let quizMoveButton;
@@ -59,9 +59,9 @@ function showQuestions(index) {
         const answer = document.createElement('button');
         answer.type = 'button';
         answer.id = i + 1;
-        answer.classList = 'button';
+        answer.classList.add('button');
         answer.textContent = `${quizQuestions[index].answers[i]}`;
-        answer.addEventListener('click', () => analizeAnswer(i + 1, index));
+        answer.addEventListener('click', () => analyzeAnswer(i + 1, index));
         document.getElementById('quizVariants').append(answer);
     }
 }
@@ -84,7 +84,7 @@ function nextQuestion() {
         showQuestions(indexQuestions);
     }
 }
-function analizeAnswer(numberOfAnswer, index) {
+function analyzeAnswer(numberOfAnswer, index) {
 
     quizMoveButton = clearButton(quizMoveButton);
     document.getElementById(`${numberOfAnswer}`).classList.add('button_check');
@@ -98,7 +98,7 @@ function analizeAnswer(numberOfAnswer, index) {
         if (isCorrect) {
             document.getElementById(`${numberOfAnswer}`).classList.remove('button_check');
             document.getElementById(`${numberOfAnswer}`).classList.add('button_correct');
-            document.querySelector('.message').textContent = msgBee(quizMessages.correctMessage);
+            document.querySelector('.message').textContent = getRandomMessage(quizMessages.correctMessage);
             goodResult++;
         }
         else {
@@ -106,7 +106,7 @@ function analizeAnswer(numberOfAnswer, index) {
             document.getElementById(`${numberOfAnswer}`).classList.remove('button_check');
             document.getElementById(`${numberOfAnswer}`).classList.add('button_wrong');
             document.getElementById(`${correctAnswer}`).classList.add('button_correct');
-            document.querySelector('.message').textContent = msgBee(quizMessages.wrongMessage);
+            document.querySelector('.message').textContent = getRandomMessage(quizMessages.wrongMessage);
         }
         quizMoveButton = clearButton(quizMoveButton);
         quizMoveButton.addEventListener('click', nextQuestion);
