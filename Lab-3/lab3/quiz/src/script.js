@@ -1,6 +1,6 @@
 /*
   Привет, я прошелся по твоему коду и оставил комментарии.
-  Если ошибки повторяются, я мог не пометить их все - проверь сам весь код на похожие проблемы.
+  Если ошибки повторяются, я мог не пометить их все - проверь сама весь код на похожие проблемы.
 
   ❌ - Критично, надо исправлять
   ⚠️ - Не критично, рекомендация
@@ -8,11 +8,20 @@
   💡 - Подсказка или альтернативный вариант
 */
 
-const { getQuizData } = require( './modules/api.js');
-const { checkAnswer, getCorrectAnswer } = require( './modules/correctAnswer.js');
-const { getRandomMessage, clearButton } = require( './modules/utils.js');
-require( './styles/reset.scss');
-require( './styles/style.scss');
+//const { getQuizData } = require('./modules/api.js');
+//const { checkAnswer, getCorrectAnswer } = require('./modules/correctAnswer.js');
+//const { getRandomMessage, clearButton, getQSelector, getElemID } = require('./modules/utils.js');
+//const { moveMessage } = require('./modules/moveMessage.js');
+//require('./styles/reset.scss');
+//require('./styles/style.scss');
+
+import { getQuizData, checkAnswer } from './modules/api.js';
+//import { checkAnswer, getCorrectAnswer } from './modules/correctAnswer.js';
+import { getRandomMessage, clearButton } from './modules/utils.js';
+import { moveMessage } from './modules/moveMessage.js';
+import './styles/reset.scss';
+import './styles/style.scss';
+
 
 let quizQuestions, quizMessages, quizMove;
 let quizMoveButton;
@@ -21,49 +30,65 @@ let goodResult = 0;
 
 document.addEventListener('DOMContentLoaded', async function () {
     try {
-        const { questions, message, move } = await getQuizData();
+        const { questions } = await getQuizData();
+        const messageEl = document.querySelector('.message');
+        const quizWindowEl = document.getElementById('quizWindow');
+        if (messageEl === null || quizWindowEl === null) {
+            throw new Error((`Не найдены элементы DOM при загрузке страницы`));
+        }
         quizQuestions = questions;
-        quizMessages = message;
-        quizMove = move;
-
+        quizMessages = moveMessage.message;
+        quizMove = moveMessage.move;
         // ⚠️ moveButton лучше объявить через const, так как она не переприсваивается далее
-        let moveButton = document.createElement('button');
+        const moveButton = document.createElement('button');
         moveButton.className = "button button_next";
         moveButton.type = "button";
         // ⚠️ Лучше использовать addEventListener вместо onclick, поскольку onclick стирает прошлые обработчики
-        moveButton.onclick = preQuiz;
-        moveButton.textContent = move[0];
+        moveButton.addEventListener('click', preQuiz);
+        moveButton.textContent = quizMove[0];
         // ❌ Не проверяешь, что элемент существует. Может быть null
-        document.querySelector('.message').textContent = quizMessages.startEnd[0];
-        document.getElementById('quizWindow').append(moveButton);
+        messageEl.textContent = quizMessages.startEnd[0];
+        quizWindowEl.append(moveButton);
         quizMoveButton = moveButton;
 
     } catch (error) {
-        console.error('Ошибка загрузки:', error);
+        //console.error('Ошибка загрузки:', error);
         // ⚠️ Хорошо обрабатываешь ошибку, но лучше показать сообщение пользователю
         // Например: document.querySelector('.message').textContent = 'Ошибка загрузки данных';
-    };
+        document.querySelector('.message').textContent = quizMessages.startEnd[2];
+    }
     // ⚠️ Ненужная точка с запятой после закрывающей скобки
 
 });
 
 function preQuiz() {
-    document.getElementById('quizWindow').classList.add('beehive__quiz-window_start');
-    document.getElementById('quizVariants').classList.remove('variants__container_result');
+    const quizVariantsEl = document.getElementById('quizVariants');
+    const messageEl = document.querySelector('.message');
+    const quizWindowEl = document.getElementById('quizWindow');
+    if (quizVariantsEl === null || messageEl === null || quizWindowEl === null) {
+        throw new Error((`Не найдены элементы DOM при подготовке к квизу preQuiz`));
+    }
+    quizWindowEl.classList.add('beehive__quiz-window_start');
+    quizVariantsEl.classList.remove('variants__container_result');
     quizMoveButton.textContent = quizMove[1];
     // ❌ Снова не проверяешь существование элемента
-    document.querySelector('.message').textContent = quizMessages.startEnd[0];
+    messageEl.textContent = quizMessages.startEnd[0];
     // ⚠️ innerHTML = '' работает, но можно использовать textContent = '' для текста
-    document.getElementById('quizVariants').innerHTML = '';
+    quizVariantsEl.textContent = '';
     startQuiz();
 }
 
 function reStart() {
+    const quizVariantsEl = document.getElementById('quizVariants');
+    const questionTextEl = document.getElementById('questionText');
+    if (quizVariantsEl === null || questionTextEl === null) {
+        throw new Error((`Не найдены элементы DOM при перезапуске квиза reStart()`));
+    }
     quizMoveButton = clearButton(quizMoveButton);
     quizMoveButton.textContent = quizMove[0];
-    document.getElementById('questionText').innerHTML = '<span id="number" ></span>';
-    document.getElementById('quizVariants').innerHTML = 'Попробовать еще раз?';
-    // ⚠️ Тут addEventListener, хорошо. Но выше в коде использовал onclick - непоследовательно
+    questionTextEl.innerHTML = '<span id="number" ></span>';
+    quizVariantsEl.textContent = 'Попробовать еще раз?';
+    // ⚠️ Тут addEventListener, хорошо. Но выше в коде использовала onclick - непоследовательно
     quizMoveButton.addEventListener('click', () => preQuiz());
 }
 
@@ -72,78 +97,106 @@ function startQuiz() {
     goodResult = 0;
     // ⚠️ Каждый раз добавляешь новый обработчик, они будут накапливаться
     // Лучше использовать clearButton или removeEventListener перед добавлением
+    quizMoveButton = clearButton(quizMoveButton);
     quizMoveButton.addEventListener('click', nextQuestion);
     showQuestions(indexQuestions);
 }
 function showQuestions(index) {
+    const numberEl = document.getElementById('number');
+    const questionTextEl = document.getElementById('questionText');
+    const quizVariantsEl = document.getElementById('quizVariants');
+    const ghostEl = quizQuestions[index];
+    if (quizVariantsEl === null || questionTextEl === null || numberEl === null) {
+        throw new Error((`Не найдены элементы DOM при отображении вопроса showQuestions(index)`));
+    }
     // ❌ Не проверяешь, что quizQuestions[index] существует
     // Может быть undefined, если index выходит за границы
-    document.getElementById('number').append(quizQuestions[index].number);
-    document.getElementById('questionText').append(quizQuestions[index].question);
+    if (ghostEl === undefined) { throw new Error((`Вышли за границы массива вопросов квиза`)); }
+    numberEl.append(quizQuestions[index].number);
+    questionTextEl.append(quizQuestions[index].question);
     // ✅ Хорошо используешь const
-    const countAnswers = quizQuestions[index].answers.length;
+    //const countAnswers = quizQuestions[index].answers.length;
     // 💡 Можно использовать forEach вместо for:
-    // quizQuestions[index].answers.forEach((answerText, i) => { ... })
-    for (let i = 0; i < countAnswers; i++) {
+    quizQuestions[index].answers.forEach((answerText, i) =>
+    //for (let i = 0; i < countAnswers; i++) 
+    {
         const answer = document.createElement('button');
         answer.type = 'button';
         answer.id = i + 1;
         // ❌ classList это объект, нужно classList.add('button') из-за этого ошибка
         // Или className = 'button' (как строка)
-        answer.classList = 'button';
+        answer.classList.add('button');
         // ⚠️ Ненужные фигурные скобки в шаблонной строке, можно просто:
         // answer.textContent = quizQuestions[index].answers[i];
-        answer.textContent = `${quizQuestions[index].answers[i]}`;
+        answer.textContent = answerText;
         // ✅ Правильно используешь addEventListener
-        answer.addEventListener('click', () => analizeAnswer(i + 1, index));
-        document.getElementById('quizVariants').append(answer);
-    }
+        answer.addEventListener('click', () => analyzeAnswer(i + 1, index));
+        quizVariantsEl.append(answer);
+    })
 }
 
 function nextQuestion() {
+    const quizVariantsEl = document.getElementById('quizVariants');
+    const questionTextEl = document.getElementById('questionText');
+    const messageEl = document.querySelector('.message');
+    if (quizVariantsEl === null || questionTextEl === null || messageEl === null) {
+        throw new Error(('Не найдены элементы DOM при отображении следующего вопроса nextQuestion()'));
+    }
     indexQuestions++;
     if (indexQuestions >= quizQuestions.length) {
         quizMoveButton.textContent = quizMove[2];
         quizMoveButton = clearButton(quizMoveButton);
-        document.getElementById('quizVariants').classList.add('variants__container_result');
-        document.getElementById('questionText').innerHTML = '<div>Квиз подошел к концу, твой результат:</div>';
-        document.getElementById('quizVariants').innerHTML = `<div>Из ${quizQuestions.length} вопросов ты ответил на ${goodResult}, поздравляем!</div>`;
-        document.querySelector('.message').textContent = quizMessages.startEnd[1];
+        quizVariantsEl.classList.add('variants__container_result');
+        questionTextEl.innerHTML = '<div>Квиз подошел к концу, твой результат:</div>';
+        quizVariantsEl.innerHTML = `<div>Из ${quizQuestions.length} вопросов ты ответил на ${goodResult}, поздравляем!</div>`;
+        messageEl.textContent = quizMessages.startEnd[1];
         quizMoveButton.addEventListener('click', () => reStart());
     }
     else {
         quizMoveButton.textContent = quizMove[1];
-        document.getElementById('questionText').innerHTML = '<span id="number" ></span>';
-        document.getElementById('quizVariants').innerHTML = '';
+        questionTextEl.innerHTML = '<span id="number" ></span>';
+        quizVariantsEl.textContent = '';
         showQuestions(indexQuestions);
     }
 }
 // ⚠️ Опечатка в названии функции: "analizeAnswer" вместо "analyzeAnswer"
-function analizeAnswer(numberOfAnswer, index) {
+function analyzeAnswer(numberOfAnswer, index) {
+    const numberOfAnswerEl = document.getElementById(numberOfAnswer);
+    const messageEl = document.querySelector('.message');
+    if (numberOfAnswerEl === null || messageEl === null) {
+        throw new Error((`Не найдены элементы DOM при обработке ответа ${numberOfAnswer} analyzeAnswer(numberOfAnswer, index)`));
+    }
 
     quizMoveButton = clearButton(quizMoveButton);
     // ⚠️ Ненужные фигурные скобки: можно просто numberOfAnswer
-    document.getElementById(`${numberOfAnswer}`).classList.add('button_check');
+    numberOfAnswerEl.classList.add('button_check');
     // 💡 Можно короче: document.querySelectorAll('.button').forEach(btn => btn.disabled = true)
-    for (let elem of document.querySelectorAll('button[id]')) {
-        elem.disabled = true;
-    }
+    document.querySelectorAll('button[id]').forEach(btn => btn.disabled = true)
 
-    quizMoveButton.addEventListener('click', function colorAnswer() {
+    quizMoveButton.addEventListener('click', async function colorAnswer() {
         const questionId = index + 1;
-        const isCorrect = checkAnswer(questionId, numberOfAnswer);
-        if (isCorrect) {
-            document.getElementById(`${numberOfAnswer}`).classList.remove('button_check');
-            document.getElementById(`${numberOfAnswer}`).classList.add('button_correct');
-            document.querySelector('.message').textContent = getRandomMessage(quizMessages.correctMessage);
-            goodResult++;
-        }
-        else {
-            const correctAnswer = getCorrectAnswer(questionId, quizQuestions[index].answers.length);
-            document.getElementById(`${numberOfAnswer}`).classList.remove('button_check');
-            document.getElementById(`${numberOfAnswer}`).classList.add('button_wrong');
-            document.getElementById(`${correctAnswer}`).classList.add('button_correct');
-            document.querySelector('.message').textContent = getRandomMessage(quizMessages.wrongMessage);
+        try {
+
+            const result = await checkAnswer(questionId, numberOfAnswer);
+            if (result.isCorrect) {
+                numberOfAnswerEl.classList.remove('button_check');
+                numberOfAnswerEl.classList.add('button_correct');
+                messageEl.textContent = getRandomMessage(quizMessages.correctMessage);
+                goodResult++;
+            }
+            else {
+                const correctAnswer = result.correctAnswer;
+                const correctAnswerEl = document.getElementById(correctAnswer);
+                if (correctAnswerEl === null) {
+                    throw new Error(('Не найден элемент DOM, соответствующий правильному ответу квиза analyzeAnswer(numberOfAnswer, index)'));
+                }
+                numberOfAnswerEl.classList.remove('button_check');
+                numberOfAnswerEl.classList.add('button_wrong');
+                correctAnswerEl.classList.add('button_correct');
+                messageEl.textContent = getRandomMessage(quizMessages.wrongMessage);
+            }
+        } catch (error) {
+            messageEl.textContent = quizMessages.startEnd[3];
         }
         quizMoveButton = clearButton(quizMoveButton);
         quizMoveButton.addEventListener('click', nextQuestion);

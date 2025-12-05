@@ -1,10 +1,13 @@
-const path = require('path');
-const HtmlWebpackPlugin = require('html-webpack-plugin');
-const CopyWebpackPlugin = require('copy-webpack-plugin');
-const webpack = require('webpack');
-require('dotenv').config();
+import path from 'path';
+import HtmlWebpackPlugin from 'html-webpack-plugin';
+import CopyWebpackPlugin from 'copy-webpack-plugin';
+import { fileURLToPath } from 'url';
 
-module.exports = {
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+
+
+export default {
     entry: './src/script.js',
     mode: 'development',
 
@@ -24,7 +27,7 @@ module.exports = {
         rules: [
             {
                 test: /\.js$/,
-                exclude: /node_modules/,
+                exclude: /node_modules/
             },
             {
                 test: /\.scss$/,
@@ -38,10 +41,6 @@ module.exports = {
     },
 
     plugins: [
-        new webpack.DefinePlugin({
-            'process.env.QUIZ_ANSWER_1': JSON.stringify(process.env.QUIZ_ANSWER_1),
-            'process.env.QUIZ_ANSWER_2': JSON.stringify(process.env.QUIZ_ANSWER_2),
-        }),
         new HtmlWebpackPlugin({
             template: './src/index.html'
         }),
