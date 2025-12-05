@@ -182,6 +182,10 @@ function analyzeAnswer(numberOfAnswer, index) {
                 numberOfAnswerEl.classList.remove('button_check');
                 numberOfAnswerEl.classList.add('button_correct');
                 messageEl.textContent = getRandomMessage(quizMessages.correctMessage);
+                /* 
+                ❌ Логику по подсчёту ответов лучше вынести на бек. Отправляешь массив объектов (вопрос, ответ) на бек, а уже бек всё подсчитывает.
+                    Логика по подсчёт обьычно чуть сложнее, поэтому на фронте держать её не очень удобно, тем более в таком виде (в этой функции много всего навалено и очень тяжело читать такой код)
+                */
                 goodResult++;
             }
             else {

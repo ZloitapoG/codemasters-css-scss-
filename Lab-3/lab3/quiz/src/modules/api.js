@@ -22,6 +22,12 @@ export async function getQuizData() {
     }
 }
 
+// ❌ Проверка должна происходить на сервере. Ты оправляешь номер вопроса, номер ответа. Бек сам всё проверяет и позвращает 
+/*    {
+    isCorrect: isCorrect,
+    correctAnswer: correctAnswer
+}; */
+// у тебя же вся проверка происходит на клиенте. Клиент по минимуму должен производить бизнес-логику. Всё что можно вынести на бек - выносится туда
 export async function checkAnswer(questionId, userAnswer) {
     try {
         const response = await fetch(`${SERVER_CONFIG.BASE_URL}/answer`);
