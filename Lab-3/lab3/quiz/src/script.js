@@ -8,25 +8,16 @@
   💡 - Подсказка или альтернативный вариант
 */
 
-//const { getQuizData } = require('./modules/api.js');
-//const { checkAnswer, getCorrectAnswer } = require('./modules/correctAnswer.js');
-//const { getRandomMessage, clearButton, getQSelector, getElemID } = require('./modules/utils.js');
-//const { moveMessage } = require('./modules/moveMessage.js');
-//require('./styles/reset.scss');
-//require('./styles/style.scss');
-
-import { getQuizData, checkAnswer } from './modules/api.js';
-//import { checkAnswer, getCorrectAnswer } from './modules/correctAnswer.js';
+import { getQuizData, checkAnswer, incrementTotal, zeroTotal, getTotal } from './modules/api.js';
 import { getRandomMessage, clearButton } from './modules/utils.js';
 import { moveMessage } from './modules/moveMessage.js';
 import './styles/reset.scss';
 import './styles/style.scss';
 
-
 let quizQuestions, quizMessages, quizMove;
 let quizMoveButton;
 let indexQuestions = 0;
-let goodResult = 0;
+const user = 1;// допустим играет юзер №1(единственный)
 
 document.addEventListener('DOMContentLoaded', async function () {
     try {
@@ -71,6 +62,7 @@ function preQuiz() {
     quizWindowEl.classList.add('beehive__quiz-window_start');
     quizVariantsEl.classList.remove('variants__container_result');
     quizMoveButton.textContent = quizMove[1];
+    quizMoveButton.disabled = true;
     // ❌ Снова не проверяешь существование элемента
     messageEl.textContent = quizMessages.startEnd[0];
     // ⚠️ innerHTML = '' работает, но можно использовать textContent = '' для текста
@@ -92,9 +84,9 @@ function reStart() {
     quizMoveButton.addEventListener('click', () => preQuiz());
 }
 
-function startQuiz() {
+async function startQuiz() {
     indexQuestions = 0;
-    goodResult = 0;
+    await zeroTotal(user);
     // ⚠️ Каждый раз добавляешь новый обработчик, они будут накапливаться
     // Лучше использовать clearButton или removeEventListener перед добавлением
     quizMoveButton = clearButton(quizMoveButton);
@@ -135,7 +127,7 @@ function showQuestions(index) {
     })
 }
 
-function nextQuestion() {
+async function nextQuestion() {
     const quizVariantsEl = document.getElementById('quizVariants');
     const questionTextEl = document.getElementById('questionText');
     const messageEl = document.querySelector('.message');
@@ -144,15 +136,18 @@ function nextQuestion() {
     }
     indexQuestions++;
     if (indexQuestions >= quizQuestions.length) {
+        quizMoveButton.disabled = false;
+        const result = await getTotal(user);
         quizMoveButton.textContent = quizMove[2];
         quizMoveButton = clearButton(quizMoveButton);
         quizVariantsEl.classList.add('variants__container_result');
         questionTextEl.innerHTML = '<div>Квиз подошел к концу, твой результат:</div>';
-        quizVariantsEl.innerHTML = `<div>Из ${quizQuestions.length} вопросов ты ответил на ${goodResult}, поздравляем!</div>`;
+        quizVariantsEl.innerHTML = `<div>Из ${quizQuestions.length} вопросов ты ответил на ${result.total}, поздравляем!</div>`;
         messageEl.textContent = quizMessages.startEnd[1];
         quizMoveButton.addEventListener('click', () => reStart());
     }
     else {
+        quizMoveButton.disabled = true;
         quizMoveButton.textContent = quizMove[1];
         questionTextEl.innerHTML = '<span id="number" ></span>';
         quizVariantsEl.textContent = '';
@@ -166,14 +161,14 @@ function analyzeAnswer(numberOfAnswer, index) {
     if (numberOfAnswerEl === null || messageEl === null) {
         throw new Error((`Не найдены элементы DOM при обработке ответа ${numberOfAnswer} analyzeAnswer(numberOfAnswer, index)`));
     }
-
     quizMoveButton = clearButton(quizMoveButton);
     // ⚠️ Ненужные фигурные скобки: можно просто numberOfAnswer
+    document.querySelectorAll('button[id]').forEach(btn => btn.classList.remove('button_check'))
     numberOfAnswerEl.classList.add('button_check');
-    // 💡 Можно короче: document.querySelectorAll('.button').forEach(btn => btn.disabled = true)
-    document.querySelectorAll('button[id]').forEach(btn => btn.disabled = true)
-
+    quizMoveButton.disabled = false;
     quizMoveButton.addEventListener('click', async function colorAnswer() {
+        // 💡 Можно короче: document.querySelectorAll('.button').forEach(btn => btn.disabled = true)
+        document.querySelectorAll('button[id]').forEach(btn => btn.disabled = true)
         const questionId = index + 1;
         try {
 
@@ -182,11 +177,11 @@ function analyzeAnswer(numberOfAnswer, index) {
                 numberOfAnswerEl.classList.remove('button_check');
                 numberOfAnswerEl.classList.add('button_correct');
                 messageEl.textContent = getRandomMessage(quizMessages.correctMessage);
+                await incrementTotal(user);
                 /* 
                 ❌ Логику по подсчёту ответов лучше вынести на бек. Отправляешь массив объектов (вопрос, ответ) на бек, а уже бек всё подсчитывает.
                     Логика по подсчёт обьычно чуть сложнее, поэтому на фронте держать её не очень удобно, тем более в таком виде (в этой функции много всего навалено и очень тяжело читать такой код)
                 */
-                goodResult++;
             }
             else {
                 const correctAnswer = result.correctAnswer;

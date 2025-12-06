@@ -21,38 +21,113 @@ export async function getQuizData() {
         throw new Error(error.message);
     }
 }
+export async function incrementTotal(numUser) {
+    try {
+        const getResponse = await fetch(`${SERVER_CONFIG.BASE_URL}/score/${numUser}`);
+        if (!getResponse.ok) {
+            throw new Error('Не удалось получить текущий score');
+        }
 
-// ❌ Проверка должна происходить на сервере. Ты оправляешь номер вопроса, номер ответа. Бек сам всё проверяет и позвращает 
+        const currentData = await getResponse.json();
+        const newTotal = (currentData.total) + 1;
+        const patchResponse = await fetch(`${SERVER_CONFIG.BASE_URL}/score/${numUser}`, {
+            method: 'PATCH',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({
+                total: newTotal
+            })
+        });
+
+        if (!patchResponse.ok) {
+            throw new Error(`Ошибка обновления total: ${patchResponse.status}`);
+        }
+
+        return newTotal;
+
+    } catch (error) {
+        throw new Error(`Ошибка увеличения total: ${error.message}`);
+    }
+}
+export async function zeroTotal(numUser) {
+    try {
+        const getResponse = await fetch(`${SERVER_CONFIG.BASE_URL}/score/${numUser}`);
+        if (!getResponse.ok) {
+            throw new Error('Не удалось получить текущий score');
+        }
+        const newTotal = 0;
+
+        const patchResponse = await fetch(`${SERVER_CONFIG.BASE_URL}/score/${numUser}`, {
+            method: 'PATCH',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({
+                total: newTotal
+            })
+        });
+        if (!patchResponse.ok) {
+            throw new Error(`Ошибка обновления total: ${patchResponse.status}`);
+        }
+        return newTotal;
+
+    } catch (error) {
+        throw new Error(`Ошибка сброса total: ${error.message}`);
+    }
+}
+export async function getTotal(numUser) {
+    try {
+        const response = await fetch(`${SERVER_CONFIG.BASE_URL}/score/${numUser}`);
+        const data = await response.json();
+        if (!response.ok) {
+            throw new Error(`Ошибка доступа к total ${response.status}`);
+        }
+        return {
+            total: data.total
+        };
+    } catch (error) {
+        console.error('Ошибка проверки total:', error);
+    }
+}
+
+export async function checkAnswer(questionId, userAnswer) {
+    try {
+        const response = await fetch(`${SERVER_CONFIG.BASE_URL}/checkAnswer`, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({
+                questionId: questionId.toString(),
+                userAnswer: Number(userAnswer)
+            })
+        });
+
+        if (!response.ok) {
+            throw new Error(`Ошибка доступа к ответам ${response.status}`);
+        }
+
+        return await response.json();
+
+    } catch (error) {
+        throw new Error(`Ошибка проверки ответа: ${error.message}`);
+    }
+}
+//export function checkAnswer(questionId, userAnswer) {
+//    return correctAnswers[questionId] === userAnswer;
+//}
+
+//export function getCorrectAnswer(questionId) {
+//    return correctAnswers[questionId] || null;
+//}
+
+// ❌ Проверка должна происходить на сервере. Ты оправляешь номер вопроса, номер ответа. Бек сам всё проверяет и позвращает
 /*    {
     isCorrect: isCorrect,
     correctAnswer: correctAnswer
 }; */
 // у тебя же вся проверка происходит на клиенте. Клиент по минимуму должен производить бизнес-логику. Всё что можно вынести на бек - выносится туда
-export async function checkAnswer(questionId, userAnswer) {
-    try {
-        const response = await fetch(`${SERVER_CONFIG.BASE_URL}/answer`);
-        if (!response.ok) {
-            throw new Error(`Ответ не найден: ${response.status}`);
-        }
-        
-        const correctAnswers = await response.json();
-        const correctAnswer = correctAnswers[questionId];
-        
-        if (correctAnswer === undefined) {
-            throw new Error(`Вопрос ${questionId} не найден`);
-        }
-        
-        const isCorrect = (userAnswer === parseInt(correctAnswer));
-        
-        return {
-            isCorrect: isCorrect,
-            correctAnswer: correctAnswer
-        };
-    } catch (error) {
-        throw new Error(error.message);
-    }
-}
-
 
 // 💡 Правильная версия с обработкой ошибок:
 // async function getQuizData() {
