@@ -21,6 +21,16 @@ export async function getQuizData() {
         throw new Error(error.message);
     }
 }
+
+/* ❌ Очень сильно переусложняешь. Можно сделать намного проще. Я показывал это на созвоне.
+    Например, вот так:
+    1. КОгда юзер отвечает на вопрос, ты добавляешь в массив answers (в script.js) объект {answerId, questionId} (id вопроса, и id выбранного ответа). Именно id, а не индекс массива или текст ответа (для этого придется немного доработать db.json)
+    2. Когда юзер отвечает на следующий вопрос, так же добавляешь новый объект. 
+    3. В итоге, после того как ты ответишь на все вопросы у тебя в массиве будет несколько объектов (в нашем случае 2, поскольку у нас всего 2 вопроса)
+    4. Этот объект пропускаешь через JSON.stringify и в POST запросе отправляешь на бек. 
+    5. На беке, берется массив и каждый ответ проверяется на правильность (аналогично checkAnswer). 
+    6. Если ответ правильный +1 балл, если нет - ничего и в конце возвращаешь количество баллов.
+*/
 export async function incrementTotal(numUser) {
     try {
         const getResponse = await fetch(`${SERVER_CONFIG.BASE_URL}/score/${numUser}`);
@@ -91,6 +101,8 @@ export async function getTotal(numUser) {
     }
 }
 
+
+/* ✅ Всё хорошо */
 export async function checkAnswer(questionId, userAnswer) {
     try {
         const response = await fetch(`${SERVER_CONFIG.BASE_URL}/checkAnswer`, {

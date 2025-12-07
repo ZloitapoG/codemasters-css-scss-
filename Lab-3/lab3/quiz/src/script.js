@@ -8,12 +8,15 @@
   💡 - Подсказка или альтернативный вариант
 */
 
+/* ✅ Хорошая организация импортов - логичное разделение на модули */
 import { getQuizData, checkAnswer, incrementTotal, zeroTotal, getTotal } from './modules/api.js';
 import { getRandomMessage, clearButton } from './modules/utils.js';
 import { moveMessage } from './modules/moveMessage.js';
 import './styles/reset.scss';
 import './styles/style.scss';
 
+/* ⚠️ Объявление переменных через запятую работает, но менее читаемо */
+/* Лучше отдельно на каждой строке */
 let quizQuestions, quizMessages, quizMove;
 let quizMoveButton;
 let indexQuestions = 0;
@@ -114,6 +117,8 @@ function showQuestions(index) {
     {
         const answer = document.createElement('button');
         answer.type = 'button';
+        /* ⚠️ Используешь ID для хранения номера ответа. Лучше data-атрибут */
+        /* answer.dataset.answerId = i + 1; */
         answer.id = i + 1;
         // ❌ classList это объект, нужно classList.add('button') из-за этого ошибка
         // Или className = 'button' (как строка)
@@ -166,12 +171,14 @@ function analyzeAnswer(numberOfAnswer, index) {
     document.querySelectorAll('button[id]').forEach(btn => btn.classList.remove('button_check'))
     numberOfAnswerEl.classList.add('button_check');
     quizMoveButton.disabled = false;
+    
+    /* ⚠️ Тут добавляешь обработчик на клик "Ответить" */
+    /* Можно было бы вынести эту функцию отдельно для читаемости */
     quizMoveButton.addEventListener('click', async function colorAnswer() {
         // 💡 Можно короче: document.querySelectorAll('.button').forEach(btn => btn.disabled = true)
         document.querySelectorAll('button[id]').forEach(btn => btn.disabled = true)
         const questionId = index + 1;
         try {
-
             const result = await checkAnswer(questionId, numberOfAnswer);
             if (result.isCorrect) {
                 numberOfAnswerEl.classList.remove('button_check');
