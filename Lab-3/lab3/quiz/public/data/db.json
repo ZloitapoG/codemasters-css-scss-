@@ -5,10 +5,22 @@
       "number": "1. ",
       "question": "Являются ли комментарии частью DOM?",
       "answers": [
-        "нет",
-        "да",
-        "уже нет",
-        "есть нюанс.."
+        {
+          "id": 1,
+          "value": "нет"
+        },
+        {
+          "id": 2,
+          "value": "да"
+        },
+        {
+          "id": 3,
+          "value": "уже нет"
+        },
+        {
+          "id": 4,
+          "value": "есть нюанс.."
+        }
       ]
     },
     {
@@ -16,18 +28,33 @@
       "number": "2. ",
       "question": "Какой атрибут <script> для сильных и независимых скриптов?",
       "answers": [
-        "defer",
-        "alt",
-        "async",
-        "class"
+        {
+          "id": 1,
+          "value": "defer"
+        },
+        {
+          "id": 2,
+          "value": "alt"
+        },
+        {
+          "id": 3,
+          "value": "async"
+        },
+        {
+          "id": 4,
+          "value": "class"
+        }
       ]
     }
   ],
-  // Не совсем понял что это и зачем
-  "score": [
+  "correctAnswer": [
     {
-      "id": 1,
-      "total": 0
+      "questionId": 1,
+      "answerId": 2
+    },
+    {
+      "questionId": 2,
+      "answerId": 3
     }
   ]
 }

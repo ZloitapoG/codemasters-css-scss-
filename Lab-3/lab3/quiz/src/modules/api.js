@@ -31,74 +31,35 @@ export async function getQuizData() {
     5. На беке, берется массив и каждый ответ проверяется на правильность (аналогично checkAnswer). 
     6. Если ответ правильный +1 балл, если нет - ничего и в конце возвращаешь количество баллов.
 */
-export async function incrementTotal(numUser) {
-    try {
-        const getResponse = await fetch(`${SERVER_CONFIG.BASE_URL}/score/${numUser}`);
-        if (!getResponse.ok) {
-            throw new Error('Не удалось получить текущий score');
-        }
 
-        const currentData = await getResponse.json();
-        const newTotal = (currentData.total) + 1;
-        const patchResponse = await fetch(`${SERVER_CONFIG.BASE_URL}/score/${numUser}`, {
-            method: 'PATCH',
-            headers: {
-                'Content-Type': 'application/json',
-            },
-            body: JSON.stringify({
-                total: newTotal
-            })
-        });
-
-        if (!patchResponse.ok) {
-            throw new Error(`Ошибка обновления total: ${patchResponse.status}`);
-        }
-
-        return newTotal;
-
-    } catch (error) {
-        throw new Error(`Ошибка увеличения total: ${error.message}`);
+export async function getResult(answers) {
+    if (!Array.isArray(answers)) {
+        throw new Error('answers должен быть массивом');
     }
-}
-export async function zeroTotal(numUser) {
-    try {
-        const getResponse = await fetch(`${SERVER_CONFIG.BASE_URL}/score/${numUser}`);
-        if (!getResponse.ok) {
-            throw new Error('Не удалось получить текущий score');
-        }
-        const newTotal = 0;
+    let count = 0;
+    for (const element of answers) {
+        try {
+            const response = await fetch(`${SERVER_CONFIG.BASE_URL}/checkAnswer`, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({
+                    questionId: element.questionId,
+                    userAnswer: element.answerId
+                })
+            });
+            if (!response.ok) {
+                throw new Error(`Ошибка доступа к ответам пользователя: ${response.status}`);
+            }
+            const result = await response.json();
+            if (result.isCorrect) { count++ }
 
-        const patchResponse = await fetch(`${SERVER_CONFIG.BASE_URL}/score/${numUser}`, {
-            method: 'PATCH',
-            headers: {
-                'Content-Type': 'application/json',
-            },
-            body: JSON.stringify({
-                total: newTotal
-            })
-        });
-        if (!patchResponse.ok) {
-            throw new Error(`Ошибка обновления total: ${patchResponse.status}`);
+        } catch (error) {
+            throw new Error(`Ошибка проверки ответа: ${element}`);
         }
-        return newTotal;
-
-    } catch (error) {
-        throw new Error(`Ошибка сброса total: ${error.message}`);
-    }
-}
-export async function getTotal(numUser) {
-    try {
-        const response = await fetch(`${SERVER_CONFIG.BASE_URL}/score/${numUser}`);
-        const data = await response.json();
-        if (!response.ok) {
-            throw new Error(`Ошибка доступа к total ${response.status}`);
-        }
-        return {
-            total: data.total
-        };
-    } catch (error) {
-        console.error('Ошибка проверки total:', error);
-    }
+    };
+    return count;
 }
 
 
@@ -111,16 +72,17 @@ export async function checkAnswer(questionId, userAnswer) {
                 'Content-Type': 'application/json',
             },
             body: JSON.stringify({
-                questionId: questionId.toString(),
-                userAnswer: Number(userAnswer)
+                questionId: questionId,
+                userAnswer: userAnswer
             })
         });
 
         if (!response.ok) {
             throw new Error(`Ошибка доступа к ответам ${response.status}`);
         }
-
+        
         return await response.json();
+        
 
     } catch (error) {
         throw new Error(`Ошибка проверки ответа: ${error.message}`);

@@ -21,30 +21,35 @@ server.use(jsonServer.bodyParser);
 // Бек не должен никаким образом хранить инфу у себя, всё хранится в БД.
 // В следующем задании это будет критично. Так же, для сравнения ответов (правильного и тот что юзер дал) лучше использовать id этих ответов. А не индекс в массиве/сам текст ответа. Индексы могут менять, а текст ответа может быть большим или просто трудносравнивым.
 // id же всегда уникальный и никогда не меняется. Опять же, на созвоне мы про это говорили.
-
 // Другими словами - ты на бек отправляешь id вопроса, id ответа. Бек обращается к таблице correctAnswers, находит нужный вопрос, и сравнивает одинаковы ли id твоего ответа и id ответа который в таблице. Если совпали - всё хорошо, если нет, то юзер дал неправильный ответ.
-const correctAnswers = {
-        "1": 2,
-        "2": 3 
-    };
-
-server.post('/checkAnswer', (req, res) => {
+const PORT = 3000;
+server.post('/checkAnswer', async (req, res) => {
     try {
         const { questionId, userAnswer } = req.body;
-        const isCorrect = correctAnswers[questionId] === userAnswer;
+
+        const response = await fetch(`http://localhost:${PORT}/correctAnswer`);
+        if (!response.ok) {
+            throw new Error(`Ошибка доступа к ответам в БД ${response.status}`);
+        }
+
+        const key = await response.json();
+        const correctAnswerObj = key.find(e => e.questionId == questionId);
+        if(!correctAnswerObj){
+            throw new Error(`Вопрос №${questionId} не найден`);
+        }
+        const isCorrect = correctAnswerObj.answerId === userAnswer;
 
         res.json({
             isCorrect,
-            correctAnswer: correctAnswers[questionId]
+            correctAnswer: correctAnswerObj.answerId
         });
-        
+
     } catch (error) {
         console.error('Error in checkAnswer endpoint:', error);
     }
 });
 
 server.use(router);
-const PORT = 3000
 server.listen(PORT, () => {
     console.log(`Сервер: http://localhost:${PORT}`);
 });

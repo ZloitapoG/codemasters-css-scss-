@@ -9,7 +9,7 @@
 */
 
 /* ✅ Хорошая организация импортов - логичное разделение на модули */
-import { getQuizData, checkAnswer, incrementTotal, zeroTotal, getTotal } from './modules/api.js';
+import { getQuizData, checkAnswer, getResult } from './modules/api.js';
 import { getRandomMessage, clearButton } from './modules/utils.js';
 import { moveMessage } from './modules/moveMessage.js';
 import './styles/reset.scss';
@@ -17,10 +17,11 @@ import './styles/style.scss';
 
 /* ⚠️ Объявление переменных через запятую работает, но менее читаемо */
 /* Лучше отдельно на каждой строке */
-let quizQuestions, quizMessages, quizMove;
+let quizQuestions, quizMessages, quizMove;// одинаковая роль у переменных, потому и в одну строку.
 let quizMoveButton;
 let indexQuestions = 0;
-const user = 1;// допустим играет юзер №1(единственный)
+let answers = [];
+//const user = 11;// допустим играет юзер №1(единственный)
 
 document.addEventListener('DOMContentLoaded', async function () {
     try {
@@ -89,7 +90,7 @@ function reStart() {
 
 async function startQuiz() {
     indexQuestions = 0;
-    await zeroTotal(user);
+    
     // ⚠️ Каждый раз добавляешь новый обработчик, они будут накапливаться
     // Лучше использовать clearButton или removeEventListener перед добавлением
     quizMoveButton = clearButton(quizMoveButton);
@@ -112,22 +113,22 @@ function showQuestions(index) {
     // ✅ Хорошо используешь const
     //const countAnswers = quizQuestions[index].answers.length;
     // 💡 Можно использовать forEach вместо for:
-    quizQuestions[index].answers.forEach((answerText, i) =>
+    quizQuestions[index].answers.forEach((answerObj) =>
     //for (let i = 0; i < countAnswers; i++) 
     {
         const answer = document.createElement('button');
         answer.type = 'button';
         /* ⚠️ Используешь ID для хранения номера ответа. Лучше data-атрибут */
         /* answer.dataset.answerId = i + 1; */
-        answer.id = i + 1;
+        answer.id = answerObj.id;
         // ❌ classList это объект, нужно classList.add('button') из-за этого ошибка
         // Или className = 'button' (как строка)
         answer.classList.add('button');
         // ⚠️ Ненужные фигурные скобки в шаблонной строке, можно просто:
         // answer.textContent = quizQuestions[index].answers[i];
-        answer.textContent = answerText;
+        answer.textContent = answerObj.value;
         // ✅ Правильно используешь addEventListener
-        answer.addEventListener('click', () => analyzeAnswer(i + 1, index));
+        answer.addEventListener('click', () => analyzeAnswer(answerObj.id, index));
         quizVariantsEl.append(answer);
     })
 }
@@ -142,12 +143,13 @@ async function nextQuestion() {
     indexQuestions++;
     if (indexQuestions >= quizQuestions.length) {
         quizMoveButton.disabled = false;
-        const result = await getTotal(user);
+        console.log(answers);
+        const result = await getResult(answers);
         quizMoveButton.textContent = quizMove[2];
         quizMoveButton = clearButton(quizMoveButton);
         quizVariantsEl.classList.add('variants__container_result');
         questionTextEl.innerHTML = '<div>Квиз подошел к концу, твой результат:</div>';
-        quizVariantsEl.innerHTML = `<div>Из ${quizQuestions.length} вопросов ты ответил на ${result.total}, поздравляем!</div>`;
+        quizVariantsEl.innerHTML = `<div>Из ${quizQuestions.length} вопросов ты ответил на ${result}, поздравляем!</div>`;
         messageEl.textContent = quizMessages.startEnd[1];
         quizMoveButton.addEventListener('click', () => reStart());
     }
@@ -159,7 +161,6 @@ async function nextQuestion() {
         showQuestions(indexQuestions);
     }
 }
-// ⚠️ Опечатка в названии функции: "analizeAnswer" вместо "analyzeAnswer"
 function analyzeAnswer(numberOfAnswer, index) {
     const numberOfAnswerEl = document.getElementById(numberOfAnswer);
     const messageEl = document.querySelector('.message');
@@ -180,11 +181,11 @@ function analyzeAnswer(numberOfAnswer, index) {
         const questionId = index + 1;
         try {
             const result = await checkAnswer(questionId, numberOfAnswer);
+            answers.push({questionId: questionId, answerId: numberOfAnswer});
             if (result.isCorrect) {
                 numberOfAnswerEl.classList.remove('button_check');
                 numberOfAnswerEl.classList.add('button_correct');
                 messageEl.textContent = getRandomMessage(quizMessages.correctMessage);
-                await incrementTotal(user);
                 /* 
                 ❌ Логику по подсчёту ответов лучше вынести на бек. Отправляешь массив объектов (вопрос, ответ) на бек, а уже бек всё подсчитывает.
                     Логика по подсчёт обьычно чуть сложнее, поэтому на фронте держать её не очень удобно, тем более в таком виде (в этой функции много всего навалено и очень тяжело читать такой код)
