@@ -1,0 +1,14 @@
+{
+  "name": "quiz",
+  "dependencies": {
+    "@tailwindcss/cli": "^4.1.18",
+    "tailwindcss": "^4.1.18"
+  },
+  "scripts": {
+    "build-css": "@tailwindcss -i ./src/styles/input.css -o ./src/styles/index.css",
+    "dev": "parcel public/index.html"
+  },
+  "devDependencies": {
+    "parcel": "^2.12.0"
+  }
+}
