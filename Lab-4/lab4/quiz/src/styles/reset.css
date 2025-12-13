@@ -14,3 +14,12 @@ h1, h2, h3, h4, h5, h6 {
   text-align: inherit;
   opacity: inherit;
 }
+
+body {
+  display: flex;
+  justify-content: center;
+  font-family: "Fira Code", monospace;
+  background-color: rgba(243, 240, 41, 0.603);
+  min-height: 100vh;
+  padding: 0 20px;
+}
