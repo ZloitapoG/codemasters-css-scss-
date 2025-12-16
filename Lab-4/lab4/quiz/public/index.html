@@ -9,10 +9,39 @@
     />
     <link rel="icon" href="./favicon-quiz.svg" />
     <!-- Подключаем скомпилированный CSS -->
-    <link href="../src/styles/index.css" rel="stylesheet">
+    <link href="../src/styles/index.css" rel="stylesheet" />
     <title>Quiz JS</title>
   </head>
-  <body>
-    <h1 class="txt">Hello world!</h1>
+  <body
+    class="flex justify-center bg-[rgba(243,240,41,0.603)] min-h-screen py-0 px-[20px]"
+  >
+    <div class="container">
+      <div class="container__quiz">
+        <main class = "container__quiz-background">
+          <div class="beehive beehive_tablet beehive_mobileL">
+            <div class="beehive__message beehive__message_mobileL">
+             <div class="beehive__message-img beehive__message-img_mobileL">
+              <div class="message message_laptop message_tablet "></div>
+             </div>
+            </div>
+            <div class="beehive__bee beehive__bee_tablet beehive__bee_mobileL">
+              <img
+                src="../public/bee.svg"
+                class="beehive__bee-img"
+                alt="quiz-mascot"
+              />
+            </div>
+            <div class="beehive__quiz">
+               <div id="quizWindow" class="beehive__quiz-window">
+                <h1 class="head">Quiz JavaScript</h1>
+                <h2 id = questionText class="question"> <span id="number" ></span></h2>
+                <div id="quizVariants" class="variants-container">
+                </div>                
+              </div>
+            </div>
+          </div>
+        </main>
+      </div>
+    </div>
   </body>
 </html>
