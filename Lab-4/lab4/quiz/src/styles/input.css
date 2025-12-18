@@ -3,138 +3,152 @@
 
 @layer base {
   body {
-   display: flex;
-   font-family: "Fira Code", monospace;
-   background-color: rgba(243, 240, 41, 0.603);
-   min-height: 100vh;
-   padding: 0 20px;
+    display: flex;
+    font-family: "Fira Code", monospace;
+    background-color: rgba(243, 240, 41, 0.603);
+    min-height: 100vh;
+    padding: 0 20px;
   }
 
   * {
-   margin: 0;
-   padding: 0;
-   box-sizing: border-box;
-}
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
 
-h1, h2, h3, h4, h5, h6 {
-   margin: 0;
-   padding: 0;
-   font-size: inherit;
-   font-weight: inherit;
-   line-height: inherit;
-   color: inherit;
-   text-align: inherit;
-   opacity: inherit;
-}
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    margin: 0;
+    padding: 0;
+    font-size: inherit;
+    font-weight: inherit;
+    line-height: inherit;
+    color: inherit;
+    text-align: inherit;
+    opacity: inherit;
+  }
 }
 /*в структуре html*/
-.container {
-  @apply flex items-center mx-auto w-full max-w-[clamp(700px,80vw,1200px)];
-}
-.container__quiz {
-  @apply flex items-center mx-auto w-full max-w-[clamp(700px,80vw,1200px)];
-  @apply min-h-[700px];
-}
-.container__quiz-background {
-  @apply flex items-center mx-auto w-full max-w-[clamp(700px,80vw,1200px)];
-  @apply min-h-[700px];
+@layer components {
+  .container {
+    @apply flex items-center mx-auto w-full max-w-[clamp(700px,80vw,1200px)];
+  }
+  .container__quiz {
+    @apply flex items-center mx-auto w-full max-w-[clamp(700px,80vw,1200px)];
+    @apply min-h-[700px];
+  }
+  .container__quiz-background {
+    @apply flex items-center mx-auto w-full max-w-[clamp(700px,80vw,1200px)];
+    @apply min-h-[700px];
 
-  @apply justify-center h-full min-h-[inherit] bg-[url(../../public/background.png)];
-  @apply bg-cover bg-center bg-no-repeat rounded-[15px] border-2 border-amber-100;
-}
-.beehive {
-  @apply grid h-auto w-[min(700px,85vw)] grid-cols-[auto_min(350px,55vw)] gap-x-[15px];
-  @apply [grid-template-areas:'A_C'_'B_C'];
-}
-.beehive__message {
-  @apply flex justify-end [grid-area:A];
-}
-.beehive__message-img {
-  @apply flex justify-center items-center relative bg-[url(../../public/message.svg)];
-  @apply bg-contain bg-no-repeat bg-center h-[200px] w-[clamp(150px,30vw,250px)];
-}
-.beehive__bee {
-  @apply flex justify-end [grid-area:B] items-end;
-}
-.beehive__bee-img {
-  @apply max-w-[clamp(150px,30vw,350px)];
-}
-.beehive__quiz {
-  @apply flex [grid-area:C] items-end;
-}
-.beehive__quiz-window {
-  @apply flex flex-col items-center w-[90%] h-[350px] rounded-[15px] bg-amber-100 px-[10px] py-0;
-}
-.head {
-  @apply text-[clamp(20px,5vw,24px)] px-0 py-[20px] relative pb-[15px] text-center;
-  @apply after:content-[''] after:absolute after:bottom-0 after:left-[10px] after:border-b-4 after:border-b-amber-600 after:w-[100%]; 
-}
-.question {
-  @apply text-[clamp(14px,4vw,18px)] w-[100%] px-0 py-[20px] border-b-2 border-b-amber-950;
-}
-.variants-container {
-  @apply grid h-auto w-[100%] grid-cols-[1fr_1fr] gap-x-[10px] grid-rows-[1fr_1fr] gap-y-[15px];
-  @apply [grid-template-areas:'D_E'_'F_G'] px-0 py-[15px] border-b-2 border-b-amber-950;
-}
+    @apply justify-center h-full min-h-[inherit] bg-[url(../../public/background.png)];
+    @apply bg-cover bg-center bg-no-repeat rounded-[15px] border-2 border-amber-100;
+  }
+  .beehive {
+    @apply grid h-auto w-[min(700px,85vw)] grid-cols-[auto_min(350px,55vw)] gap-x-[15px];
 
-/*подключаемые*/
-.variants-container_result {
-  @apply grid-cols-[1fr] grid-rows-[1fr] [grid-template-areas:'D'] justify-center content-center text-center;
-}
-.button {
-  @apply text-[clamp(12px,4vw,18px)] w-[100%] max-w-[clamp(50px,30vw,150px)] h-[clamp(30px,10vw,45px)] border-[1px] border-b-amber-950;
-  @apply rounded-[15px] tracking-[2%] cursor-pointer;
-  @apply active:brightness-[0.9] active:translate-y-1;
-}
-.button_next {
-  @apply bg-amber-300 max-w-[clamp(50px,30vw,120px)] h-[clamp(30px,10vw,35px)] text-[clamp(12px,4vw,16px)];
-}
-.button_check {
-  @apply bg-[var(--check-color)];
-}
-.button_correct {
-  @apply bg-[var(--correct-color)];
-}
-.button_wrong {
-  @apply bg-[var(--wrong-color)];
-}
-/*медиа-запросы*/
-/*------------------------1024--------------------*/
-.message_laptop {
-  @apply text-[20px];
-}
-.button_laptop {
-  @apply text-[16px];
-}
-/*------------------------768---------------------*/
-.message_tablet {
-  @apply text-[18px];
-}
-.button_tablet {
-  @apply text-[14px];
-}
-.beehive_tablet {
-  @apply gap-x-[5px];
-}
-.beehive__bee_tablet {
-  @apply items-start;
-}
-.beehive__message_tablet {
-  @apply items-end;
-}
-/*-------------------------425---------------------*/
-.beehive_mobileL {
-  @apply [grid-template-areas:'B_A'_'C_C'];
-}
-.beehive__bee_mobileL {
-  @apply items-center;
-}
-.beehive__message_mobileL {
-  @apply justify-start;
-}
-.beehive__message-img_mobileL {
-  @apply bg-[url(../../public/message-phone.png)];
-}
-.message_mobileL {
-  @apply mb-[20px] max-w-[148px] pl-[24px] pr-[16px];
+    @media (max-width: 767px) {
+      @apply grid-cols-2 grid-rows-2 gap-x-[5px];
+    }
+  }
+  .beehive__message {
+    @apply col-span-1 row-start-1 flex justify-end;
+
+    @media (max-width: 767px) {
+      @apply col-span-1 col-start-2 items-end justify-start;
+    }
+    @media (max-width: 424px) {
+      @apply justify-start pb-[35px];
+    }
+  }
+  .message {
+    @apply text-center text-[18px] tracking-[-2.5px] max-h-[100px] max-w-[180px] px-0 py-[20px] mb-[50px] mr-[10%] self-center ml-[25px] border-2 border-amber-950;
+
+    @media (max-width: 1024px) {
+     @apply text-[20px];
+    }
+     @media (max-width: 767px) {
+       @apply text-[18px] max-h-[130px];
+    }
+     @media (max-width: 424px) {
+      @apply mb-[20px] max-w-[148px] pl-[24px] pr-[16px] ;
+    }
+    
+  }
+  .beehive__message-img {
+    @apply flex justify-start items-start relative bg-[url(../../public/message.svg)];
+    @apply bg-contain bg-no-repeat bg-center h-[200px] w-[clamp(150px,30vw,250px)];
+
+    @media (max-width: 767px) {
+      @apply bg-[url(../../public/message-phone.png)];
+    }
+  }
+  .beehive__bee {
+    @apply col-span-1 row-start-2 flex justify-end items-end;
+
+    @media (max-width: 767px) {
+      @apply col-span-1 row-start-1 items-end pb-[20px];
+    }
+    @media (max-width: 424px) {
+      @apply pb-[35px];
+    }
+  }
+  .beehive__bee-img {
+    @apply max-w-[clamp(165px,30vw,350px)];
+  }
+  .beehive__quiz {
+    @apply row-span-2 col-start-2 flex items-end;
+
+    @media (max-width: 767px) {
+      @apply col-span-2 row-start-2 pb-[20px] justify-center;
+    }
+  }
+  .beehive__quiz-window {
+    @apply flex flex-col items-center w-[90%] h-[350px] rounded-[15px] bg-amber-100 px-[10px] py-0;
+  }
+  .head {
+    @apply text-[clamp(20px,5vw,24px)] px-0 py-[20px] relative pb-[15px] text-center;
+    @apply after:content-[''] after:absolute after:bottom-0 after:left-[10px] after:border-b-4 after:border-b-amber-600 after:w-[100%];
+  }
+  .question {
+    @apply text-[clamp(14px,4vw,18px)] w-[100%] px-0 py-[20px] border-b-2 border-b-amber-950;
+  }
+  .variants-container {
+    @apply grid h-auto w-[100%] grid-cols-[1fr_1fr] gap-x-[10px] grid-rows-[1fr_1fr] gap-y-[15px];
+    @apply [grid-template-areas:'D_E'_'F_G'] px-0 py-[15px] border-b-2 border-b-amber-950;
+  }
+
+
+
+  /*подключаемые*/
+  .variants-container_result {
+    @apply grid-cols-[1fr] grid-rows-[1fr] [grid-template-areas:'D'] justify-center content-center text-center;
+  }
+  .button {
+    @apply text-[clamp(12px,4vw,18px)] w-[100%] max-w-[clamp(50px,30vw,150px)] h-[clamp(30px,10vw,45px)] border-[1px] border-b-amber-950;
+    @apply rounded-[15px] tracking-[2%] cursor-pointer;
+    @apply active:brightness-[0.9] active:translate-y-1;
+    @media (max-width: 1024px) {
+      @apply text-[16px];
+    }
+    @media (max-width: 767px) {
+      @apply text-[14px];
+    }
+  }
+  .button_next {
+    @apply bg-amber-300 max-w-[clamp(50px,30vw,120px)] h-[clamp(30px,10vw,35px)] text-[clamp(12px,4vw,16px)];
+  }
+  .button_check {
+    @apply bg-[var(--check-color)];
+  }
+  .button_correct {
+    @apply bg-[var(--correct-color)];
+  }
+  .button_wrong {
+    @apply bg-[var(--wrong-color)];
+  }
 }
