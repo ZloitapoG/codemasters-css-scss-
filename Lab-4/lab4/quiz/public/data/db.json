@@ -1,0 +1,60 @@
+{
+  "questions": [
+    {
+      "id": 1,
+      "number": "1. ",
+      "question": "Являются ли комментарии частью DOM?",
+      "answers": [
+        {
+          "id": 1,
+          "value": "нет"
+        },
+        {
+          "id": 2,
+          "value": "да"
+        },
+        {
+          "id": 3,
+          "value": "уже нет"
+        },
+        {
+          "id": 4,
+          "value": "есть нюанс.."
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "number": "2. ",
+      "question": "Какой атрибут <script> для сильных и независимых скриптов?",
+      "answers": [
+        {
+          "id": 1,
+          "value": "defer"
+        },
+        {
+          "id": 2,
+          "value": "alt"
+        },
+        {
+          "id": 3,
+          "value": "async"
+        },
+        {
+          "id": 4,
+          "value": "class"
+        }
+      ]
+    }
+  ],
+  "correctAnswer": [
+    {
+      "questionId": 1,
+      "answerId": 2
+    },
+    {
+      "questionId": 2,
+      "answerId": 3
+    }
+  ]
+}
