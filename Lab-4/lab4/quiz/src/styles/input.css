@@ -80,7 +80,7 @@
     
   }
   .beehive__message-img {
-    @apply flex justify-start items-start relative bg-[url(../../public/message.svg)];
+    @apply flex justify-center items-start relative bg-[url(../../public/message.svg)];
     @apply bg-contain bg-no-repeat bg-center h-[200px] w-[clamp(150px,30vw,250px)];
 
     @media (max-width: 767px) {
@@ -115,14 +115,13 @@
     @apply after:content-[''] after:absolute after:bottom-0 after:left-[10px] after:border-b-4 after:border-b-amber-600 after:w-[100%];
   }
   .question {
-    @apply text-[clamp(14px,4vw,18px)] w-[100%] px-0 py-[20px] border-b-2 border-b-amber-950;
+    @apply text-[clamp(14px,4vw,18px)] w-[100%] px-0 py-[5px];
   }
   .variants-container {
     @apply grid h-auto w-[100%] grid-cols-[1fr_1fr] gap-x-[10px] grid-rows-[1fr_1fr] gap-y-[15px];
-    @apply [grid-template-areas:'D_E'_'F_G'] px-0 py-[15px] border-b-2 border-b-amber-950;
+    @apply [grid-template-areas:'D_E'_'F_G'] px-0 py-[15px];
+    @apply place-items-center;
   }
-
-
 
   /*подключаемые*/
   .variants-container_result {
@@ -131,7 +130,7 @@
   .button {
     @apply text-[clamp(12px,4vw,18px)] w-[100%] max-w-[clamp(50px,30vw,150px)] h-[clamp(30px,10vw,45px)] border-[1px] border-b-amber-950;
     @apply rounded-[15px] tracking-[2%] cursor-pointer;
-    @apply active:brightness-[0.9] active:translate-y-1;
+    @apply active:brightness-[0.9] active:translate-y-[0.5px];
     @media (max-width: 1024px) {
       @apply text-[16px];
     }

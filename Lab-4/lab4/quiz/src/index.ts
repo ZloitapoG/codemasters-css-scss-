@@ -1,8 +1,6 @@
 import { getQuizData, checkAnswer, getResult } from "./modules/api.js";
 import { getRandomMessage, clearButton } from "./modules/utils.js";
 import { moveMessage } from "./modules/moveMessage.js";
-//import './styles/';
-//import './styles/style.css';
 
 let quizQuestions;
 let quizMessages;
@@ -10,7 +8,6 @@ let quizMove;
 let quizMoveButton;
 let indexQuestions = 0;
 let answers = [];
-
 
 document.addEventListener("DOMContentLoaded", async function () {
   try {
@@ -49,13 +46,12 @@ function preQuiz() {
     throw new Error(`Не найдены элементы DOM при подготовке к квизу preQuiz`);
   }
   quizWindowEl.classList.add("beehive__quiz-window_start");
-  quizVariantsEl.classList.remove("variants__container_result");
+  quizVariantsEl.classList.remove("variants-container_result");
   quizMoveButton.textContent = quizMove[1];
   quizMoveButton.disabled = true;
-
   messageEl.textContent = quizMessages.startEnd[0];
-
   quizVariantsEl.textContent = "";
+  answers = [];
   startQuiz();
 }
 
@@ -102,13 +98,9 @@ function showQuestions(index) {
     {
       const answer = document.createElement("button");
       answer.type = "button";
-
       answer.id = answerObj.id;
-
       answer.classList.add("button");
-
       answer.textContent = answerObj.value;
-     
       answer.addEventListener("click", () =>
         analyzeAnswer(answerObj.id, index)
       );
@@ -137,7 +129,7 @@ async function nextQuestion() {
     const result = await getResult(answers);
     quizMoveButton.textContent = quizMove[2];
     quizMoveButton = clearButton(quizMoveButton);
-    quizVariantsEl.classList.add("variants__container_result");
+    quizVariantsEl.classList.add("variants-container_result");
     questionTextEl.innerHTML =
       "<div>Квиз подошел к концу, твой результат:</div>";
     quizVariantsEl.innerHTML = `<div>Из ${quizQuestions.length} вопросов ты ответил на ${result}, поздравляем!</div>`;
@@ -166,7 +158,6 @@ function analyzeAnswer(numberOfAnswer, index) {
     .forEach((btn) => btn.classList.remove("button_check"));
   numberOfAnswerEl.classList.add("button_check");
   quizMoveButton.disabled = false;
-
 
   quizMoveButton.addEventListener("click", async function colorAnswer() {
 
