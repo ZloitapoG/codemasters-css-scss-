@@ -22,7 +22,7 @@
     //"noImplicitAny": true, Включить!!!
     // Stricter Typechecking Options
     "noUncheckedIndexedAccess": true,
-    "exactOptionalPropertyTypes": true,
+    //"exactOptionalPropertyTypes": true, Включить! наверное
 
     // Style Options
     // "noImplicitReturns": true,

@@ -45,16 +45,16 @@ server.post('/result', async (req, res) => {
         if (!response.ok) {
             throw new Error(`Ошибка доступа к ответам в БД ${response.status}`);
         }
-const key = await response.json();
+        const key = await response.json();
         if (answers.length !== key.length) {
             throw new Error('Количество ответов не корректно, возможно квиз пройден не до конца');
         }
         let result = 0;
-        
+
         answers.forEach((element) => {
             const correctAnswerObj = key.find(e => e.questionId === element.questionId);
             if (!correctAnswerObj) {
-                throw new Error(`Вопрос №${questionId} не найден`);
+                throw new Error(`Вопрос №${element.questionId} не найден`);
             }
             if (correctAnswerObj.answerId === element.answerId) { result++ }
         }

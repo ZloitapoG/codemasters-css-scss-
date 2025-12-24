@@ -1,5 +1,5 @@
 import { getQuizData, checkAnswer, getResult } from "./modules/api.js";
-import { getRandomMessage, clearButton } from "./modules/utils.js";
+import { getRandomMessage, clearButton, checkDiv, checkHeading, checkButton, checkSpan } from "./modules/utils.js";
 import { moveMessage } from "./modules/moveMessage.js";
 
 let quizQuestions;
@@ -12,11 +12,9 @@ let answers = [];
 document.addEventListener("DOMContentLoaded", async function () {
   try {
     const { questions } = await getQuizData();
-    const messageEl = document.querySelector(".message");
-    const quizWindowEl = document.getElementById("quizWindow");
-    if (messageEl === null || quizWindowEl === null) {
-      throw new Error(`Не найдены элементы DOM при загрузке страницы`);
-    }
+    const messageEl = checkDiv(document.querySelector(".message"));
+    const quizWindowEl = checkDiv(document.getElementById("quizWindow"));
+
     quizQuestions = questions;
     quizMessages = moveMessage.message;
     quizMove = moveMessage.move;
@@ -24,7 +22,6 @@ document.addEventListener("DOMContentLoaded", async function () {
     const moveButton = document.createElement("button");
     moveButton.className = "button button_next";
     moveButton.type = "button";
-  
     moveButton.addEventListener("click", preQuiz);
     moveButton.textContent = quizMove[0];
 
@@ -39,12 +36,10 @@ document.addEventListener("DOMContentLoaded", async function () {
 });
 
 function preQuiz() {
-  const quizVariantsEl = document.getElementById("quizVariants");
-  const messageEl = document.querySelector(".message");
-  const quizWindowEl = document.getElementById("quizWindow");
-  if (quizVariantsEl === null || messageEl === null || quizWindowEl === null) {
-    throw new Error(`Не найдены элементы DOM при подготовке к квизу preQuiz`);
-  }
+  const quizVariantsEl = checkDiv(document.getElementById("quizVariants"));
+  const messageEl = checkDiv(document.querySelector(".message"));
+  const quizWindowEl = checkDiv(document.getElementById("quizWindow"));
+ 
   quizWindowEl.classList.add("beehive__quiz-window_start");
   quizVariantsEl.classList.remove("variants-container_result");
   quizMoveButton.textContent = quizMove[1];
@@ -56,16 +51,13 @@ function preQuiz() {
 }
 
 function reStart() {
-  const quizVariantsEl = document.getElementById("quizVariants");
-  const questionTextEl = document.getElementById("questionText");
-  if (quizVariantsEl === null || questionTextEl === null) {
-    throw new Error(`Не найдены элементы DOM при перезапуске квиза reStart()`);
-  }
+  const quizVariantsEl = checkDiv(document.getElementById("quizVariants"));
+  const questionTextEl = checkHeading(document.getElementById("questionText"));
+
   quizMoveButton = clearButton(quizMoveButton);
   quizMoveButton.textContent = quizMove[0];
   questionTextEl.innerHTML = '<span id="number" ></span>';
   quizVariantsEl.textContent = "Попробовать еще раз?";
-
   quizMoveButton.addEventListener("click", () => preQuiz());
 }
 
@@ -77,16 +69,11 @@ async function startQuiz() {
   showQuestions(indexQuestions);
 }
 function showQuestions(index) {
-  const numberEl = document.getElementById("number");
-  const questionTextEl = document.getElementById("questionText");
-  const quizVariantsEl = document.getElementById("quizVariants");
-  const ghostEl = quizQuestions[index];
-  if (quizVariantsEl === null || questionTextEl === null || numberEl === null) {
-    throw new Error(
-      `Не найдены элементы DOM при отображении вопроса showQuestions(index)`
-    );
-  }
+  const numberEl = checkSpan(document.getElementById("number"));
+  const questionTextEl = checkHeading(document.getElementById("questionText"));
+  const quizVariantsEl = checkDiv(document.getElementById("quizVariants"));
 
+  const ghostEl = quizQuestions[index];
   if (ghostEl === undefined) {
     throw new Error(`Вышли за границы массива вопросов квиза`);
   }
@@ -110,22 +97,13 @@ function showQuestions(index) {
 }
 
 async function nextQuestion() {
-  const quizVariantsEl = document.getElementById("quizVariants");
-  const questionTextEl = document.getElementById("questionText");
-  const messageEl = document.querySelector(".message");
-  if (
-    quizVariantsEl === null ||
-    questionTextEl === null ||
-    messageEl === null
-  ) {
-    throw new Error(
-      "Не найдены элементы DOM при отображении следующего вопроса nextQuestion()"
-    );
-  }
+  const quizVariantsEl = checkDiv(document.getElementById("quizVariants"));
+  const questionTextEl = checkDiv(document.getElementById("questionText"));
+  const messageEl = checkDiv(document.querySelector(".message"));
+
   indexQuestions++;
   if (indexQuestions >= quizQuestions.length) {
     quizMoveButton.disabled = false;
-    console.log(answers);
     const result = await getResult(answers);
     quizMoveButton.textContent = quizMove[2];
     quizMoveButton = clearButton(quizMoveButton);
@@ -144,13 +122,8 @@ async function nextQuestion() {
   }
 }
 function analyzeAnswer(numberOfAnswer, index) {
-  const numberOfAnswerEl = document.getElementById(numberOfAnswer);
-  const messageEl = document.querySelector(".message");
-  if (numberOfAnswerEl === null || messageEl === null) {
-    throw new Error(
-      `Не найдены элементы DOM при обработке ответа ${numberOfAnswer} analyzeAnswer(numberOfAnswer, index)`
-    );
-  }
+  const numberOfAnswerEl = checkButton(document.getElementById(numberOfAnswer));
+  const messageEl = checkDiv(document.querySelector(".message"));
   quizMoveButton = clearButton(quizMoveButton);
 
   document
@@ -174,12 +147,8 @@ function analyzeAnswer(numberOfAnswer, index) {
 
       } else {
         const correctAnswer = result.correctAnswer;
-        const correctAnswerEl = document.getElementById(correctAnswer);
-        if (correctAnswerEl === null) {
-          throw new Error(
-            "Не найден элемент DOM, соответствующий правильному ответу квиза analyzeAnswer(numberOfAnswer, index)"
-          );
-        }
+        const correctAnswerEl = checkButton(document.getElementById(correctAnswer));
+
         numberOfAnswerEl.classList.remove("button_check");
         numberOfAnswerEl.classList.add("button_wrong");
         correctAnswerEl.classList.add("button_correct");
