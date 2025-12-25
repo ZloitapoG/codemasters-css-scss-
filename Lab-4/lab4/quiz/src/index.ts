@@ -1,31 +1,30 @@
 import { getQuizData, checkAnswer, getResult } from "./modules/api.js";
 import { getRandomMessage, clearButton, checkDiv, checkHeading, checkButton, checkSpan } from "./modules/utils.js";
-import { Move,startEnd, wrongMessage, correctMessage } from "./modules/moveMessage.js";
+import { Move, startEnd, wrongMessage, correctMessage } from "./modules/moveMessage.js";
 import type { IAnswers, IQuestions, IUserAnswers } from "./modules/types.js";
-let quizQuestions:IQuestions[];
-let quizMoveButton;
+let quizQuestions: IQuestions[];
+let quizMoveButton: HTMLButtonElement;
 let indexQuestions = 0;
 let answers: IUserAnswers[] = [];
 let currentAnswer: IUserAnswers;
 document.addEventListener("DOMContentLoaded", async function () {
   try {
     const questions = await getQuizData();
+    quizQuestions = questions;
+
     const messageEl = checkDiv(document.querySelector(".message"));
     const quizWindowEl = checkDiv(document.getElementById("quizWindow"));
+    const moveButton: HTMLButtonElement = document.createElement("button");
 
-    quizQuestions = questions;
- 
-    const moveButton = document.createElement("button");
     moveButton.className = "button button_next";
     moveButton.type = "button";
-    moveButton.addEventListener("click", preQuiz);
     moveButton.textContent = Move.Start;
-
-    messageEl.textContent = startEnd.Start;
+    moveButton.addEventListener("click", preQuiz);
     quizWindowEl.append(moveButton);
     quizMoveButton = moveButton;
-  } catch (error) {
+    messageEl.textContent = startEnd.Start;
 
+  } catch (error) {
     document.querySelector(".message").textContent = startEnd.ErrorUPQuestions;
   }
 });
@@ -34,7 +33,7 @@ function preQuiz() {
   const quizVariantsEl = checkDiv(document.getElementById("quizVariants"));
   const messageEl = checkDiv(document.querySelector(".message"));
   const quizWindowEl = checkDiv(document.getElementById("quizWindow"));
- 
+
   quizWindowEl.classList.add("beehive__quiz-window_start");
   quizVariantsEl.classList.remove("variants-container_result");
   quizMoveButton.textContent = Move.Answer;
@@ -58,16 +57,15 @@ function reStart() {
 
 async function startQuiz() {
   indexQuestions = 0;
-
   quizMoveButton = clearButton(quizMoveButton);
   quizMoveButton.addEventListener("click", nextQuestion);
   showQuestions(indexQuestions);
 }
-function showQuestions(index) {
+
+function showQuestions(index: number) {
   const numberEl = checkSpan(document.getElementById("number"));
   const questionTextEl = checkHeading(document.getElementById("questionText"));
   const quizVariantsEl = checkDiv(document.getElementById("quizVariants"));
-
   const ghostEl = quizQuestions[index];
   if (ghostEl === undefined) {
     throw new Error(`Вышли за границы массива вопросов квиза`);
@@ -75,20 +73,19 @@ function showQuestions(index) {
   numberEl.append(quizQuestions[index].number);
   questionTextEl.append(quizQuestions[index].question);
 
-  quizQuestions[index].answers.forEach((answerObj) =>
-    {
-      const answer = document.createElement("button");
-      answer.type = "button";
-      answer.id = answerObj.id;
-      answer.classList.add("button");
-      answer.textContent = answerObj.value;
-      answer.addEventListener("click", () => {
-        currentAnswer = {questionId:index, answerId: index}
-        analyzeAnswer(currentAnswer);
+  quizQuestions[index].answers.forEach((answerObj) => {
+    const answerButton = document.createElement("button");
+    answerButton.type = "button";
+    answerButton.id = String(answerObj.id);
+    answerButton.classList.add("button");
+    answerButton.textContent = answerObj.value;
+    answerButton.addEventListener("click", () => {
+      currentAnswer = { questionId: index + 1, answerId: Number(answerButton.id) }
+      analyzeAnswer(currentAnswer);
 
-      });
-      quizVariantsEl.append(answer);
-    }
+    });
+    quizVariantsEl.append(answerButton);
+  }
   );
 }
 
@@ -117,26 +114,27 @@ async function nextQuestion() {
     showQuestions(indexQuestions);
   }
 }
-function analyzeAnswer(numberOfAnswer: number, index) {
+function analyzeAnswer(currentAnswer: IUserAnswers) {
+  const questionId: number = currentAnswer.questionId;
+  const numberOfAnswer: number = currentAnswer.answerId;
   const numberOfAnswerEl = checkButton(document.getElementById(String(numberOfAnswer)));
   const messageEl = checkDiv(document.querySelector(".message"));
   quizMoveButton = clearButton(quizMoveButton);
 
-  document
-    .querySelectorAll("button[id]")
-    .forEach((btn) => btn.classList.remove("button_check"));
+  document.querySelectorAll("button[id]").forEach(
+    (btn) => btn.classList.remove("button_check")
+  );
   numberOfAnswerEl.classList.add("button_check");
   quizMoveButton.disabled = false;
 
   quizMoveButton.addEventListener("click", async function colorAnswer() {
     const buttonsEl = document.querySelectorAll("button[id]");
     buttonsEl.forEach((btn) => ((btn as HTMLButtonElement).disabled = true));
-    const questionId = index + 1;
     try {
-      currentAnswer = {questionId:questionId, answerId:numberOfAnswer}
+      currentAnswer = { questionId: questionId, answerId: numberOfAnswer }
       const result = await checkAnswer(currentAnswer);
       answers.push({ questionId: questionId, answerId: numberOfAnswer });
-      if (result.isCorrect) {      
+      if (result.isCorrect) {
         numberOfAnswerEl.classList.remove("button_check");
         numberOfAnswerEl.classList.add("button_correct");
         messageEl.textContent = getRandomMessage(correctMessage);
