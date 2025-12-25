@@ -1,6 +1,6 @@
 import { SERVER_CONFIG } from "../config.js";
-
-export async function getQuizData() {
+import type { IAnswers, IQuestions, IUserAnswers } from "./types.js";
+export async function getQuizData(): Promise<IQuestions[]> {
     try {
         const questionsRes = await fetch(`${SERVER_CONFIG.BASE_URL}/questions`);
         if (!questionsRes.ok) {
@@ -8,17 +8,14 @@ export async function getQuizData() {
                 `Ошибка загрузки данных ${questionsRes.status} : вопросы не загружены`
             );
         }
-
-        const questions = await questionsRes.json();
-        return { questions };
+        const questions:IQuestions[] = await questionsRes.json();
+        return questions;
     } catch (error) {
         throw new Error(error.message);
     }
 }
-export async function getResult(answers) {
-    if (!Array.isArray(answers)) {
-        throw new Error("answers должен быть массивом");
-    }
+
+export async function getResult(answers:IUserAnswers[]) {
     try {
         const response = await fetch(`${SERVER_CONFIG.BASE_URL}/result`, {
             method: "POST",
@@ -41,7 +38,7 @@ export async function getResult(answers) {
 }
 
 /* ✅ Всё хорошо */
-export async function checkAnswer(questionId, userAnswer) {
+export async function checkAnswer(answer:IUserAnswers) {
     try {
         const response = await fetch(`${SERVER_CONFIG.BASE_URL}/checkAnswer`, {
             method: "POST",
@@ -49,15 +46,14 @@ export async function checkAnswer(questionId, userAnswer) {
                 "Content-Type": "application/json",
             },
             body: JSON.stringify({
-                questionId: questionId,
-                userAnswer: userAnswer,
+                questionId: answer.questionId,
+                userAnswer: answer.answerId,
             }),
         });
 
         if (!response.ok) {
             throw new Error(`Ошибка доступа к ответам ${response.status}`);
         }
-
         return await response.json();
 
     } catch (error) {

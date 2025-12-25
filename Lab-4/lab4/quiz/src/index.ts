@@ -1,17 +1,17 @@
 import { getQuizData, checkAnswer, getResult } from "./modules/api.js";
 import { getRandomMessage, clearButton, checkDiv, checkHeading, checkButton, checkSpan } from "./modules/utils.js";
 import { moveMessage } from "./modules/moveMessage.js";
-
+import type { IAnswers, IQuestions, IUserAnswers } from "./modules/types.js";
 let quizQuestions;
 let quizMessages;
 let quizMove;
 let quizMoveButton;
 let indexQuestions = 0;
-let answers = [];
-
+let answers: IUserAnswers[] = [];
+let currentAnswer: IUserAnswers;
 document.addEventListener("DOMContentLoaded", async function () {
   try {
-    const { questions } = await getQuizData();
+    const questions = await getQuizData();
     const messageEl = checkDiv(document.querySelector(".message"));
     const quizWindowEl = checkDiv(document.getElementById("quizWindow"));
 
@@ -81,16 +81,17 @@ function showQuestions(index) {
   questionTextEl.append(quizQuestions[index].question);
 
   quizQuestions[index].answers.forEach((answerObj) =>
- 
     {
       const answer = document.createElement("button");
       answer.type = "button";
       answer.id = answerObj.id;
       answer.classList.add("button");
       answer.textContent = answerObj.value;
-      answer.addEventListener("click", () =>
-        analyzeAnswer(answerObj.id, index)
-      );
+      answer.addEventListener("click", () => {
+        currentAnswer = {questionId:index, answerId: index}
+        analyzeAnswer(currentAnswer);
+
+      });
       quizVariantsEl.append(answer);
     }
   );
@@ -121,8 +122,8 @@ async function nextQuestion() {
     showQuestions(indexQuestions);
   }
 }
-function analyzeAnswer(numberOfAnswer, index) {
-  const numberOfAnswerEl = checkButton(document.getElementById(numberOfAnswer));
+function analyzeAnswer(numberOfAnswer: number, index) {
+  const numberOfAnswerEl = checkButton(document.getElementById(String(numberOfAnswer)));
   const messageEl = checkDiv(document.querySelector(".message"));
   quizMoveButton = clearButton(quizMoveButton);
 
@@ -133,12 +134,12 @@ function analyzeAnswer(numberOfAnswer, index) {
   quizMoveButton.disabled = false;
 
   quizMoveButton.addEventListener("click", async function colorAnswer() {
-
     const buttonsEl = document.querySelectorAll("button[id]");
-      buttonsEl.forEach((btn) => ((btn as HTMLButtonElement).disabled = true));
+    buttonsEl.forEach((btn) => ((btn as HTMLButtonElement).disabled = true));
     const questionId = index + 1;
     try {
-      const result = await checkAnswer(questionId, numberOfAnswer);
+      currentAnswer = {questionId:questionId, answerId:numberOfAnswer}
+      const result = await checkAnswer(currentAnswer);
       answers.push({ questionId: questionId, answerId: numberOfAnswer });
       if (result.isCorrect) {      
         numberOfAnswerEl.classList.remove("button_check");
