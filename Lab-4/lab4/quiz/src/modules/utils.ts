@@ -1,9 +1,8 @@
-export function getRandomMessage(elemJson) {
+export function getRandomMessage<T>(elemJson: readonly T[]):T {
     const randomIndex = Math.floor(Math.random() * elemJson.length);
     const randomElement = elemJson[randomIndex];
     return randomElement;
 }
-
 export function clearButton(button: HTMLButtonElement) {
     const newButton = button.cloneNode(true);
     button.parentNode.replaceChild(newButton, button);
