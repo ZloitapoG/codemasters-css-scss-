@@ -8,14 +8,14 @@ export async function getQuizData(): Promise<IQuestions[]> {
                 `Ошибка загрузки данных ${questionsRes.status} : вопросы не загружены`
             );
         }
-        const questions:IQuestions[] = await questionsRes.json();
+        const questions: IQuestions[] = await questionsRes.json();
         return questions;
     } catch (error) {
-        throw new Error(error.message);
+        throw new Error(error instanceof Error ? error.message : "Неизвестная ошибка при загрузке вопросов");
     }
 }
 
-export async function getResult(answers:IUserAnswers[]) {
+export async function getResult(answers: IUserAnswers[]) {
     try {
         const response = await fetch(`${SERVER_CONFIG.BASE_URL}/result`, {
             method: "POST",
@@ -33,12 +33,12 @@ export async function getResult(answers:IUserAnswers[]) {
         }
         return await response.json();
     } catch (error) {
-        throw new Error(`Ошибка проверки ответов квиза: ${error.message}`);
+        throw new Error(error instanceof Error ? `Ошибка проверки ответов квиза: ${error.message}` : "Неизвестная ошибка при проверке ответов");
     }
 }
 
 /* ✅ Всё хорошо */
-export async function checkAnswer(answer:IUserAnswers) {
+export async function checkAnswer(answer: IUserAnswers) {
     try {
         const response = await fetch(`${SERVER_CONFIG.BASE_URL}/checkAnswer`, {
             method: "POST",
@@ -57,7 +57,7 @@ export async function checkAnswer(answer:IUserAnswers) {
         return await response.json();
 
     } catch (error) {
-        throw new Error(`Ошибка проверки ответа: ${error.message}`);
+        throw new Error(error instanceof Error ? `Ошибка проверки ответа: ${error.message}` : "Неизвестная ошибка при проверке ответа");
     }
 }
 //fetch('http://example.com/api')

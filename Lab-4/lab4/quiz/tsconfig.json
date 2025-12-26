@@ -19,10 +19,10 @@
     "sourceMap": true,
     "declaration": true,
     "declarationMap": true,
-    //"noImplicitAny": true, Включить!!!
+    "noImplicitAny": true,
     // Stricter Typechecking Options
     "noUncheckedIndexedAccess": true,
-    //"exactOptionalPropertyTypes": true,
+    "exactOptionalPropertyTypes": true,
 
     // Style Options
     // "noImplicitReturns": true,
@@ -33,8 +33,7 @@
     // "noPropertyAccessFromIndexSignature": true,
 
     // Recommended Options
-    //Включить strict!!!
-    "strict": false,
+    "strict": true,
     "jsx": "react-jsx",
     "verbatimModuleSyntax": true,
     "isolatedModules": true,

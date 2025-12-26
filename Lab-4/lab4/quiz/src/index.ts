@@ -1,5 +1,5 @@
 import { getQuizData, checkAnswer, getResult } from "./modules/api.js";
-import { getRandomMessage, clearButton, checkDiv, checkHeading, checkButton, checkSpan } from "./modules/utils.js";
+import { getRandomMessage, clearButton, checkElemDOM} from "./modules/utils.js";
 import { Move, startEnd, wrongMessage, correctMessage } from "./modules/moveMessage.js";
 import type { IAnswers, IQuestions, IUserAnswers } from "./modules/types.js";
 let quizQuestions: IQuestions[];
@@ -12,8 +12,8 @@ document.addEventListener("DOMContentLoaded", async function () {
     const questions = await getQuizData();
     quizQuestions = questions;
 
-    const messageEl = checkDiv(document.querySelector(".message"));
-    const quizWindowEl = checkDiv(document.getElementById("quizWindow"));
+    const messageEl = checkElemDOM(document.querySelector(".message"));
+    const quizWindowEl = checkElemDOM(document.getElementById("quizWindow"));
     const moveButton: HTMLButtonElement = document.createElement("button");
 
     moveButton.className = "button button_next";
@@ -25,14 +25,15 @@ document.addEventListener("DOMContentLoaded", async function () {
     messageEl.textContent = startEnd.Start;
 
   } catch (error) {
-    document.querySelector(".message").textContent = startEnd.ErrorUPQuestions;
+    const messageEl = checkElemDOM(document.querySelector(".message"));
+    messageEl.textContent = startEnd.ErrorUPQuestions;
   }
 });
 
 function preQuiz() {
-  const quizVariantsEl = checkDiv(document.getElementById("quizVariants"));
-  const messageEl = checkDiv(document.querySelector(".message"));
-  const quizWindowEl = checkDiv(document.getElementById("quizWindow"));
+  const quizVariantsEl = checkElemDOM(document.getElementById("quizVariants"));
+  const messageEl = checkElemDOM(document.querySelector(".message"));
+  const quizWindowEl = checkElemDOM(document.getElementById("quizWindow"));
 
   quizWindowEl.classList.add("beehive__quiz-window_start");
   quizVariantsEl.classList.remove("variants-container_result");
@@ -45,8 +46,8 @@ function preQuiz() {
 }
 
 function reStart() {
-  const quizVariantsEl = checkDiv(document.getElementById("quizVariants"));
-  const questionTextEl = checkHeading(document.getElementById("questionText"));
+  const quizVariantsEl = checkElemDOM(document.getElementById("quizVariants"));
+  const questionTextEl = checkElemDOM(document.getElementById("questionText"));
 
   quizMoveButton = clearButton(quizMoveButton);
   quizMoveButton.textContent = Move.Start;
@@ -63,13 +64,14 @@ async function startQuiz() {
 }
 
 function showQuestions(index: number) {
-  const numberEl = checkSpan(document.getElementById("number"));
-  const questionTextEl = checkHeading(document.getElementById("questionText"));
-  const quizVariantsEl = checkDiv(document.getElementById("quizVariants"));
+  const numberEl = checkElemDOM(document.getElementById("number"));
+  const questionTextEl = checkElemDOM(document.getElementById("questionText"));
+  const quizVariantsEl = checkElemDOM(document.getElementById("quizVariants"));
   const ghostEl = quizQuestions[index];
   if (ghostEl === undefined) {
     throw new Error(`Вышли за границы массива вопросов квиза`);
   }
+  if(!quizQuestions[index]){throw new Error(`Элемент ${quizQuestions[index]} не идентифицирован`)}
   numberEl.append(quizQuestions[index].number);
   questionTextEl.append(quizQuestions[index].question);
 
@@ -90,9 +92,9 @@ function showQuestions(index: number) {
 }
 
 async function nextQuestion() {
-  const quizVariantsEl = checkDiv(document.getElementById("quizVariants"));
-  const questionTextEl = checkDiv(document.getElementById("questionText"));
-  const messageEl = checkDiv(document.querySelector(".message"));
+  const quizVariantsEl = checkElemDOM(document.getElementById("quizVariants"));
+  const questionTextEl = checkElemDOM(document.getElementById("questionText"));
+  const messageEl = checkElemDOM(document.querySelector(".message"));
 
   indexQuestions++;
   if (indexQuestions >= quizQuestions.length) {
@@ -117,8 +119,8 @@ async function nextQuestion() {
 function analyzeAnswer(currentAnswer: IUserAnswers) {
   const questionId: number = currentAnswer.questionId;
   const numberOfAnswer: number = currentAnswer.answerId;
-  const numberOfAnswerEl = checkButton(document.getElementById(String(numberOfAnswer)));
-  const messageEl = checkDiv(document.querySelector(".message"));
+  const numberOfAnswerEl = checkElemDOM(document.getElementById(String(numberOfAnswer)));
+  const messageEl = checkElemDOM(document.querySelector(".message"));
   quizMoveButton = clearButton(quizMoveButton);
 
   document.querySelectorAll("button[id]").forEach(
@@ -141,7 +143,7 @@ function analyzeAnswer(currentAnswer: IUserAnswers) {
 
       } else {
         const correctAnswer = result.correctAnswer;
-        const correctAnswerEl = checkButton(document.getElementById(correctAnswer));
+        const correctAnswerEl = checkElemDOM(document.getElementById(correctAnswer));
 
         numberOfAnswerEl.classList.remove("button_check");
         numberOfAnswerEl.classList.add("button_wrong");
