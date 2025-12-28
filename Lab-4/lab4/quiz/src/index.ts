@@ -1,7 +1,8 @@
-import { getQuizData, checkAnswer, getResult } from "./modules/api.js";
-import { getRandomMessage, clearButton, checkElemDOM} from "./modules/utils.js";
-import { Move, startEnd, wrongMessage, correctMessage } from "./modules/moveMessage.js";
-import type { IAnswers, IQuestions, IUserAnswers } from "./modules/types.js";
+import { getQuizData, checkAnswer, getResult } from "./modules/api";
+import { getRandomMessage, clearButton, checkElemDOM} from "./modules/utils";
+import { Move, startEnd, wrongMessage, correctMessage } from "./modules/moveMessage";
+import type { IAnswers, IQuestions, IUserAnswers } from "./modules/types";
+require('./styles/input.css');
 let quizQuestions: IQuestions[];
 let quizMoveButton: HTMLButtonElement;
 let indexQuestions = 0;

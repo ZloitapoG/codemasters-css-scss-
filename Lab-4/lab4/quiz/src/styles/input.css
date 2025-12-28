@@ -45,7 +45,7 @@
     @apply flex items-center mx-auto w-full max-w-[clamp(700px,80vw,1200px)];
     @apply min-h-[700px];
 
-    @apply justify-center h-full min-h-[inherit] bg-[url(../../public/background.png)];
+   @apply justify-center h-full min-h-[inherit] bg-[url(../../public/image/background.png)];
     @apply bg-cover bg-center bg-no-repeat rounded-[15px] border-2 border-amber-100;
   }
   .beehive {
@@ -80,11 +80,11 @@
     
   }
   .beehive__message-img {
-    @apply flex justify-center items-start relative bg-[url(../../public/message.svg)];
+    @apply flex justify-center items-start relative bg-[url(../../public/image/message.svg)];
     @apply bg-contain bg-no-repeat bg-center h-[200px] w-[clamp(150px,30vw,250px)];
 
     @media (max-width: 767px) {
-      @apply bg-[url(../../public/message-phone.png)];
+     @apply bg-[url(../../public/image/message-phone.png)];
     }
   }
   .beehive__bee {

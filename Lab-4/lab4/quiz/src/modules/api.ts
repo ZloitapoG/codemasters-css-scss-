@@ -1,4 +1,4 @@
-import { SERVER_CONFIG } from "../config.js";
+import { SERVER_CONFIG } from "../config";
 import type { IAnswers, IQuestions, IUserAnswers } from "./types.js";
 export async function getQuizData(): Promise<IQuestions[]> {
     try {
