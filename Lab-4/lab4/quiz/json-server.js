@@ -56,7 +56,7 @@ server.post('/result', async (req, res) => {
             if (!correctAnswerObj) {
                 throw new Error(`Вопрос №${element.questionId} не найден`);
             }
-            if (correctAnswerObj.answerId === element.answerId) { result++ }
+            if (correctAnswerObj.answerId === element.answerId) { result++; }
         }
         );
 

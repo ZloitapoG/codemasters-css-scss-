@@ -1,5 +1,5 @@
 import { SERVER_CONFIG } from "../config";
-import type { IAnswers, IQuestions, IUserAnswers } from "./types.js";
+import type { IQuestions, IUserAnswers } from "./types.js";
 export async function getQuizData(): Promise<IQuestions[]> {
     try {
         const questionsRes = await fetch(`${SERVER_CONFIG.BASE_URL}/questions`);

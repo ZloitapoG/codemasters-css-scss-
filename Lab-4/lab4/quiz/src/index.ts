@@ -1,7 +1,7 @@
 import { getQuizData, checkAnswer, getResult } from "./modules/api";
 import { getRandomMessage, clearButton, checkElemDOM} from "./modules/utils";
 import { Move, startEnd, wrongMessage, correctMessage } from "./modules/moveMessage";
-import type { IAnswers, IQuestions, IUserAnswers } from "./modules/types";
+import type { IQuestions, IUserAnswers } from "./modules/types";
 require('./styles/input.css');
 let quizQuestions: IQuestions[];
 let quizMoveButton: HTMLButtonElement;
@@ -25,7 +25,7 @@ document.addEventListener("DOMContentLoaded", async function () {
     quizMoveButton = moveButton;
     messageEl.textContent = startEnd.Start;
 
-  } catch (error) {
+  } catch {
     const messageEl = checkElemDOM(document.querySelector(".message"));
     messageEl.textContent = startEnd.ErrorUPQuestions;
   }
@@ -72,7 +72,7 @@ function showQuestions(index: number) {
   if (ghostEl === undefined) {
     throw new Error(`Вышли за границы массива вопросов квиза`);
   }
-  if(!quizQuestions[index]){throw new Error(`Элемент ${quizQuestions[index]} не идентифицирован`)}
+  if(!quizQuestions[index]){throw new Error(`Элемент ${quizQuestions[index]} не идентифицирован`);}
   numberEl.append(quizQuestions[index].number);
   questionTextEl.append(quizQuestions[index].question);
 
@@ -83,7 +83,7 @@ function showQuestions(index: number) {
     answerButton.classList.add("button");
     answerButton.textContent = answerObj.value;
     answerButton.addEventListener("click", () => {
-      currentAnswer = { questionId: index + 1, answerId: Number(answerButton.id) }
+      currentAnswer = { questionId: index + 1, answerId: Number(answerButton.id) };
       analyzeAnswer(currentAnswer);
 
     });
@@ -134,7 +134,7 @@ function analyzeAnswer(currentAnswer: IUserAnswers) {
     const buttonsEl = document.querySelectorAll("button[id]");
     buttonsEl.forEach((btn) => ((btn as HTMLButtonElement).disabled = true));
     try {
-      currentAnswer = { questionId: questionId, answerId: numberOfAnswer }
+      currentAnswer = { questionId: questionId, answerId: numberOfAnswer };
       const result = await checkAnswer(currentAnswer);
       answers.push({ questionId: questionId, answerId: numberOfAnswer });
       if (result.isCorrect) {
@@ -151,7 +151,7 @@ function analyzeAnswer(currentAnswer: IUserAnswers) {
         correctAnswerEl.classList.add("button_correct");
         messageEl.textContent = getRandomMessage(wrongMessage);
       }
-    } catch (error) {
+    } catch {
       messageEl.textContent = startEnd.NotFoundQuestion;
     }
     quizMoveButton = clearButton(quizMoveButton);
