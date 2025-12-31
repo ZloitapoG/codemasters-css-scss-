@@ -1,10 +1,13 @@
 @import "tailwindcss";
-
+:root {
+  --edit-color: rgba(8, 232, 248, 0.3);
+  --default-color:  rgba(243, 240, 41, 0.603);
+}
 @layer base {
   body {
     display: flex;
     font-family: "Fira Code", monospace;
-    background-color: rgba(243, 240, 41, 0.603);
+    background-color: var(--default-color);
     min-height: 100vh;
     padding: 0 20px;
   }
@@ -36,8 +39,48 @@
   .container {
     @apply flex items-center mx-auto w-full max-w-[clamp(700px,80vw,1200px)];
   }
-  .container__quiz {
-    @apply flex items-center mx-auto w-full max-w-[clamp(700px,80vw,1200px)];
-    @apply min-h-[700px];
+  .container__questions {
+    @apply flex flex-col mx-auto w-full max-w-[clamp(600px,75vw,1100px)] border-2 border-amber-800 overflow-auto rounded-lg;
+    @apply min-h-[800px] h-[800px] p-[20px];
   }
+  .question {
+    @apply flex flex-col mx-auto w-full max-w-[clamp(500px,70vw,1000px)] border-2 border-amber-800 overflow-auto rounded-lg;
+    @apply min-h-[322px] h-[322px] p-[10px];
+  }
+    .question__head-container {
+    @apply flex flex-row items-center justify-between mb-[10px] border-2 border-amber-800 overflow-auto rounded-lg;
+    @apply min-h-[50px] h-[50px] pr-[10px];
+  }
+   .question__head {
+    @apply flex flex-row mb-[10px] w-full w-full max-w-[clamp(200px,65vw,1000px)] pl-[10px];
+  }
+   .question__variants-wrapper {
+    @apply flex flex-row mx-auto items-center mb-[10px] w-full max-w-[clamp(200px,65vw,900px)] border-2 border-amber-800 rounded-lg;
+    @apply min-h-[50px] h-[50px] pr-[10px];
+  }
+   .question__variants {
+    @apply flex flex-col mb-[10px] mx-auto w-full max-w-[clamp(200px,65vw,900px)] outline-hidden;
+    @apply min-h-[50px] h-[50px] p-[10px];
+  }
+  .button{
+    @apply mr-[5px] ml-[5px] h-[30px] w-[30px] border-1 border-amber-800 rounded-lg cursor-pointer;
+  }
+   .question__title {
+    @apply flex flex-row items-center justify-between mb-[10px] mx-auto w-full max-w-[clamp(500px,70vw,1000px)] border-2 border-amber-800 rounded-lg;
+    @apply min-h-[50px] h-[50px] pr-[10px] pl-[10px] mt-[10px];
+  }
+  .answer__wrapper{
+    @apply flex items-center justify-center mr-[5px] ml-[5px] h-[30px] w-[30px] border-1 border-amber-800 rounded-lg cursor-pointer;
+  }
+  .answer{
+    @apply cursor-pointer;
+  }
+
+  /*подключаемые/динамические*/
+   .question__variants-wrapper_edit {
+    @apply bg-[var(--edit-color)];
+   }
+   .button_actve{
+    @apply active:brightness-[0.9] active:translate-y-[1px] border-3;
+   }
 }

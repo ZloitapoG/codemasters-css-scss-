@@ -1,19 +1,60 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
+
+<head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@300;400;500;600&display=swap"
-      rel="stylesheet"
-    />
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@300;400;500;600&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <title>Admin-quiz</title>
-  </head>
-  <body>
+</head>
+
+<body>
     <div class="container">
-      <div class="container__quiz">
-        Админка
-      </div>
+        <div class="container__questions">
+            <h1>Вопросы на знание JavaScript</h1>
+            <div class="question__title">
+                <div>Загружено вопросов: <span>2</span></div>
+                <button class="button button_actve" type="button"><i class="fa-regular fa-square-plus"></i></button>
+            </div>
+
+            <div id="id-question" class="question">
+                <div class="question__head-container">
+                    <h2 class="question__head"><span>1. </span>
+                        <div>Являются ли комментарии частью DOM?</div>
+                    </h2>
+                    <button class="button button_actve" type="button button_actve" disabled><i class="fa-regular fa-pen-to-square"></i></button>
+                    <button class="button" type="button"><i class="fa-regular fa-square-minus"></i></button>
+                    <button class="button" type="button"><i class="fa-regular fa-square-check"></i></button>
+                </div>
+                <div class="question__variants-wrapper">
+                    <input class="question__variants" value="нет" disabled="true"></input>
+                    <button class="button button_actve" type="button"><i class="fa-regular fa-pen-to-square"></i></button>
+                    <button class="button" type="button"><i class="fa-regular fa-square-check"></i></button>
+                    <div class="answer__wrapper"><input class="answer" type="radio" name="answer" checked disabled></input></div>
+                </div>
+                <div class="question__variants-wrapper">
+                    <input class="question__variants" value="да" disabled="true"></input>
+                    <button class="button button_actve" type="button"><i class="fa-regular fa-pen-to-square"></i></button>
+                    <button class="button" type="button"><i class="fa-regular fa-square-check"></i></button>
+                    <div class="answer__wrapper"><input class="answer" type="radio" name="answer" disabled ></input></div>
+                </div>
+                <div class="question__variants-wrapper">
+                    <input class="question__variants" value="уже нет" disabled="true"></input>
+                    <button class="button button_actve" type="button"><i class="fa-regular fa-pen-to-square"></i></button>
+                    <button class="button" type="button"><i class="fa-regular fa-square-check"></i></button>
+                    <div class="answer__wrapper"><input class="answer" type="radio" name="answer" disabled></input></div>
+                </div>
+                <div class="question__variants-wrapper">
+                    <input class="question__variants" value="есть нюанс..."></input>
+                    <button class="button button_actve" type="button"><i class="fa-regular fa-pen-to-square"></i></button>
+                    <button class="button" type="button"><i class="fa-regular fa-square-check"></i></button>
+                    <div class="answer__wrapper"><input class="answer" type="radio" name="answer" disabled></input></div>
+                </div>
+            </div>
+        </div>
     </div>
-  </body>
+</body>
+
 </html>
