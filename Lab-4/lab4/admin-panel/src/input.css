@@ -62,7 +62,7 @@
     @apply text-[16px] font-medium;
   }
    .question__variants-wrapper {
-    @apply flex flex-row mx-auto items-center mb-[10px] w-full max-w-[clamp(200px,70vw,900px)] border-2 border-amber-800 rounded-lg;
+    @apply flex flex-row mx-auto items-center mb-[10px] w-full max-w-[clamp(200px,65vw,900px)] border-2 border-amber-800 rounded-lg;
     @apply min-h-[50px] h-[50px] pr-[10px];
   }
    .question__variants {
