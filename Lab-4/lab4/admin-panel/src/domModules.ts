@@ -1,5 +1,6 @@
 import type { IQuestions, IUserAnswers } from "../../quiz/src/modules/types";
-import { checkElemDOM} from "./utils";
+import { checkElemDOM } from "./utils";
+import { icons, colVar } from "./viki";
 export function createMain() {
     const main = document.querySelector('main') as HTMLElement;
     const h1El = document.createElement("h1");
@@ -25,7 +26,8 @@ export function createQuestionsCount(quiz: IQuestions[]) {
     const buttonPlus = document.createElement("button");
     buttonPlus.className = "button button_actve";
     buttonPlus.type = "button";
-    buttonPlus.innerHTML = '<i class="fa-regular fa-square-plus">';
+    buttonPlus.title = "Добавить вопрос";
+    buttonPlus.innerHTML = icons.innerPlus;
 
     titleEl.append(titleTextareaEl);
     titleEl.append(buttonPlus);
@@ -49,21 +51,26 @@ export function readingQuestions(quiz: IQuestions[]) {
         const buttonEdit = document.createElement("button");
         buttonEdit.className = "button button_actve";
         buttonEdit.type = "button";
-        buttonEdit.innerHTML = '<i class="fa-regular fa-pen-to-square"></i>';
+        buttonEdit.title = "Редактировать";
+        buttonEdit.id = String(question.id);
+        buttonEdit.innerHTML = icons.innerEdit;
         questionHeadContainer.append(buttonEdit);
 
         const buttonMinus = document.createElement("button");
         buttonMinus.className = "button";
         buttonMinus.type = "button";
         buttonMinus.disabled = true
-        buttonMinus.innerHTML = '<i class="fa-regular fa-square-minus"></i>';
+        buttonMinus.title = "Удалить вопрос";
+        buttonMinus.innerHTML = icons.innerMinus;
         questionHeadContainer.append(buttonMinus);
 
         const buttonCheck = document.createElement("button");
         buttonCheck.className = "button";
         buttonCheck.type = "button";
         buttonCheck.disabled = true
-        buttonCheck.innerHTML = '<i class="fa-regular fa-square-check"></i>';
+        buttonCheck.title = "Сохранить изменения";
+        buttonCheck.id = String(question.id);
+        buttonCheck.innerHTML = icons.innerCheck;
         questionHeadContainer.append(buttonCheck);
 
         question.answers.forEach((element) => {
@@ -88,22 +95,22 @@ export function readingQuestions(quiz: IQuestions[]) {
             answerEl.className = "answer";
             answerEl.type = "radio";
             answerEl.disabled = true;
+            answerEl.title = "Ответ верен или нет";
             answerEl.name = String(question.id);
             answerWrapper.append(answerEl);
         })
     });
 }
-export function answerVisible(correctAnswers:IUserAnswers[]){
-    const colVar:number = 4;
-    correctAnswers.forEach((answer)=>{
-            const elements = document.getElementsByName(String(answer.questionId));
-            if(elements.length!==colVar){
-                throw new Error(`Возможна ошибка в индексации ответов! Не верное количество вариантов ответов`);
-            }
-            if(!elements){
-                throw new Error(`Ошибка при инициализации варинатов ответов для текущего вопроса`);
-            }
-            const correct = elements[answer.answerId-1] as HTMLInputElement;
-            correct.checked = true;
-        })
+export function answerVisible(correctAnswers: IUserAnswers[]) {
+    correctAnswers.forEach((answer) => {
+        const elements = document.getElementsByName(String(answer.questionId));
+        if (elements.length !== colVar) {
+            throw new Error(`Возможна ошибка в индексации ответов! Не верное количество вариантов ответов`);
+        }
+        if (!elements) {
+            throw new Error(`Ошибка при инициализации варинатов ответов для текущего вопроса`);
+        }
+        const correct = elements[answer.answerId - 1] as HTMLInputElement;
+        correct.checked = true;
+    })
 }

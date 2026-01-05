@@ -1,6 +1,6 @@
 @import "tailwindcss";
 :root {
-  --edit-color: rgba(8, 232, 248, 0.3);
+  --edit-color: rgba(216, 197, 21, 0.3);
   --default-color:  rgba(243, 240, 41, 0.603);
 }
 @layer base {
@@ -70,14 +70,14 @@
     @apply min-h-[50px] h-[50px] p-[10px];
   }
   .button{
-    @apply flex items-center justify-center mr-[5px] ml-[5px] h-[clamp(23px,7vw,30px)] w-[clamp(23px,7vw,30px)] border-1 border-amber-800 rounded-lg cursor-pointer;
+    @apply flex items-center justify-center mr-[5px] ml-[5px] h-[clamp(23px,7vw,30px)] w-[clamp(23px,7vw,30px)] border-1 border-amber-800 rounded-lg;
   }
    .question__title {
     @apply flex flex-row items-center justify-between mb-[10px] mx-auto w-full max-w-[clamp(500px,70vw,1000px)] border-2 border-amber-800 rounded-lg;
     @apply min-h-[50px] h-[50px] pr-[10px] pl-[10px] mt-[10px];
   }
   .answer__wrapper{
-    @apply flex items-center justify-center mr-[5px] ml-[5px] h-[30px] w-[30px] border-1 border-amber-800 rounded-lg cursor-pointer;
+    @apply flex items-center justify-center mr-[5px] ml-[5px] h-[30px] w-[30px] border-1 border-amber-800 rounded-lg;
   }
   .answer{
     @apply w-[15px] h-[15px] appearance-none border-2 border-solid border-amber-700 rounded-full bg-white;
@@ -90,5 +90,11 @@
    }
    .button_actve{
     @apply active:brightness-[0.9] active:translate-y-[1px] border-3 cursor-pointer;
+   }
+   .answer__wrapper_edit{
+    @apply border-3 cursor-pointer;
+   }
+   .answer_edit{
+    @apply cursor-pointer;
    }
 }
