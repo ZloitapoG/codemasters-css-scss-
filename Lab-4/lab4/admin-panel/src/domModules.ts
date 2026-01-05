@@ -44,8 +44,10 @@ export function readingQuestions(quiz: IQuestions[]) {
         questionHead.innerHTML = `<span>${question.number}</span>`;
         questionHeadContainer.append(questionHead);
 
-        const questionValue = document.createElement("div");
-        questionValue.textContent = question.question; // innerHTML конфликтует с "<>" в вопросе.
+        const questionValue = document.createElement("textarea");
+        questionValue.value = question.question; // innerHTML конфликтует с "<>" в вопросе.
+        questionValue.className = "question__value";
+        questionValue.disabled = true;
         questionHead.append(questionValue);
 
         const buttonEdit = document.createElement("button");
