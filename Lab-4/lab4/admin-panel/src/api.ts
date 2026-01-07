@@ -14,10 +14,10 @@ export async function getQuizData(): Promise<IQuestions[]> {
         throw new Error(error instanceof Error ? error.message : "Неизвестная ошибка при загрузке вопросов");
     }
 }
-export async function getAnswerData(): Promise<IUserAnswers[]>{
+export async function getAnswerData(): Promise<IUserAnswers[]> {
     try {
         const answersRes = await fetch(`${SERVER_CONFIG.BASE_URL}/correctAnswer`);
-         if (!answersRes.ok) {
+        if (!answersRes.ok) {
             throw new Error(
                 `Ошибка загрузки данных ${answersRes.status} : вопросы не загружены`
             );
@@ -28,7 +28,7 @@ export async function getAnswerData(): Promise<IUserAnswers[]>{
         throw new Error(error instanceof Error ? error.message : "Неизвестная ошибка при загрузке верных ответов");
     }
 }
-export async function putQuestion(questionId: number, content: string, bingo: number) {
+export async function patchQuestion(questionId: number, content: string, bingo: number) {
     try {
         const response = await fetch(`${SERVER_CONFIG.BASE_URL}/questionFormulation`, {
             method: "PATCH",
@@ -43,11 +43,34 @@ export async function putQuestion(questionId: number, content: string, bingo: nu
         });
         if (!response.ok) {
             throw new Error(
-                `Ошибка доступа к ответам пользователя: ${response.status}`
+                `Ошибка доступа к вопросам: ${response.status}`
             );
         }
         return await response.json();
     } catch (error) {
-        throw new Error(error instanceof Error ? `Ошибка проверки ответов квиза: ${error.message}` : "Неизвестная ошибка при проверке ответов");
+        throw new Error(error instanceof Error ? `Ошибка редактирования вопроса: ${error.message}` : "Неизвестная ошибка при доступе к вопросу");
+    }
+}
+export async function patchVarAnswer(questionId: number, answerId: number, content: string) {
+    try {
+        const response = await fetch(`${SERVER_CONFIG.BASE_URL}/variantAnswer`, {
+            method: "PUT",
+            headers: {
+                "Content-Type": "application/json",
+            },
+            body: JSON.stringify({
+                questionId: questionId,
+                answerId: answerId,
+                content: content,
+            }),
+        });
+        if (!response.ok) {
+            throw new Error(
+                `Ошибка доступа вопросам при редактировании: ${response.status}`
+            );
+        }
+        return await response.json();
+    } catch (error) {
+        throw new Error(error instanceof Error ? `Ошибка редактирования варианта ответа: ${error.message}` : "Неизвестная ошибка при доступе к варинату ответа");
     }
 }

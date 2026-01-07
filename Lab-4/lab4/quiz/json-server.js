@@ -88,15 +88,41 @@ server.patch('/questionFormulation', async (req, res) => {
         const allAnswers = await resCorrectAnswer.json();
         const answerIndex = allAnswers.findIndex(e => e.questionId == questionId);
         const needId = allAnswers[answerIndex].id; //думаю что questionId и id в верных ответах со временем могут отличаться.
-        await fetch(`http://localhost:${PORT}/correctAnswer/${needId}`, { 
+        await fetch(`http://localhost:${PORT}/correctAnswer/${needId}`, {
             method: 'PATCH',
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: JSON.stringify({answerId:bingo})
+            body: JSON.stringify({ answerId: bingo })
         });
     } catch (error) {
         console.error('Error in questionFormulation endpoint:', error);
+    }
+});
+server.put('/variantAnswer', async (req, res) => {
+    try {
+        const { questionId, answerId, content } = req.body;
+        const response = await fetch(`http://localhost:${PORT}/questions/${questionId}`);
+        if (!response.ok) {
+            throw new Error(`Ошибка доступа вопросу с id: ${questionId} к БД ${response.status}`);
+        }
+        const question = await response.json();
+        const variant = question.answers.find(e => e.id === answerId);
+        if (variant) { variant.value = content }
+        console.log(variant.value);
+        const updateResponse = await fetch(`http://localhost:${PORT}/questions/${questionId}`, {
+            method: 'PUT',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify(question)
+        });
+        if (!updateResponse.ok) {
+            throw new Error(`Ошибка доступа вопросу с id: ${questionId}, к БД ${updateResponse.status}`);
+        }
+
+    } catch (error) {
+        console.error('Error in variantAnswer endpoint:', error);
     }
 });
 server.use(router);

@@ -86,6 +86,7 @@ export function readingQuestions(quiz: IQuestions[]) {
             questionVariant.className = "question__variants";
             questionVariant.type = "text";
             questionVariant.disabled = true;
+            questionVariant.id = String(element.id);
             questionVariant.value = element.value; // value так как исправить вариант ответа возможно потребуется немного.
             questionVariantsWrapper.append(questionVariant);
             questionVariantsWrapper.append(buttonEdit.cloneNode(true));

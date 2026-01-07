@@ -1,6 +1,6 @@
 import { checkElemDOM } from "./utils";
 import { colVar } from "./viki";
-import { putQuestion } from "./api";
+import { patchQuestion, patchVarAnswer } from "./api";
 
 export function editingAnswer(buttonCheck: HTMLButtonElement) {
     checkElemDOM(buttonCheck);
@@ -48,7 +48,13 @@ export function setAnswer(buttonEdit: HTMLButtonElement) {
     const inputArea = Array.from(siblings).find(el => el instanceof HTMLInputElement) as HTMLInputElement;
     inputArea.disabled = true;
     inputArea.parentElement?.classList.remove("question__variants-wrapper_edit");
-    console.log(buttonEdit.id);
+    const questionId = Number(buttonEdit.id);
+    const content = inputArea.value;
+    const answerId = Number(inputArea.id);
+    console.log(questionId);
+    console.log(content);
+    console.log(answerId);
+    patchVarAnswer(questionId, answerId, content);
 }
 export function setQuestion(buttonEdit: HTMLButtonElement, buttonMinus: HTMLButtonElement) {
     checkElemDOM(buttonEdit);
@@ -80,7 +86,7 @@ export function setQuestion(buttonEdit: HTMLButtonElement, buttonMinus: HTMLButt
     console.log(bingo);
     const questionId = Number(buttonEdit.id);
     const content = textArea.value;
-    putQuestion(questionId, content, bingo);
+    patchQuestion(questionId, content, bingo);
 }
 export function createQuestion() {
     console.log("Отрисовка компонентов для заполнения, отправка в БД, обновить страницу");
