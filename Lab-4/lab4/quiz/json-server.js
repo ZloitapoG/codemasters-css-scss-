@@ -66,7 +66,39 @@ server.post('/result', async (req, res) => {
         console.error('Error in checkAnswer endpoint:', error);
     }
 });
-
+server.patch('/questionFormulation', async (req, res) => {
+    try {
+        const { questionId, content, bingo } = req.body;
+        const resQuestion = await fetch(`http://localhost:${PORT}/questions/${questionId}`, {
+            method: 'PATCH',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({
+                question: content
+            })
+        });
+        if (!resQuestion.ok) {
+            throw new Error(`Ошибка доступа вопросу с id: ${questionId} в БД ${resQuestion.status}`);
+        }
+        const resCorrectAnswer = await fetch(`http://localhost:${PORT}/correctAnswer`,);
+        if (!resCorrectAnswer.ok) {
+            throw new Error(`Ошибка доступа к верным ответам в БД ${resCorrectAnswer.status}`);
+        }
+        const allAnswers = await resCorrectAnswer.json();
+        const answerIndex = allAnswers.findIndex(e => e.questionId == questionId);
+        const needId = allAnswers[answerIndex].id; //думаю что questionId и id в верных ответах со временем могут отличаться.
+        await fetch(`http://localhost:${PORT}/correctAnswer/${needId}`, { 
+            method: 'PATCH',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({answerId:bingo})
+        });
+    } catch (error) {
+        console.error('Error in questionFormulation endpoint:', error);
+    }
+});
 server.use(router);
 server.listen(PORT, () => {
     console.log(`Сервер: http://localhost:${PORT}`);

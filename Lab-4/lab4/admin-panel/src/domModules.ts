@@ -37,6 +37,7 @@ export function readingQuestions(quiz: IQuestions[]) {
     quiz.forEach((question) => {
         const questionHeadContainer = document.createElement("div");
         questionHeadContainer.className = "question__head-container";
+        questionHeadContainer.id = String(question.id);
         questionEl.append(questionHeadContainer);
 
         const questionHead = document.createElement("h2");
@@ -78,6 +79,7 @@ export function readingQuestions(quiz: IQuestions[]) {
         question.answers.forEach((element) => {
             const questionVariantsWrapper = document.createElement("div");
             questionVariantsWrapper.className = "question__variants-wrapper";
+            questionVariantsWrapper.id = String(question.id);
             questionEl.append(questionVariantsWrapper);
 
             const questionVariant = document.createElement("input");

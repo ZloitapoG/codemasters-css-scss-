@@ -28,3 +28,26 @@ export async function getAnswerData(): Promise<IUserAnswers[]>{
         throw new Error(error instanceof Error ? error.message : "Неизвестная ошибка при загрузке верных ответов");
     }
 }
+export async function putQuestion(questionId: number, content: string, bingo: number) {
+    try {
+        const response = await fetch(`${SERVER_CONFIG.BASE_URL}/questionFormulation`, {
+            method: "PATCH",
+            headers: {
+                "Content-Type": "application/json",
+            },
+            body: JSON.stringify({
+                questionId: questionId,
+                content: content,
+                bingo: bingo
+            }),
+        });
+        if (!response.ok) {
+            throw new Error(
+                `Ошибка доступа к ответам пользователя: ${response.status}`
+            );
+        }
+        return await response.json();
+    } catch (error) {
+        throw new Error(error instanceof Error ? `Ошибка проверки ответов квиза: ${error.message}` : "Неизвестная ошибка при проверке ответов");
+    }
+}
