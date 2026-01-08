@@ -60,6 +60,10 @@ export function setInitListenerMinus(buttons: HTMLButtonElement[]) {
 }
 export function setInitListenerPlus(buttons: HTMLButtonElement[]) {
     buttons.forEach((button => {
-        button.addEventListener("click", () => createQuestion())
+        button.addEventListener("click", () => {
+            button.disabled = true;
+            button.classList.remove("button_actve");
+            createQuestion();
+        })
     }))
 }

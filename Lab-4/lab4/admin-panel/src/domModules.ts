@@ -119,3 +119,54 @@ export function answerVisible(correctAnswers: IUserAnswers[]) {
         correct.checked = true;
     })
 }
+export function newQuestionForm() {
+    const questionEl = checkElemDOM(document.getElementById("id-question"));
+    const questionHeadContainer = document.createElement("div");
+    questionHeadContainer.className = "question__head-container question__head-container_edit";
+    questionEl.append(questionHeadContainer);
+
+    const questionHead = document.createElement("h2");
+    questionHead.className = "question__head";
+    questionHead.innerHTML = `<span> * </span>`;
+    questionHeadContainer.append(questionHead);
+
+    const questionValue = document.createElement("textarea");
+    questionValue.className = "question__value ";
+    questionValue.id = String(0);
+    questionValue.placeholder = "Наберите вопрос и укажите верный ответ ->>>";
+    questionHead.append(questionValue);
+
+    for (let i = 0; i < colVar; i++) {
+        const questionVariantsWrapper = document.createElement("div");
+        questionVariantsWrapper.className = "question__variants-wrapper question__variants-wrapper_edit";
+        questionEl.append(questionVariantsWrapper);
+
+        const questionVariant = document.createElement("input");
+        questionVariant.className = "question__variants";
+        questionVariant.type = "text";
+        questionVariant.id = String((i+1)*(-1));
+        questionVariant.placeholder = `Наберите вариант ответа № ${questionVariant.id}`;
+        questionVariantsWrapper.append(questionVariant);
+
+        const answerWrapper = document.createElement("div");
+        answerWrapper.className = "answer__wrapper answer__wrapper_edit";
+        questionVariantsWrapper.append(answerWrapper);
+
+        const answerEl = document.createElement("input");
+        answerEl.className = "answer answer_edit";
+        answerEl.type = "radio";
+        answerEl.title = "Ответ верен или нет";
+        answerEl.name = "*";
+        answerWrapper.append(answerEl);
+    }
+    const subButton = document.createElement("button");
+    subButton.className = "submit";
+    subButton.type = "submit";
+    subButton.title = "Сохранить новый вопрос";
+    subButton.textContent = "Submit";
+    questionEl.append(subButton);
+    questionEl.scrollTo({
+        top: questionEl.scrollHeight,
+        behavior: 'smooth'
+    });
+}

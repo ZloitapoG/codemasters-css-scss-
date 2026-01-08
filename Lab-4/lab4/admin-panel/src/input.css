@@ -84,7 +84,7 @@
     @apply checked:bg-amber-500;
   }
   .question__value{
-    @apply flex flex-col mx-auto w-full max-w-[clamp(170px,70vw,900px)] outline-hidden  min-h-[clamp(30px,10vw,50px)] p-[10px] self-center;
+    @apply flex flex-col mx-auto w-full max-w-[clamp(170px,70vw,900px)] outline-hidden  min-h-[clamp(30px,10vw,50px)] p-[10px] self-center resize-none;
   }
   /*подключаемые/динамические*/
    .question__variants-wrapper_edit {
@@ -101,5 +101,9 @@
    }
    .question__head-container_edit{
     @apply bg-[var(--edit-color)];
+   }
+   .submit{
+    @apply  h-[clamp(23px,7vw,30px)] w-[clamp(73px,10vw,90px)] border-amber-800 rounded-lg self-center;
+    @apply active:brightness-[0.9] active:translate-y-[1px] border-3 cursor-pointer;
    }
 }

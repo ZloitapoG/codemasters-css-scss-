@@ -51,7 +51,7 @@ export async function patchQuestion(questionId: number, content: string, bingo: 
         throw new Error(error instanceof Error ? `Ошибка редактирования вопроса: ${error.message}` : "Неизвестная ошибка при доступе к вопросу");
     }
 }
-export async function patchVarAnswer(questionId: number, answerId: number, content: string) {
+export async function putVarAnswer(questionId: number, answerId: number, content: string) {
     try {
         const response = await fetch(`${SERVER_CONFIG.BASE_URL}/variantAnswer`, {
             method: "PUT",

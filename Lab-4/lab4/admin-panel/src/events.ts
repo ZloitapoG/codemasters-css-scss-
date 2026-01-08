@@ -1,6 +1,7 @@
 import { checkElemDOM } from "./utils";
 import { colVar } from "./viki";
-import { patchQuestion, patchVarAnswer } from "./api";
+import { patchQuestion, putVarAnswer } from "./api";
+import { newQuestionForm } from "./domModules";
 
 export function editingAnswer(buttonCheck: HTMLButtonElement) {
     checkElemDOM(buttonCheck);
@@ -54,7 +55,7 @@ export function setAnswer(buttonEdit: HTMLButtonElement) {
     console.log(questionId);
     console.log(content);
     console.log(answerId);
-    patchVarAnswer(questionId, answerId, content);
+    putVarAnswer(questionId, answerId, content);
 }
 export function setQuestion(buttonEdit: HTMLButtonElement, buttonMinus: HTMLButtonElement) {
     checkElemDOM(buttonEdit);
@@ -89,6 +90,40 @@ export function setQuestion(buttonEdit: HTMLButtonElement, buttonMinus: HTMLButt
     patchQuestion(questionId, content, bingo);
 }
 export function createQuestion() {
+    newQuestionForm();
+    const submitButton = checkElemDOM<HTMLButtonElement>(document.querySelector('button[type="submit"]'));
+    submitButton.addEventListener("click", () => {
+        let newQuestion = {
+            question: "Новый вопрос",
+            answers: [
+                { id: 1, value: "" },
+                { id: 2, value: "" },
+                { id: 3, value: "" },
+                { id: 4, value: "" }
+            ]
+        };
+        newQuestion.answers.forEach((element, index) => {
+            const text = checkElemDOM(document.getElementById(String(-(index + 1)))) as HTMLInputElement;
+            element.value = text.value;
+            console.log(element.value);
+        });
+        const text = checkElemDOM(document.getElementById("0")) as HTMLTextAreaElement;
+        newQuestion.question = text.value;
+        console.log(newQuestion.question);
+        const collectionRadios = document.querySelectorAll('input');
+        const radios = Array.from(collectionRadios).filter(rad => rad.name === "*" && rad.type === "radio");
+        if (radios.length !== colVar) { throw new Error("Количество радиокнопок не совпадает с количеством варинатов ответов!") }
+        let bingo: number = 0;
+        radios.forEach((radio, index) => {
+            if (radio.checked === true) { bingo = index + 1 }
+        })
+        console.log(bingo);
+        //putNewAnswer(newQuestion.question, newQuestion.answers, bingo);
+    })
+    /* if (!question.trim()) {
+        alert('Введите вопрос!');
+        return;
+    }*/
     console.log("Отрисовка компонентов для заполнения, отправка в БД, обновить страницу");
 }
 export function deleteQuestion() {

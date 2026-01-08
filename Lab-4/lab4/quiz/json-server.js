@@ -125,6 +125,88 @@ server.put('/variantAnswer', async (req, res) => {
         console.error('Error in variantAnswer endpoint:', error);
     }
 });
+/*server.put('/newQuestion', async (req, res) => {
+    try {
+        const { answers } = req.body;
+        const response = await fetch(`http://localhost:${PORT}/correctAnswer`);
+        if (!response.ok) {
+            throw new Error(`Ошибка доступа к ответам в БД ${response.status}`);
+        }
+        const key = await response.json();
+        if (answers.length !== key.length) {
+            throw new Error('Количество ответов не корректно, возможно квиз пройден не до конца');
+        }
+        let result = 0;
+
+        answers.forEach((element) => {
+            const correctAnswerObj = key.find(e => e.questionId === element.questionId);
+            if (!correctAnswerObj) {
+                throw new Error(`Вопрос №${element.questionId} не найден`);
+            }
+            if (correctAnswerObj.answerId === element.answerId) { result++; }
+        }
+        );
+
+        res.json(result);
+        try {
+        const { number, question, answers } = req.body;
+        
+        // 1. Получаем все вопросы чтобы узнать максимальный ID
+        const questionsRes = await fetch(`http://localhost:${PORT}/questions`);
+        const allQuestions = await questionsRes.json();
+        
+        // 2. Генерируем новый ID
+        const maxId = allQuestions.length > 0 
+            ? Math.max(...allQuestions.map(q => q.id)) 
+            : 0;
+        
+        const newQuestionId = maxId + 1;
+        
+        // 3. Генерируем ID для ответов
+        const allAnswersRes = await fetch(`http://localhost:${PORT}/answers`);
+        const allAnswers = await allAnswersRes.json();
+        
+        const maxAnswerId = allAnswers.length > 0
+            ? Math.max(...allAnswers.map(a => a.id))
+            : 0;
+        
+        const answersWithIds = answers.map((answer, index) => ({
+            id: maxAnswerId + index + 1,
+            value: answer.value
+        }));
+        
+        // 4. Создаем новый вопрос
+        const newQuestion = {
+            id: newQuestionId,
+            number: number,
+            question: question,
+            answers: answersWithIds
+        };
+        
+        // 5. Отправляем POST запрос
+        const response = await fetch(`http://localhost:${PORT}/questions`, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify(newQuestion)
+        });
+        
+        if (!response.ok) {
+            throw new Error(`Ошибка создания вопроса: ${response.status}`);
+        }
+        
+        const createdQuestion = await response.json();
+        
+        res.status(201).json({
+            success: true,
+            message: 'Вопрос успешно создан',
+            question: createdQuestion
+        });
+    } catch (error) {
+        console.error('Error in checkAnswer endpoint:', error);
+    }
+});*/
 server.use(router);
 server.listen(PORT, () => {
     console.log(`Сервер: http://localhost:${PORT}`);
