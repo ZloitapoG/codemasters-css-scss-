@@ -74,3 +74,26 @@ export async function putVarAnswer(questionId: number, answerId: number, content
         throw new Error(error instanceof Error ? `Ошибка редактирования варианта ответа: ${error.message}` : "Неизвестная ошибка при доступе к варинату ответа");
     }
 }
+export async function putNewQuestion(question: string, answers: IAnswers[], answerId: number) {
+    try {
+        const response = await fetch(`${SERVER_CONFIG.BASE_URL}/newQuestion`, {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json",
+            },
+            body: JSON.stringify({
+                question: question,
+                answers: answers,
+                answerId: answerId
+            }),
+        });
+        if (!response.ok) {
+            throw new Error(
+                `Ошибка доступа вопросам при добавлении нового вопроса: ${response.status}`
+            );
+        }
+        return await response.json();
+    } catch (error) {
+        throw new Error(error instanceof Error ? `Ошибка добавления нового вопроса: ${error.message}` : "Неизвестная ошибка при доступе к БД");
+    }
+}

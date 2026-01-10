@@ -1,6 +1,6 @@
 import { checkElemDOM } from "./utils";
 import { colVar } from "./viki";
-import { patchQuestion, putVarAnswer } from "./api";
+import { patchQuestion, putVarAnswer, putNewQuestion } from "./api";
 import { newQuestionForm } from "./domModules";
 
 export function editingAnswer(buttonCheck: HTMLButtonElement) {
@@ -103,13 +103,11 @@ export function createQuestion() {
             ]
         };
         newQuestion.answers.forEach((element, index) => {
-            const text = checkElemDOM(document.getElementById(String(-(index + 1)))) as HTMLInputElement;
-            element.value = text.value;
-            console.log(element.value);
+            const textVariant = checkElemDOM(document.getElementById(String(-(index + 1)))) as HTMLInputElement;
+            element.value = textVariant.value;
         });
         const text = checkElemDOM(document.getElementById("0")) as HTMLTextAreaElement;
         newQuestion.question = text.value;
-        console.log(newQuestion.question);
         const collectionRadios = document.querySelectorAll('input');
         const radios = Array.from(collectionRadios).filter(rad => rad.name === "*" && rad.type === "radio");
         if (radios.length !== colVar) { throw new Error("Количество радиокнопок не совпадает с количеством варинатов ответов!") }
@@ -117,13 +115,23 @@ export function createQuestion() {
         radios.forEach((radio, index) => {
             if (radio.checked === true) { bingo = index + 1 }
         })
-        console.log(bingo);
-        //putNewAnswer(newQuestion.question, newQuestion.answers, bingo);
+        if (!newQuestion.question.trim()) {
+            alert('Введите вопрос!');
+            return;
+        }
+        newQuestion.answers.forEach((element, index) => {
+            if (!element.value.trim()) {
+                alert(`Вариант ответа №${index + 1} пуст!`);
+                return;
+            }
+        });
+        if (bingo === 0) {
+            alert('Укажите верный ответ!');
+            return;
+        }
+        putNewQuestion(newQuestion.question, newQuestion.answers, bingo);
     })
-    /* if (!question.trim()) {
-        alert('Введите вопрос!');
-        return;
-    }*/
+
     console.log("Отрисовка компонентов для заполнения, отправка в БД, обновить страницу");
 }
 export function deleteQuestion() {
