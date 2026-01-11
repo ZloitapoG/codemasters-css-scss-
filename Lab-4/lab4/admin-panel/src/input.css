@@ -2,6 +2,7 @@
 :root {
   --edit-color: rgba(216, 197, 21, 0.3);
   --default-color:  rgba(243, 240, 41, 0.603);
+  --delete-color: rgba(167, 166, 143, 0.349);
 }
 @layer base {
   body {
@@ -106,4 +107,7 @@
     @apply  h-[clamp(23px,7vw,30px)] w-[clamp(73px,10vw,90px)] border-amber-800 rounded-lg self-center;
     @apply active:brightness-[0.9] active:translate-y-[1px] border-3 cursor-pointer;
    }
+   .delete {
+    @apply bg-[var(--delete-color)] border-1;
+  }
 }

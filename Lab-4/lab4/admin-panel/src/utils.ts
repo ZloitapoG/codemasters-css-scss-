@@ -55,7 +55,7 @@ export function setInitListenerCheck(buttons: HTMLButtonElement[]) {
 }
 export function setInitListenerMinus(buttons: HTMLButtonElement[]) {
     buttons.forEach((button => {
-        button.addEventListener("click", () => deleteQuestion());
+        button.addEventListener("click", () => deleteQuestion(button.id));
     }))
 }
 export function setInitListenerPlus(buttons: HTMLButtonElement[]) {

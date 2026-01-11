@@ -156,7 +156,7 @@ server.post('/newQuestion', async (req, res) => {
                 id: newId,
                 number: newNumber,
                 question: question,
-                answers: answers
+                answer: answers
             })
         });
         if (!newResponse.ok) {
@@ -180,6 +180,37 @@ server.post('/newQuestion', async (req, res) => {
         console.error('Error in newQuestion endpoint:', error);
     }
 });
+/*server.delete('/deleteQuestion/:questionId', async (req, res) => {
+    try {
+        const { questionId } = req.params;
+        console.log(questionId);
+        const response = await fetch(`http://localhost:${PORT}/questions/${questionId}`);
+        const allQuestions = await res.json();
+        console.log(`количество вопросов до удаления: ${allQuestions.length}`);
+        const resQuestion = await fetch(`http://localhost:${PORT}/questions/${questionId}`, {
+            method: 'DELETE'
+        });
+        if (!resQuestion.ok) {
+            throw new Error(`Ошибка доступа к вопросу №${questionId} в БД ${resQuestion.status}`);
+        }
+        console.log(`количество вопросов после удаления: ${allQuestions.length}`);
+        console.log(questionId);
+        const resCorrectAnswer = await fetch(`http://localhost:${PORT}/correctAnswer`,);
+        if (!resCorrectAnswer.ok) {
+            throw new Error(`Ошибка доступа к верным ответам в БД ${resCorrectAnswer.status}`);
+        }
+        const allAnswers = await resCorrectAnswer.json();
+        const answerIndex = allAnswers.findIndex(e => e.questionId == questionId);
+        const needId = allAnswers[answerIndex].id; // на всякий случай
+        await fetch(`http://localhost:${PORT}/correctAnswer/${needId}`, {
+            method: 'DELETE',
+        });
+
+    } catch (error) {
+        console.error('Error in deleteQuestion endpoint:', error);
+    }
+});
+*/
 server.use(router);
 server.listen(PORT, () => {
     console.log(`Сервер: http://localhost:${PORT}`);

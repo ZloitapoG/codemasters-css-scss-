@@ -1,6 +1,6 @@
 import { checkElemDOM } from "./utils";
 import { colVar } from "./viki";
-import { patchQuestion, putVarAnswer, putNewQuestion } from "./api";
+import { patchQuestion, putVarAnswer, putNewQuestion /*, deleteDelQuestion*/ } from "./api";
 import { newQuestionForm } from "./domModules";
 
 export function editingAnswer(buttonCheck: HTMLButtonElement) {
@@ -132,8 +132,25 @@ export function createQuestion() {
         putNewQuestion(newQuestion.question, newQuestion.answers, bingo);
     })
 
-    console.log("Отрисовка компонентов для заполнения, отправка в БД, обновить страницу");
 }
-export function deleteQuestion() {
+export function deleteQuestion(deleteId:string) {
+    const questionId = Number(deleteId);
+    const divElements = document.querySelectorAll(`div[id="${questionId}"]`);
+    divElements.forEach((element)=>{
+        element.classList.add("delete");
+    });
+    const buttonElements = document.querySelectorAll(`button[id="${questionId}"]`);
+    buttonElements.forEach((element)=>{
+        element.classList.add("delete");
+    });
+    const inputElements = document.querySelectorAll(`input[id="${questionId}"]`);
+    inputElements.forEach((element)=>{
+        const input = element as HTMLInputElement;
+        if(input.type==="radio"){
+            input.parentElement?.classList.add("delete");
+            input.disabled = true;
+        } 
+    });
+    //deleteDelQuestion(questionId);
     console.log("Delete запрос, поменять цвет удаляемого. удалить в БД. добавить кнопку обновить");
 }

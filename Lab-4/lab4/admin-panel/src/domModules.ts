@@ -62,7 +62,8 @@ export function readingQuestions(quiz: IQuestions[]) {
         const buttonMinus = document.createElement("button");
         buttonMinus.className = "button";
         buttonMinus.type = "button";
-        buttonMinus.disabled = true
+        buttonMinus.disabled = true;
+        buttonMinus.id = String(question.id);
         buttonMinus.title = "Удалить вопрос";
         buttonMinus.innerHTML = icons.innerMinus;
         questionHeadContainer.append(buttonMinus);
@@ -100,6 +101,7 @@ export function readingQuestions(quiz: IQuestions[]) {
             answerEl.className = "answer";
             answerEl.type = "radio";
             answerEl.disabled = true;
+            answerEl.id = String(question.id);
             answerEl.title = "Ответ верен или нет";
             answerEl.name = String(question.id);
             answerWrapper.append(answerEl);
