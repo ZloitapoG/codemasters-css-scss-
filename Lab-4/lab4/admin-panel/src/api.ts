@@ -97,7 +97,7 @@ export async function putNewQuestion(question: string, answers: IAnswers[], answ
         throw new Error(error instanceof Error ? `Ошибка добавления нового вопроса: ${error.message}` : "Неизвестная ошибка при доступе к БД");
     }
 }
-/*export async function deleteDelQuestion(questionId: number) {
+export async function deleteDelQuestion(questionId: number) {
     try {
         const response = await fetch(`${SERVER_CONFIG.BASE_URL}/deleteQuestion/${questionId}`, {
             method: "DELETE"
@@ -113,4 +113,3 @@ export async function putNewQuestion(question: string, answers: IAnswers[], answ
         throw new Error(error instanceof Error ? `Ошибка удаления вопроса: ${error.message}` : "Неизвестная ошибка при доступе к БД");
     }
 }
-    */

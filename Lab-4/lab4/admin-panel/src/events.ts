@@ -1,6 +1,6 @@
 import { checkElemDOM } from "./utils";
 import { colVar } from "./viki";
-import { patchQuestion, putVarAnswer, putNewQuestion /*, deleteDelQuestion*/ } from "./api";
+import { patchQuestion, putVarAnswer, putNewQuestion, deleteDelQuestion } from "./api";
 import { newQuestionForm } from "./domModules";
 
 export function editingAnswer(buttonCheck: HTMLButtonElement) {
@@ -130,6 +130,8 @@ export function createQuestion() {
             return;
         }
         putNewQuestion(newQuestion.question, newQuestion.answers, bingo);
+        submitButton.disabled = true;
+        setTimeout(()=>location.reload(), 1000);
     })
 
 }
@@ -151,6 +153,6 @@ export function deleteQuestion(deleteId:string) {
             input.disabled = true;
         } 
     });
-    //deleteDelQuestion(questionId);
-    console.log("Delete запрос, поменять цвет удаляемого. удалить в БД. добавить кнопку обновить");
+    deleteDelQuestion(questionId);
+    setTimeout(()=>location.reload(), 1000);
 }

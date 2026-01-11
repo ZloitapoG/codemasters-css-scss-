@@ -156,7 +156,7 @@ server.post('/newQuestion', async (req, res) => {
                 id: newId,
                 number: newNumber,
                 question: question,
-                answer: answers
+                answers: answers
             })
         });
         if (!newResponse.ok) {
@@ -170,7 +170,7 @@ server.post('/newQuestion', async (req, res) => {
             body: JSON.stringify({
                 id: newId,
                 questionId: newId,
-                answersId: answerId
+                answerId: answerId
             })
         });
         if (!newAnswers.ok) {
@@ -180,12 +180,12 @@ server.post('/newQuestion', async (req, res) => {
         console.error('Error in newQuestion endpoint:', error);
     }
 });
-/*server.delete('/deleteQuestion/:questionId', async (req, res) => {
+server.delete('/deleteQuestion/:questionId', async (req, res) => {
     try {
         const { questionId } = req.params;
         console.log(questionId);
         const response = await fetch(`http://localhost:${PORT}/questions/${questionId}`);
-        const allQuestions = await res.json();
+        const allQuestions = await response.json();
         console.log(`количество вопросов до удаления: ${allQuestions.length}`);
         const resQuestion = await fetch(`http://localhost:${PORT}/questions/${questionId}`, {
             method: 'DELETE'
@@ -210,7 +210,6 @@ server.post('/newQuestion', async (req, res) => {
         console.error('Error in deleteQuestion endpoint:', error);
     }
 });
-*/
 server.use(router);
 server.listen(PORT, () => {
     console.log(`Сервер: http://localhost:${PORT}`);
