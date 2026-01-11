@@ -43,12 +43,12 @@ export async function patchQuestion(questionId: number, content: string, bingo: 
         });
         if (!response.ok) {
             throw new Error(
-                `Ошибка доступа к вопросам: ${response.status}`
+                `Не удалось редактировать вопрос с id:${questionId}, ${response.status}`
             );
         }
         return await response.json();
     } catch (error) {
-        throw new Error(error instanceof Error ? `Ошибка редактирования вопроса: ${error.message}` : "Неизвестная ошибка при доступе к вопросу");
+        throw new Error(error instanceof Error ? `Ошибка доступа к вопросам: ${error.message}` : "Неизвестная ошибка при доступе к вопросу");
     }
 }
 export async function putVarAnswer(questionId: number, answerId: number, content: string) {
@@ -66,12 +66,12 @@ export async function putVarAnswer(questionId: number, answerId: number, content
         });
         if (!response.ok) {
             throw new Error(
-                `Ошибка доступа вопросам при редактировании: ${response.status}`
+                `Не удалось редактировать вариант ответа: ${response.status}`
             );
         }
         return await response.json();
     } catch (error) {
-        throw new Error(error instanceof Error ? `Ошибка редактирования варианта ответа: ${error.message}` : "Неизвестная ошибка при доступе к варинату ответа");
+        throw new Error(error instanceof Error ? `Ошибка доступа к вариантам ответа текущего вопроса: ${error.message}` : "Неизвестная ошибка при доступе к варинату ответа");
     }
 }
 export async function putNewQuestion(question: string, answers: IAnswers[], answerId: number) {
@@ -89,7 +89,7 @@ export async function putNewQuestion(question: string, answers: IAnswers[], answ
         });
         if (!response.ok) {
             throw new Error(
-                `Ошибка доступа вопросам при добавлении нового вопроса: ${response.status}`
+                `Не удалось добавить новый вопрос: ${response.status}`
             );
         }
         return await response.json();
@@ -104,12 +104,11 @@ export async function deleteDelQuestion(questionId: number) {
         });
         if (!response.ok) {
             throw new Error(
-                `Ошибка доступа вопросам при удалении вопроса: ${response.status}`
+                `Не удалось удалить вопрос: ${response.status}`
             );
         }
-        console.log(`Передаю id на сервер!!!!! - >>>${questionId}`);
         return await response.json();
     } catch (error) {
-        throw new Error(error instanceof Error ? `Ошибка удаления вопроса: ${error.message}` : "Неизвестная ошибка при доступе к БД");
+        throw new Error(error instanceof Error ? `Ошибка доступа к вопросам: ${error.message}` : "Неизвестная ошибка при доступе к БД");
     }
 }

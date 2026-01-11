@@ -81,7 +81,7 @@ server.patch('/questionFormulation', async (req, res) => {
         if (!resQuestion.ok) {
             throw new Error(`Ошибка доступа вопросу с id: ${questionId} в БД ${resQuestion.status}`);
         }
-        const resCorrectAnswer = await fetch(`http://localhost:${PORT}/correctAnswer`,);
+        const resCorrectAnswer = await fetch(`http://localhost:${PORT}/correctAnswer`);
         if (!resCorrectAnswer.ok) {
             throw new Error(`Ошибка доступа к верным ответам в БД ${resCorrectAnswer.status}`);
         }
@@ -136,13 +136,12 @@ server.post('/newQuestion', async (req, res) => {
         allQuestions.forEach((id, index) => {
             idArray[index] = allQuestions[index].id;
         })
-        console.log(idArray);
         //найти новый id (минимально-свободный):
         let newId;
         idArray.sort((a, b) => a - b);
-        for (let i = 0; i < allQuestions.length-1; i++) {
-            if (idArray[i]!==idArray[i+1]+1){
-                newId = idArray[i+1]+1;
+        for (let i = 0; i < allQuestions.length - 1; i++) {
+            if (idArray[i] !== idArray[i + 1] + 1) {
+                newId = idArray[i + 1] + 1;
                 break;
             }
         }
@@ -162,7 +161,7 @@ server.post('/newQuestion', async (req, res) => {
         if (!newResponse.ok) {
             throw new Error(`Ошибка записи вопроса с id: ${newId}, к БД ${newResponse.status}`);
         }
-         const newAnswers = await fetch(`http://localhost:${PORT}/correctAnswer`, {
+        const newAnswers = await fetch(`http://localhost:${PORT}/correctAnswer`, {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json',
@@ -186,15 +185,12 @@ server.delete('/deleteQuestion/:questionId', async (req, res) => {
         console.log(questionId);
         const response = await fetch(`http://localhost:${PORT}/questions/${questionId}`);
         const allQuestions = await response.json();
-        console.log(`количество вопросов до удаления: ${allQuestions.length}`);
         const resQuestion = await fetch(`http://localhost:${PORT}/questions/${questionId}`, {
             method: 'DELETE'
         });
         if (!resQuestion.ok) {
             throw new Error(`Ошибка доступа к вопросу №${questionId} в БД ${resQuestion.status}`);
         }
-        console.log(`количество вопросов после удаления: ${allQuestions.length}`);
-        console.log(questionId);
         const resCorrectAnswer = await fetch(`http://localhost:${PORT}/correctAnswer`,);
         if (!resCorrectAnswer.ok) {
             throw new Error(`Ошибка доступа к верным ответам в БД ${resCorrectAnswer.status}`);

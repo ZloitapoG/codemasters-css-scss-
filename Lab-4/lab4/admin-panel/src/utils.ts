@@ -16,14 +16,14 @@ export function setInitListenerEdit(buttons: HTMLButtonElement[]) {
         if (secondButton) {
             button.addEventListener("click", () => {
                 button.disabled = true;
-                button.classList.remove("button_actve");
+                button.classList.remove("button_active");
                 editingQuestion(firstButton, secondButton)
             })
         }
         else {
             button.addEventListener("click", () => {
                 button.disabled = true;
-                button.classList.remove("button_actve");
+                button.classList.remove("button_active");
                 editingAnswer(firstButton)
             })
         }
@@ -40,14 +40,14 @@ export function setInitListenerCheck(buttons: HTMLButtonElement[]) {
         if (secondButton) {
             button.addEventListener("click", () => {
                 button.disabled = false;
-                button.classList.remove("button_actve");
+                button.classList.remove("button_active");
                 setQuestion(firstButton, secondButton)
             })
         }
         else {
             button.addEventListener("click", () => {
                 button.disabled = false;
-                button.classList.remove("button_actve");
+                button.classList.remove("button_active");
                 setAnswer(firstButton);
             })
         }
@@ -62,7 +62,7 @@ export function setInitListenerPlus(buttons: HTMLButtonElement[]) {
     buttons.forEach((button => {
         button.addEventListener("click", () => {
             button.disabled = true;
-            button.classList.remove("button_actve");
+            button.classList.remove("button_active");
             createQuestion();
         })
     }))

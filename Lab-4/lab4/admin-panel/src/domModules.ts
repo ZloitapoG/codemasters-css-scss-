@@ -24,7 +24,7 @@ export function createQuestionsCount(quiz: IQuestions[]) {
     titleTextareaEl.innerHTML = `Загружено вопросов: <span>${quiz.length}</span>`;
 
     const buttonPlus = document.createElement("button");
-    buttonPlus.className = "button button_actve";
+    buttonPlus.className = "button button_active";
     buttonPlus.type = "button";
     buttonPlus.title = "Добавить вопрос";
     buttonPlus.innerHTML = icons.innerPlus;
@@ -52,7 +52,7 @@ export function readingQuestions(quiz: IQuestions[]) {
         questionHead.append(questionValue);
 
         const buttonEdit = document.createElement("button");
-        buttonEdit.className = "button button_actve";
+        buttonEdit.className = "button button_active";
         buttonEdit.type = "button";
         buttonEdit.title = "Редактировать";
         buttonEdit.id = String(question.id);
@@ -146,7 +146,7 @@ export function newQuestionForm() {
         const questionVariant = document.createElement("input");
         questionVariant.className = "question__variants";
         questionVariant.type = "text";
-        questionVariant.id = String((i+1)*(-1));
+        questionVariant.id = String((i + 1) * (-1));
         questionVariant.placeholder = `Наберите вариант ответа № ${questionVariant.id}`;
         questionVariantsWrapper.append(questionVariant);
 

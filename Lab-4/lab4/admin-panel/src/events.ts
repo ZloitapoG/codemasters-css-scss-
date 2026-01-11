@@ -6,7 +6,7 @@ import { newQuestionForm } from "./domModules";
 export function editingAnswer(buttonCheck: HTMLButtonElement) {
     checkElemDOM(buttonCheck);
     buttonCheck.disabled = false;
-    buttonCheck.classList.add("button_actve");
+    buttonCheck.classList.add("button_active");
     const siblings = buttonCheck.parentElement?.children;
     if (!siblings) { throw new Error('соседей у кнопки нет') }
     const inputArea = Array.from(siblings).find(el => el instanceof HTMLInputElement) as HTMLInputElement;
@@ -19,9 +19,9 @@ export function editingQuestion(buttonCheck: HTMLButtonElement, buttonMinus: HTM
     checkElemDOM(buttonMinus);
 
     buttonCheck.disabled = false;
-    buttonCheck.classList.add("button_actve");
+    buttonCheck.classList.add("button_active");
     buttonMinus.disabled = false;
-    buttonMinus.classList.add("button_actve");
+    buttonMinus.classList.add("button_active");
     buttonMinus.parentElement?.classList.add("question__head-container_edit");
     const collectionRadios = document.querySelectorAll('input');
     const radios = Array.from(collectionRadios).filter(rad => rad.name === buttonCheck.id && rad.type === "radio");
@@ -38,12 +38,11 @@ export function editingQuestion(buttonCheck: HTMLButtonElement, buttonMinus: HTM
         const textArea = Array.from(parentTextarea.children).find(child => child.tagName === 'TEXTAREA') as HTMLTextAreaElement;
         textArea.disabled = false;
     }
-
 }
 export function setAnswer(buttonEdit: HTMLButtonElement) {
     checkElemDOM(buttonEdit);
     buttonEdit.disabled = false;
-    buttonEdit.classList.add("button_actve");
+    buttonEdit.classList.add("button_active");
     const siblings = buttonEdit.parentElement?.children;
     if (!siblings) { throw new Error('соседей у кнопки нет') }
     const inputArea = Array.from(siblings).find(el => el instanceof HTMLInputElement) as HTMLInputElement;
@@ -62,9 +61,9 @@ export function setQuestion(buttonEdit: HTMLButtonElement, buttonMinus: HTMLButt
     checkElemDOM(buttonMinus);
 
     buttonEdit.disabled = false;
-    buttonEdit.classList.add("button_actve");
+    buttonEdit.classList.add("button_active");
     buttonMinus.disabled = true;
-    buttonMinus.classList.remove("button_actve");
+    buttonMinus.classList.remove("button_active");
     buttonMinus.parentElement?.classList.remove("question__head-container_edit");
     const collectionRadios = document.querySelectorAll('input');
     const radios = Array.from(collectionRadios).filter(rad => rad.name === buttonEdit.id && rad.type === "radio");
@@ -131,28 +130,28 @@ export function createQuestion() {
         }
         putNewQuestion(newQuestion.question, newQuestion.answers, bingo);
         submitButton.disabled = true;
-        setTimeout(()=>location.reload(), 1000);
+        setTimeout(() => location.reload(), 1000);
     })
 
 }
-export function deleteQuestion(deleteId:string) {
+export function deleteQuestion(deleteId: string) {
     const questionId = Number(deleteId);
     const divElements = document.querySelectorAll(`div[id="${questionId}"]`);
-    divElements.forEach((element)=>{
+    divElements.forEach((element) => {
         element.classList.add("delete");
     });
     const buttonElements = document.querySelectorAll(`button[id="${questionId}"]`);
-    buttonElements.forEach((element)=>{
+    buttonElements.forEach((element) => {
         element.classList.add("delete");
     });
     const inputElements = document.querySelectorAll(`input[id="${questionId}"]`);
-    inputElements.forEach((element)=>{
+    inputElements.forEach((element) => {
         const input = element as HTMLInputElement;
-        if(input.type==="radio"){
+        if (input.type === "radio") {
             input.parentElement?.classList.add("delete");
             input.disabled = true;
-        } 
+        }
     });
     deleteDelQuestion(questionId);
-    setTimeout(()=>location.reload(), 1000);
+    setTimeout(() => location.reload(), 1000);
 }

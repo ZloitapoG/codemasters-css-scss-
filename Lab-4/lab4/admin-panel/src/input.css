@@ -91,7 +91,7 @@
    .question__variants-wrapper_edit {
     @apply bg-[var(--edit-color)];
    }
-   .button_actve{
+   .button_active{
     @apply active:brightness-[0.9] active:translate-y-[1px] border-3 cursor-pointer;
    }
    .answer__wrapper_edit{
