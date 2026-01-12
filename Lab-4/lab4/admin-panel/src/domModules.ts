@@ -162,7 +162,7 @@ export function newQuestionForm() {
         answerWrapper.append(answerEl);
     }
     const subButton = document.createElement("button");
-    subButton.className = "submit";
+    subButton.className = "submit submit_active";
     subButton.type = "submit";
     subButton.title = "Сохранить новый вопрос";
     subButton.textContent = "Submit";

@@ -1,7 +1,8 @@
 import { checkElemDOM } from "./utils";
 import { colVar } from "./viki";
-import { patchQuestion, putVarAnswer, putNewQuestion, deleteDelQuestion } from "./api";
+import { api } from "./api";
 import { newQuestionForm } from "./domModules";
+import { Endpoint, Query} from "../../quiz/src/modules/types";
 
 export function editingAnswer(buttonCheck: HTMLButtonElement) {
     checkElemDOM(buttonCheck);
@@ -51,10 +52,7 @@ export function setAnswer(buttonEdit: HTMLButtonElement) {
     const questionId = Number(buttonEdit.id);
     const content = inputArea.value;
     const answerId = Number(inputArea.id);
-    console.log(questionId);
-    console.log(content);
-    console.log(answerId);
-    putVarAnswer(questionId, answerId, content);
+    api(Query.PUT, Endpoint.editVariant, questionId, answerId, content);
 }
 export function setQuestion(buttonEdit: HTMLButtonElement, buttonMinus: HTMLButtonElement) {
     checkElemDOM(buttonEdit);
@@ -68,12 +66,12 @@ export function setQuestion(buttonEdit: HTMLButtonElement, buttonMinus: HTMLButt
     const collectionRadios = document.querySelectorAll('input');
     const radios = Array.from(collectionRadios).filter(rad => rad.name === buttonEdit.id && rad.type === "radio");
     if (radios.length !== colVar) { throw new Error("Количество радиокнопок не совпадает с количеством варинатов ответов!") }
-    let bingo: number = 0;
+    let answerId: number = 0;
     radios.forEach((radio, index) => {
         radio.disabled = true;
         radio.parentElement?.classList.remove("answer__wrapper_edit");
         radio.classList.remove("answer_edit");
-        if (radio.checked === true) { bingo = index + 1 }
+        if (radio.checked === true) { answerId = index + 1 }
     })
     const siblings = buttonMinus.parentElement?.children;
     if (!siblings) { throw new Error('соседей у кнопки нет') }
@@ -81,12 +79,9 @@ export function setQuestion(buttonEdit: HTMLButtonElement, buttonMinus: HTMLButt
     if (!parentTextarea) { throw new Error("Компонент для формулировки вопроса не найден") }
     const textArea = Array.from(parentTextarea.children).find(child => child.tagName === 'TEXTAREA') as HTMLTextAreaElement;
     textArea.disabled = true;
-    console.log(Number(buttonEdit.id));
-    console.log(textArea.value);
-    console.log(bingo);
     const questionId = Number(buttonEdit.id);
     const content = textArea.value;
-    patchQuestion(questionId, content, bingo);
+    api(Query.PATCH, Endpoint.editQuestion, questionId, content,answerId);
 }
 export function createQuestion() {
     newQuestionForm();
@@ -110,9 +105,9 @@ export function createQuestion() {
         const collectionRadios = document.querySelectorAll('input');
         const radios = Array.from(collectionRadios).filter(rad => rad.name === "*" && rad.type === "radio");
         if (radios.length !== colVar) { throw new Error("Количество радиокнопок не совпадает с количеством варинатов ответов!") }
-        let bingo: number = 0;
+        let answerId: number = 0;
         radios.forEach((radio, index) => {
-            if (radio.checked === true) { bingo = index + 1 }
+            if (radio.checked === true) { answerId = index + 1 }
         })
         if (!newQuestion.question.trim()) {
             alert('Введите вопрос!');
@@ -124,15 +119,15 @@ export function createQuestion() {
                 return;
             }
         });
-        if (bingo === 0) {
+        if (answerId === 0) {
             alert('Укажите верный ответ!');
             return;
         }
-        putNewQuestion(newQuestion.question, newQuestion.answers, bingo);
+        api(Query.POST, Endpoint.addQuestion, newQuestion.question, newQuestion.answers, answerId);
+        submitButton.classList.remove("submit_active");
         submitButton.disabled = true;
         setTimeout(() => location.reload(), 1000);
     })
-
 }
 export function deleteQuestion(deleteId: string) {
     const questionId = Number(deleteId);
@@ -152,6 +147,6 @@ export function deleteQuestion(deleteId: string) {
             input.disabled = true;
         }
     });
-    deleteDelQuestion(questionId);
+    api(Query.DELETE, Endpoint.delQuestion, questionId);
     setTimeout(() => location.reload(), 1000);
 }

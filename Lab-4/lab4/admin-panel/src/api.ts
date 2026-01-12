@@ -1,5 +1,5 @@
 import { SERVER_CONFIG } from "../../quiz/src/config";
-import type { IAnswers, IQuestions, IUserAnswers } from "../../quiz/src/modules/types";
+import { Endpoint, Query, type IQuery, type IAnswers, type IQuestions, type IUserAnswers } from "../../quiz/src/modules/types";
 export async function getQuizData(): Promise<IQuestions[]> {
     try {
         const questionsRes = await fetch(`${SERVER_CONFIG.BASE_URL}/questions`);
@@ -19,7 +19,7 @@ export async function getAnswerData(): Promise<IUserAnswers[]> {
         const answersRes = await fetch(`${SERVER_CONFIG.BASE_URL}/correctAnswer`);
         if (!answersRes.ok) {
             throw new Error(
-                `Ошибка загрузки данных ${answersRes.status} : вопросы не загружены`
+                `Ошибка загрузки данных ${answersRes.status} : ответы не загружены`
             );
         }
         const correctAnswers: IUserAnswers[] = await answersRes.json();
@@ -28,87 +28,69 @@ export async function getAnswerData(): Promise<IUserAnswers[]> {
         throw new Error(error instanceof Error ? error.message : "Неизвестная ошибка при загрузке верных ответов");
     }
 }
-export async function patchQuestion(questionId: number, content: string, bingo: number) {
-    try {
-        const response = await fetch(`${SERVER_CONFIG.BASE_URL}/questionFormulation`, {
-            method: "PATCH",
-            headers: {
-                "Content-Type": "application/json",
-            },
+export const api = async<T extends unknown[]>(query: Query, endpoint: Endpoint, ...args: T) => {
+    let responseParam: IQuery = {
+        method: query,
+        headers: { "Content-Type": "application/json" }
+    };
+    if (endpoint === Endpoint.editQuestion && query === Query.PATCH) {
+        const questionId = args[0] as number;
+        const content = args[1] as string;
+        const answerId = args[2] as number;
+        responseParam = {
+            method: Query.PATCH,
+            headers: { "Content-Type": "application/json" },
             body: JSON.stringify({
                 questionId: questionId,
                 content: content,
-                bingo: bingo
+                answerId: answerId
             }),
-        });
-        if (!response.ok) {
-            throw new Error(
-                `Не удалось редактировать вопрос с id:${questionId}, ${response.status}`
-            );
         }
-        return await response.json();
-    } catch (error) {
-        throw new Error(error instanceof Error ? `Ошибка доступа к вопросам: ${error.message}` : "Неизвестная ошибка при доступе к вопросу");
     }
-}
-export async function putVarAnswer(questionId: number, answerId: number, content: string) {
-    try {
-        const response = await fetch(`${SERVER_CONFIG.BASE_URL}/variantAnswer`, {
-            method: "PUT",
-            headers: {
-                "Content-Type": "application/json",
-            },
+    if (endpoint === Endpoint.editVariant && query === Query.PUT) {
+        const questionId = args[0] as number;
+        const answerId = args[1] as number;
+        const content = args[2] as string;
+        responseParam = {
+            method: Query.PUT,
+            headers: { "Content-Type": "application/json" },
             body: JSON.stringify({
                 questionId: questionId,
                 answerId: answerId,
-                content: content,
+                content: content
             }),
-        });
-        if (!response.ok) {
-            throw new Error(
-                `Не удалось редактировать вариант ответа: ${response.status}`
-            );
         }
-        return await response.json();
-    } catch (error) {
-        throw new Error(error instanceof Error ? `Ошибка доступа к вариантам ответа текущего вопроса: ${error.message}` : "Неизвестная ошибка при доступе к варинату ответа");
     }
-}
-export async function putNewQuestion(question: string, answers: IAnswers[], answerId: number) {
-    try {
-        const response = await fetch(`${SERVER_CONFIG.BASE_URL}/newQuestion`, {
-            method: "POST",
-            headers: {
-                "Content-Type": "application/json",
-            },
+    if (endpoint === Endpoint.addQuestion && query === Query.POST) {
+        const question = args[0] as string;
+        const answers = args[1] as IAnswers[];
+        const answerId = args[2] as number;
+        responseParam = {
+            method: Query.POST,
+            headers: { "Content-Type": "application/json" },
             body: JSON.stringify({
                 question: question,
                 answers: answers,
                 answerId: answerId
             }),
-        });
-        if (!response.ok) {
-            throw new Error(
-                `Не удалось добавить новый вопрос: ${response.status}`
-            );
         }
-        return await response.json();
-    } catch (error) {
-        throw new Error(error instanceof Error ? `Ошибка добавления нового вопроса: ${error.message}` : "Неизвестная ошибка при доступе к БД");
     }
-}
-export async function deleteDelQuestion(questionId: number) {
+    if (endpoint === Endpoint.delQuestion && query === Query.DELETE) {
+        const questionId = args[0] as number;
+        endpoint = `${endpoint}/${String(questionId)}` as Endpoint;
+        responseParam = {
+            method: Query.DELETE
+        }
+    }
     try {
-        const response = await fetch(`${SERVER_CONFIG.BASE_URL}/deleteQuestion/${questionId}`, {
-            method: "DELETE"
-        });
+        const response = await fetch(`${SERVER_CONFIG.BASE_URL}/${endpoint}`, responseParam);
         if (!response.ok) {
             throw new Error(
-                `Не удалось удалить вопрос: ${response.status}`
+                `Не удалось выполнить запрос: ${response.status} для эндпоинта: ${endpoint}`
             );
         }
         return await response.json();
     } catch (error) {
-        throw new Error(error instanceof Error ? `Ошибка доступа к вопросам: ${error.message}` : "Неизвестная ошибка при доступе к БД");
+        throw new Error(error instanceof Error ? `Ошибка api: ${error.message} на эндпоинте: ${endpoint}` : "Неизвестная ошибка при доступе к БД");
     }
 }

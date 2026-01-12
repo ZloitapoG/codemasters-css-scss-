@@ -12,3 +12,20 @@ export interface IUserAnswers{
     questionId: number;
     answerId: number;
 }
+export const enum Query{
+    PATCH = 'PATCH',
+    PUT = 'PUT',
+    POST = 'POST',
+    DELETE = 'DELETE'
+}
+export const enum Endpoint{
+    editQuestion = "questionFormulation",
+    editVariant = "variantAnswer",
+    addQuestion = "newQuestion",
+    delQuestion = "deleteQuestion"
+}
+export interface IQuery {
+    method: Query,
+    headers?: HeadersInit,
+    body?:BodyInit
+}

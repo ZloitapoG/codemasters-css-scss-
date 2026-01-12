@@ -137,13 +137,18 @@ server.post('/newQuestion', async (req, res) => {
             idArray[index] = allQuestions[index].id;
         })
         //найти новый id (минимально-свободный):
-        let newId;
+        let newId = 1;
         idArray.sort((a, b) => a - b);
         for (let i = 0; i < allQuestions.length - 1; i++) {
-            if (idArray[i] !== idArray[i + 1] + 1) {
-                newId = idArray[i + 1] + 1;
+            if (idArray[i] === newId) {
+                newId++;
+            }
+            else if (idArray[i] > newId) {
                 break;
             }
+        }
+        if (idArray.length > 0 && newId <= idArray[idArray.length - 1]) {
+            newId = idArray[idArray.length - 1] + 1;
         }
         const newNumber = `${newId}. `;
         const newResponse = await fetch(`http://localhost:${PORT}/questions`, {
@@ -182,7 +187,6 @@ server.post('/newQuestion', async (req, res) => {
 server.delete('/deleteQuestion/:questionId', async (req, res) => {
     try {
         const { questionId } = req.params;
-        console.log(questionId);
         const response = await fetch(`http://localhost:${PORT}/questions/${questionId}`);
         const allQuestions = await response.json();
         const resQuestion = await fetch(`http://localhost:${PORT}/questions/${questionId}`, {
@@ -197,7 +201,8 @@ server.delete('/deleteQuestion/:questionId', async (req, res) => {
         }
         const allAnswers = await resCorrectAnswer.json();
         const answerIndex = allAnswers.findIndex(e => e.questionId == questionId);
-        const needId = allAnswers[answerIndex].id; // на всякий случай
+        let needId;
+        if (answerIndex !== -1) { needId = allAnswers[answerIndex].id; }
         await fetch(`http://localhost:${PORT}/correctAnswer/${needId}`, {
             method: 'DELETE',
         });

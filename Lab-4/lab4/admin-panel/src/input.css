@@ -104,7 +104,9 @@
     @apply bg-[var(--edit-color)];
    }
    .submit{
-    @apply  h-[clamp(23px,7vw,30px)] w-[clamp(73px,10vw,90px)] border-amber-800 rounded-lg self-center;
+    @apply  h-[clamp(23px,7vw,30px)] w-[clamp(73px,10vw,90px)] border-1 border-amber-800 rounded-lg self-center;
+   }
+   .submit_active {
     @apply active:brightness-[0.9] active:translate-y-[1px] border-3 cursor-pointer;
    }
    .delete {
