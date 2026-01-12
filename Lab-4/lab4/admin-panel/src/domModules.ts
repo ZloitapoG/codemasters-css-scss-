@@ -71,7 +71,7 @@ export function readingQuestions(quiz: IQuestions[]) {
         const buttonCheck = document.createElement("button");
         buttonCheck.className = "button";
         buttonCheck.type = "button";
-        buttonCheck.disabled = true
+        buttonCheck.disabled = true;
         buttonCheck.title = "Сохранить изменения";
         buttonCheck.id = String(question.id);
         buttonCheck.innerHTML = icons.innerCheck;
@@ -105,7 +105,7 @@ export function readingQuestions(quiz: IQuestions[]) {
             answerEl.title = "Ответ верен или нет";
             answerEl.name = String(question.id);
             answerWrapper.append(answerEl);
-        })
+        });
     });
 }
 export function answerVisible(correctAnswers: IUserAnswers[]) {
@@ -119,7 +119,7 @@ export function answerVisible(correctAnswers: IUserAnswers[]) {
         }
         const correct = elements[answer.answerId - 1] as HTMLInputElement;
         correct.checked = true;
-    })
+    });
 }
 export function newQuestionForm() {
     const questionEl = checkElemDOM(document.getElementById("id-question"));

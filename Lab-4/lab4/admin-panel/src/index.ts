@@ -1,5 +1,5 @@
 import { getQuizData, getAnswerData } from "./api";
-import { createMain, createQuestionsCount, readingQuestions, answerVisible } from "./domModules"
+import { createMain, createQuestionsCount, readingQuestions, answerVisible } from "./domModules";
 import { setInitListenerEdit,setInitListenerCheck, setInitListenerMinus, setInitListenerPlus } from "./utils";
 import type { IQuestions, IUserAnswers } from "../../quiz/src/modules/types";
 import { icons } from "./viki";
@@ -23,7 +23,7 @@ document.addEventListener("DOMContentLoaded", async function () {
             setInitListenerMinus(minusButtons);
             const plusButtons = Array.from(collectionButtons).filter(btn => btn.innerHTML === icons.innerPlus);
             setInitListenerPlus(plusButtons);
-        })
+        });
     } catch {
         throw new Error(`Проблемы при соединении с сервером`);
     }

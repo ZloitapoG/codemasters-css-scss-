@@ -45,7 +45,7 @@ export const api = async<T extends unknown[]>(query: Query, endpoint: Endpoint, 
                 content: content,
                 answerId: answerId
             }),
-        }
+        };
     }
     if (endpoint === Endpoint.editVariant && query === Query.PUT) {
         const questionId = args[0] as number;
@@ -59,7 +59,7 @@ export const api = async<T extends unknown[]>(query: Query, endpoint: Endpoint, 
                 answerId: answerId,
                 content: content
             }),
-        }
+        };
     }
     if (endpoint === Endpoint.addQuestion && query === Query.POST) {
         const question = args[0] as string;
@@ -73,14 +73,14 @@ export const api = async<T extends unknown[]>(query: Query, endpoint: Endpoint, 
                 answers: answers,
                 answerId: answerId
             }),
-        }
+        };
     }
     if (endpoint === Endpoint.delQuestion && query === Query.DELETE) {
         const questionId = args[0] as number;
         endpoint = `${endpoint}/${String(questionId)}` as Endpoint;
         responseParam = {
             method: Query.DELETE
-        }
+        };
     }
     try {
         const response = await fetch(`${SERVER_CONFIG.BASE_URL}/${endpoint}`, responseParam);
@@ -93,4 +93,4 @@ export const api = async<T extends unknown[]>(query: Query, endpoint: Endpoint, 
     } catch (error) {
         throw new Error(error instanceof Error ? `Ошибка api: ${error.message} на эндпоинте: ${endpoint}` : "Неизвестная ошибка при доступе к БД");
     }
-}
+};

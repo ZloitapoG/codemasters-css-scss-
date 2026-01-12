@@ -4,7 +4,8 @@
   "main": "index.js",
   "scripts": {
     "build": "set NODE_OPTIONS=--loader ts-node/esm&& webpack serve --mode development",
-    "lint": "eslint src/**"
+    "lint": "eslint src/**",
+    "lint-fix": "eslint src/** --fix"
   },
   "keywords": [],
   "author": "",

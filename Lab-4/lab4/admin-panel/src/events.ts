@@ -9,7 +9,7 @@ export function editingAnswer(buttonCheck: HTMLButtonElement) {
     buttonCheck.disabled = false;
     buttonCheck.classList.add("button_active");
     const siblings = buttonCheck.parentElement?.children;
-    if (!siblings) { throw new Error('соседей у кнопки нет') }
+    if (!siblings) { throw new Error('соседей у кнопки нет'); }
     const inputArea = Array.from(siblings).find(el => el instanceof HTMLInputElement) as HTMLInputElement;
     inputArea.disabled = false;
     inputArea.parentElement?.classList.add("question__variants-wrapper_edit");
@@ -26,14 +26,14 @@ export function editingQuestion(buttonCheck: HTMLButtonElement, buttonMinus: HTM
     buttonMinus.parentElement?.classList.add("question__head-container_edit");
     const collectionRadios = document.querySelectorAll('input');
     const radios = Array.from(collectionRadios).filter(rad => rad.name === buttonCheck.id && rad.type === "radio");
-    if (radios.length !== colVar) { throw new Error("Количество радиокнопок не совпадает с количеством варинатов ответов!") }
+    if (radios.length !== colVar) { throw new Error("Количество радиокнопок не совпадает с количеством варинатов ответов!"); }
     radios.forEach((radio) => {
         radio.disabled = false;
         radio.parentElement?.classList.add("answer__wrapper_edit");
         radio.classList.add("answer_edit");
     });
     const siblings = buttonMinus.parentElement?.children;
-    if (!siblings) { throw new Error('соседей у кнопки нет') }
+    if (!siblings) { throw new Error('соседей у кнопки нет'); }
     const parentTextarea = Array.from(siblings).find(el => el instanceof HTMLHeadingElement) as HTMLHeadingElement | undefined;
     if (parentTextarea) {
         const textArea = Array.from(parentTextarea.children).find(child => child.tagName === 'TEXTAREA') as HTMLTextAreaElement;
@@ -45,7 +45,7 @@ export function setAnswer(buttonEdit: HTMLButtonElement) {
     buttonEdit.disabled = false;
     buttonEdit.classList.add("button_active");
     const siblings = buttonEdit.parentElement?.children;
-    if (!siblings) { throw new Error('соседей у кнопки нет') }
+    if (!siblings) { throw new Error('соседей у кнопки нет'); }
     const inputArea = Array.from(siblings).find(el => el instanceof HTMLInputElement) as HTMLInputElement;
     inputArea.disabled = true;
     inputArea.parentElement?.classList.remove("question__variants-wrapper_edit");
@@ -65,18 +65,18 @@ export function setQuestion(buttonEdit: HTMLButtonElement, buttonMinus: HTMLButt
     buttonMinus.parentElement?.classList.remove("question__head-container_edit");
     const collectionRadios = document.querySelectorAll('input');
     const radios = Array.from(collectionRadios).filter(rad => rad.name === buttonEdit.id && rad.type === "radio");
-    if (radios.length !== colVar) { throw new Error("Количество радиокнопок не совпадает с количеством варинатов ответов!") }
+    if (radios.length !== colVar) { throw new Error("Количество радиокнопок не совпадает с количеством варинатов ответов!"); }
     let answerId: number = 0;
     radios.forEach((radio, index) => {
         radio.disabled = true;
         radio.parentElement?.classList.remove("answer__wrapper_edit");
         radio.classList.remove("answer_edit");
-        if (radio.checked === true) { answerId = index + 1 }
-    })
+        if (radio.checked === true) { answerId = index + 1; }
+    });
     const siblings = buttonMinus.parentElement?.children;
-    if (!siblings) { throw new Error('соседей у кнопки нет') }
+    if (!siblings) { throw new Error('соседей у кнопки нет'); }
     const parentTextarea = Array.from(siblings).find(el => el instanceof HTMLHeadingElement) as HTMLHeadingElement | undefined;
-    if (!parentTextarea) { throw new Error("Компонент для формулировки вопроса не найден") }
+    if (!parentTextarea) { throw new Error("Компонент для формулировки вопроса не найден"); }
     const textArea = Array.from(parentTextarea.children).find(child => child.tagName === 'TEXTAREA') as HTMLTextAreaElement;
     textArea.disabled = true;
     const questionId = Number(buttonEdit.id);
@@ -87,7 +87,7 @@ export function createQuestion() {
     newQuestionForm();
     const submitButton = checkElemDOM<HTMLButtonElement>(document.querySelector('button[type="submit"]'));
     submitButton.addEventListener("click", () => {
-        let newQuestion = {
+        const newQuestion = {
             question: "Новый вопрос",
             answers: [
                 { id: 1, value: "" },
@@ -104,11 +104,11 @@ export function createQuestion() {
         newQuestion.question = text.value;
         const collectionRadios = document.querySelectorAll('input');
         const radios = Array.from(collectionRadios).filter(rad => rad.name === "*" && rad.type === "radio");
-        if (radios.length !== colVar) { throw new Error("Количество радиокнопок не совпадает с количеством варинатов ответов!") }
+        if (radios.length !== colVar) { throw new Error("Количество радиокнопок не совпадает с количеством варинатов ответов!"); }
         let answerId: number = 0;
         radios.forEach((radio, index) => {
-            if (radio.checked === true) { answerId = index + 1 }
-        })
+            if (radio.checked === true) { answerId = index + 1; }
+        });
         if (!newQuestion.question.trim()) {
             alert('Введите вопрос!');
             return;
@@ -127,7 +127,7 @@ export function createQuestion() {
         submitButton.classList.remove("submit_active");
         submitButton.disabled = true;
         setTimeout(() => location.reload(), 1000);
-    })
+    });
 }
 export function deleteQuestion(deleteId: string) {
     const questionId = Number(deleteId);
