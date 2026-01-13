@@ -23,7 +23,7 @@ export default (env: IEnvVariables)=> {
     output: {
         filename: `[name].[contenthash].js`,
         path: path.resolve(__dirname, 'dist'),
-        clean: true,
+        clean: true
     },
     plugins: [
         new HtmlWebpackPlugin({

@@ -8,7 +8,8 @@
     "json-server": "node json-server.js",
     "build-dev": "set NODE_OPTIONS=--loader ts-node/esm&& webpack serve --env mode=development",
     "build-prod": "set NODE_OPTIONS=--loader ts-node/esm&& webpack --env mode=production",
-    "lint": "eslint src/**"
+    "lint": "eslint src/**",
+    "lint-fix": "eslint src/** --fix"
   },
   "devDependencies": {
     "@eslint/js": "^9.39.2",
