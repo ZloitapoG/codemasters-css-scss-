@@ -5,9 +5,19 @@ import CopyWebpackPlugin from 'copy-webpack-plugin';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
-
-export default {
-    entry: {
+enum Mode {
+    Prod = 'production',
+    Dev = 'development'
+}
+interface IEnvVariables {
+    mode?: Mode;
+    port?: number;
+}
+export default (env: IEnvVariables)=> {
+    const isDev = env.mode === 'development';
+    const config = {
+        mode: env.mode ?? 'development',
+        entry: {
         "main": path.resolve(__dirname, 'src', 'index.ts')
     },
     output: {
@@ -27,7 +37,7 @@ export default {
                 { from: 'public/image', to: 'image' },
                 { from: 'public/data', to: 'data' }
             ]
-        })
+        }),
     ],
     module: {
         rules: [
@@ -47,12 +57,14 @@ export default {
         ]
     },
     resolve: { extensions: ['.tsx', '.ts', '.js'] },
-    devServer: {
+    devServer: isDev? {
         port: 5000,
         open: true,
         static: {
             directory: path.join(__dirname, 'dist'),
         },
-    },
-    devtool: 'inline-source-map',
+    }: undefined,
+    devtool: isDev? 'inline-source-map': false,
+    }
+    return config;
 };
