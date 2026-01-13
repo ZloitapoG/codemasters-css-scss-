@@ -13,12 +13,13 @@ export default {
     output: {
         filename: `[name].[contenthash].js`,
         path: path.resolve(__dirname, 'dist'),
-        clean: true
+        clean: true,
     },
     plugins: [
         new HtmlWebpackPlugin({
             template: './src/index.html',
-            filename: 'index.[contenthash].html',
+            filename: 'index.html',
+            favicon:'./public/image/favicon-quiz.svg',
             cache: false
         }),
         new CopyWebpackPlugin({
@@ -42,13 +43,6 @@ export default {
                     'css-loader',
                     'postcss-loader'
                 ]
-            },
-            {
-                test: /\.(png|jpg|jpeg|gif|svg|webp)$/i,
-                type: 'asset/resource',
-                generator: {
-                    filename: 'images/[name][ext]'
-                }
             }
         ]
     },

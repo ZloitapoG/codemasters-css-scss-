@@ -1,5 +1,5 @@
 import { getQuizData, checkAnswer, getResult } from "./modules/api";
-import { getRandomMessage, clearButton, checkElemDOM} from "./modules/utils";
+import { getRandomMessage, clearButton, checkElemDOM } from "./modules/utils";
 import { Move, startEnd, wrongMessage, correctMessage } from "./modules/moveMessage";
 import type { IQuestions, IUserAnswers } from "./modules/types";
 require('./styles/input.css');
@@ -31,19 +31,24 @@ document.addEventListener("DOMContentLoaded", async function () {
   }
 });
 
-function preQuiz() {
+async function preQuiz() {
   const quizVariantsEl = checkElemDOM(document.getElementById("quizVariants"));
   const messageEl = checkElemDOM(document.querySelector(".message"));
   const quizWindowEl = checkElemDOM(document.getElementById("quizWindow"));
-
-  quizWindowEl.classList.add("beehive__quiz-window_start");
-  quizVariantsEl.classList.remove("variants-container_result");
-  quizMoveButton.textContent = Move.Answer;
-  quizMoveButton.disabled = true;
-  messageEl.textContent = startEnd.Start;
-  quizVariantsEl.textContent = "";
-  answers = [];
-  startQuiz();
+  try {
+    quizQuestions = await getQuizData();
+    quizWindowEl.classList.add("beehive__quiz-window_start");
+    quizVariantsEl.classList.remove("variants-container_result");
+    quizMoveButton.textContent = Move.Answer;
+    quizMoveButton.disabled = true;
+    messageEl.textContent = startEnd.Start;
+    quizVariantsEl.textContent = "";
+    answers = [];
+    startQuiz();
+  } catch {
+    const messageEl = checkElemDOM(document.querySelector(".message"));
+    messageEl.textContent = startEnd.ErrorUPQuestions;
+  }
 }
 
 function reStart() {
@@ -57,7 +62,7 @@ function reStart() {
   quizMoveButton.addEventListener("click", () => preQuiz());
 }
 
-async function startQuiz() {
+function startQuiz() {
   indexQuestions = 0;
   quizMoveButton = clearButton(quizMoveButton);
   quizMoveButton.addEventListener("click", nextQuestion);
@@ -72,7 +77,7 @@ function showQuestions(index: number) {
   if (ghostEl === undefined) {
     throw new Error(`Вышли за границы массива вопросов квиза`);
   }
-  if(!quizQuestions[index]){throw new Error(`Элемент ${quizQuestions[index]} не идентифицирован`);}
+  if (!quizQuestions[index]) { throw new Error(`Элемент ${quizQuestions[index]} не идентифицирован`); }
   numberEl.append(quizQuestions[index].number);
   questionTextEl.append(quizQuestions[index].question);
 
