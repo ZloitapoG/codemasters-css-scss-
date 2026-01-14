@@ -12,6 +12,11 @@ export interface IUserAnswers{
     questionId: number;
     answerId: number;
 }
+export interface ICorrectAnswer{
+    id: number;
+    questionId: number;
+    answerId: number;
+}
 export const enum Query{
     PATCH = 'PATCH',
     PUT = 'PUT',

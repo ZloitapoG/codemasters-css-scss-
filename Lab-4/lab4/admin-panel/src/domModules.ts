@@ -1,4 +1,4 @@
-import type { IQuestions, IUserAnswers } from "../../quiz/src/modules/types";
+import type { ICorrectAnswer, IQuestions, IUserAnswers } from "../../quiz/src/modules/types";
 import { checkElemDOM } from "./utils";
 import { icons, colVar } from "./viki";
 export function createMain() {
@@ -28,7 +28,6 @@ export function createQuestionsCount(quiz: IQuestions[]) {
     buttonPlus.type = "button";
     buttonPlus.title = "Добавить вопрос";
     buttonPlus.innerHTML = icons.innerPlus;
-
     titleEl.append(titleTextareaEl);
     titleEl.append(buttonPlus);
 }
@@ -108,7 +107,7 @@ export function readingQuestions(quiz: IQuestions[]) {
         });
     });
 }
-export function answerVisible(correctAnswers: IUserAnswers[]) {
+export function answerVisible(correctAnswers: ICorrectAnswer[]) {
     correctAnswers.forEach((answer) => {
         const elements = document.getElementsByName(String(answer.questionId));
         if (elements.length !== colVar) {

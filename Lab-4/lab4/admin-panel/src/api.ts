@@ -1,5 +1,5 @@
 import { SERVER_CONFIG } from "../../quiz/src/config";
-import { Endpoint, Query, type IQuery, type IAnswers, type IQuestions, type IUserAnswers } from "../../quiz/src/modules/types";
+import { Endpoint, Query, type IQuery, type IAnswers, type IQuestions, type IUserAnswers, type ICorrectAnswer } from "../../quiz/src/modules/types";
 export async function getQuizData(): Promise<IQuestions[]> {
     try {
         const questionsRes = await fetch(`${SERVER_CONFIG.BASE_URL}/questions`);
@@ -14,7 +14,7 @@ export async function getQuizData(): Promise<IQuestions[]> {
         throw new Error(error instanceof Error ? error.message : "Неизвестная ошибка при загрузке вопросов");
     }
 }
-export async function getAnswerData(): Promise<IUserAnswers[]> {
+export async function getAnswerData(): Promise<ICorrectAnswer[]> {
     try {
         const answersRes = await fetch(`${SERVER_CONFIG.BASE_URL}/correctAnswer`);
         if (!answersRes.ok) {
@@ -22,7 +22,7 @@ export async function getAnswerData(): Promise<IUserAnswers[]> {
                 `Ошибка загрузки данных ${answersRes.status} : ответы не загружены`
             );
         }
-        const correctAnswers: IUserAnswers[] = await answersRes.json();
+        const correctAnswers: ICorrectAnswer[] = await answersRes.json();
         return correctAnswers;
     } catch (error) {
         throw new Error(error instanceof Error ? error.message : "Неизвестная ошибка при загрузке верных ответов");

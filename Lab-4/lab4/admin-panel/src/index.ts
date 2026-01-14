@@ -1,7 +1,7 @@
 import { getQuizData, getAnswerData } from "./api";
 import { createMain, createQuestionsCount, readingQuestions, answerVisible } from "./domModules";
 import { setInitListenerEdit,setInitListenerCheck, setInitListenerMinus, setInitListenerPlus } from "./utils";
-import type { IQuestions, IUserAnswers } from "../../quiz/src/modules/types";
+import type { ICorrectAnswer, IQuestions} from "../../quiz/src/modules/types";
 import { icons } from "./viki";
 require('./input.css');
 createMain();
@@ -10,7 +10,7 @@ document.addEventListener("DOMContentLoaded", async function () {
         const questions: IQuestions[] = await getQuizData();
         createQuestionsCount(questions);
         readingQuestions(questions);
-        const correctAnswers: IUserAnswers[] = await getAnswerData();
+        const correctAnswers: ICorrectAnswer[] = await getAnswerData();
         answerVisible(correctAnswers);
 
         requestAnimationFrame(() => {
