@@ -45,7 +45,7 @@ export default (env: IEnvVariables)=> {
             {
                 test: /\.tsx?$/,
                 use: 'ts-loader',
-                exclude: /node_modules/,
+                exclude: /node_modules|\.test\.ts$|\.spec\.ts$|jest\.config\.ts/,
             },
             {
                 test: /\.css$/,
