@@ -1,5 +1,14 @@
+/*
+  ❌ - Критично, надо исправлять
+  ⚠️ - Не критично, но лучше поправить
+  ✅ - Хорошо сделано
+  💡 - Подсказка
+*/
 import { SERVER_CONFIG } from "../../quiz/src/config";
+// ⚠️ IUserAnswers не используется - можно убрать
 import { Endpoint, Query, type IQuery, type IAnswers, type IQuestions, type IUserAnswers, type ICorrectAnswer } from "../../quiz/src/modules/types";
+// ✅ Хорошая типизация и обработка ошибок
+// ⚠️ Эта функция дублируется в quiz/src/modules/api.ts - можно вынести в shared модуль
 export async function getQuizData(): Promise<IQuestions[]> {
     try {
         const questionsRes = await fetch(`${SERVER_CONFIG.BASE_URL}/questions`);
@@ -28,6 +37,10 @@ export async function getAnswerData(): Promise<ICorrectAnswer[]> {
         throw new Error(error instanceof Error ? error.message : "Неизвестная ошибка при загрузке верных ответов");
     }
 }
+// ❌ Функция слишком сложная - 65 строк с 4-мя if-блоками.
+// ❌ Нет возвращаемого типа - TypeScript выводит any из response.json()
+// 💡 Лучше разбить на отдельные функции: updateQuestion, updateVariant, createQuestion, deleteQuestion
+// 💡 Каждая функция будет иметь явные типы параметров и возврата
 export const api = async<T extends unknown[]>(query: Query, endpoint: Endpoint, ...args: T) => {
     let responseParam: IQuery = {
         method: query,

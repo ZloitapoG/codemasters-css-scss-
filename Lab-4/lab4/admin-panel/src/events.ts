@@ -1,3 +1,9 @@
+/*
+  ❌ - Критично, надо исправлять
+  ⚠️ - Не критично, но лучше поправить
+  ✅ - Хорошо сделано
+  💡 - Подсказка
+*/
 import { checkElemDOM } from "./utils";
 import { colVar } from "./viki";
 import { api } from "./api";
@@ -126,6 +132,9 @@ export function createQuestion() {
         api(Query.POST, Endpoint.addQuestion, newQuestion.question, newQuestion.answers, answerId);
         submitButton.classList.remove("submit_active");
         submitButton.disabled = true;
+        // ⚠️ location.reload() - не лучшая практика. Пользователь теряет состояние страницы.
+        // 💡 Лучше обновить DOM: получить ответ от api и добавить новый вопрос в DOM
+        // ⚠️ Магическое число 1000мс - почему именно секунда? А если сервер медленный?
         setTimeout(() => location.reload(), 1000);
     });
 }
@@ -148,5 +157,6 @@ export function deleteQuestion(deleteId: string) {
         }
     });
     api(Query.DELETE, Endpoint.delQuestion, questionId);
+    // ⚠️ Аналогично - лучше убрать элементы из DOM вместо reload
     setTimeout(() => location.reload(), 1000);
 }

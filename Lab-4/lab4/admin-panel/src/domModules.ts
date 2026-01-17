@@ -1,7 +1,18 @@
+/*
+  ❌ - Критично, надо исправлять
+  ⚠️ - Не критично, но лучше поправить
+  ✅ - Хорошо сделано
+  💡 - Подсказка
+*/
+// ⚠️ IUserAnswers не используется
+// ❌ Название JS/ts файлов в kebab-case
 import type { ICorrectAnswer, IQuestions, IUserAnswers } from "../../quiz/src/modules/types";
 import { checkElemDOM } from "./utils";
 import { icons, colVar } from "./viki";
 export function createMain() {
+    // ❌ Небезопасное приведение типов. Если main не найден - получишь null, и код упадет.
+    // Должно быть: const main = document.querySelector('main');
+    //              if (!main) throw new Error('main не найден');
     const main = document.querySelector('main') as HTMLElement;
     const h1El = document.createElement("h1");
     h1El.className = "title";

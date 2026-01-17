@@ -1,10 +1,22 @@
+/*
+  ❌ - Критично, надо исправлять
+  ⚠️ - Не критично, но лучше поправить
+  ✅ - Хорошо сделано
+  💡 - Подсказка
+*/
 import { icons} from "./viki";
 import { editingAnswer, createQuestion, deleteQuestion, editingQuestion, setAnswer, setQuestion } from "./events";
+// ✅ Хорошая идея - generic функция для проверки DOM элементов
+// ⚠️ Но сообщение об ошибке не информативное - ${selector} при null выведет просто "null"
+// 💡 Лучше: checkElemDOM(selector, "#idTitle") и throw Error(`Не найден: ${selectorName}`)
 export function checkElemDOM<T extends HTMLElement>(selector: T | null): T {
     if (selector === null) { throw new Error(`Не найден элемент DOM ${selector}`); }
     return selector;
 }
 
+// ⚠️ Сравнение по innerHTML - хрупкое. Если изменится иконка или добавится пробел - сломается.
+// 💡 Лучше добавить data-атрибуты: button.dataset.action = 'edit'
+// И искать: document.querySelectorAll('button[data-action="edit"]')
 export function setInitListenerEdit(buttons: HTMLButtonElement[]) {
     buttons.forEach((button) => {
         const siblings = button.parentElement?.children;
