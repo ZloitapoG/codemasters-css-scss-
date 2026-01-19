@@ -6,23 +6,8 @@
 */
 import { SERVER_CONFIG } from "../../quiz/src/config";
 // ⚠️ IUserAnswers не используется - можно убрать
-import { Endpoint, Query, type IQuery, type IAnswers, type IQuestions, type IUserAnswers, type ICorrectAnswer } from "../../quiz/src/modules/types";
+import { Endpoint, type IAnswers, type IQuestions, type ICorrectAnswer } from "../../shared/types";
 // ✅ Хорошая типизация и обработка ошибок
-// ⚠️ Эта функция дублируется в quiz/src/modules/api.ts - можно вынести в shared модуль
-export async function getQuizData(): Promise<IQuestions[]> {
-    try {
-        const questionsRes = await fetch(`${SERVER_CONFIG.BASE_URL}/questions`);
-        if (!questionsRes.ok) {
-            throw new Error(
-                `Ошибка загрузки данных ${questionsRes.status} : вопросы не загружены`
-            );
-        }
-        const questions: IQuestions[] = await questionsRes.json();
-        return questions;
-    } catch (error) {
-        throw new Error(error instanceof Error ? error.message : "Неизвестная ошибка при загрузке вопросов");
-    }
-}
 export async function getAnswerData(): Promise<ICorrectAnswer[]> {
     try {
         const answersRes = await fetch(`${SERVER_CONFIG.BASE_URL}/correctAnswer`);
@@ -41,7 +26,7 @@ export async function getAnswerData(): Promise<ICorrectAnswer[]> {
 // ❌ Нет возвращаемого типа - TypeScript выводит any из response.json()
 // 💡 Лучше разбить на отдельные функции: updateQuestion, updateVariant, createQuestion, deleteQuestion
 // 💡 Каждая функция будет иметь явные типы параметров и возврата
-export const api = async<T extends unknown[]>(query: Query, endpoint: Endpoint, ...args: T) => {
+/*export const api = async<T extends unknown[]>(query: Query, endpoint: Endpoint, ...args: T) => {
     let responseParam: IQuery = {
         method: query,
         headers: { "Content-Type": "application/json" }
@@ -106,4 +91,88 @@ export const api = async<T extends unknown[]>(query: Query, endpoint: Endpoint, 
     } catch (error) {
         throw new Error(error instanceof Error ? `Ошибка api: ${error.message} на эндпоинте: ${endpoint}` : "Неизвестная ошибка при доступе к БД");
     }
-};
+};*/
+export async function updateQuestionApi(questionId: number, content: string, answerId: number): Promise<IQuestions> {
+    try {
+        const response = await fetch(`${SERVER_CONFIG.BASE_URL}/${Endpoint.editQuestion}`, {
+            method: 'PATCH',
+            headers: {
+                "Content-Type": "application/json",
+            },
+            body: JSON.stringify({
+                questionId: questionId,
+                content: content,
+                answerId: answerId
+            }),
+        });
+        if (!response.ok) {
+            throw new Error(
+                `Не удалось редактировать вопрос с id:${questionId}, ${response.status}`
+            );
+        }
+        return await response.json();
+    } catch (error) {
+        throw new Error(error instanceof Error ? `Ошибка доступа к вопросам: ${error.message}` : "Неизвестная ошибка при доступе к вопросу");
+    }
+}
+export async function updateVariantApi(questionId: number, answerId: number, content: string): Promise<IQuestions> {
+    try {
+        const response = await fetch(`${SERVER_CONFIG.BASE_URL}/${Endpoint.editVariant}`, {
+            method: "PUT",
+            headers: {
+                "Content-Type": "application/json",
+            },
+            body: JSON.stringify({
+                questionId: questionId,
+                answerId: answerId,
+                content: content,
+            }),
+        });
+        if (!response.ok) {
+            throw new Error(
+                `Не удалось редактировать вариант ответа: ${response.status}`
+            );
+        }
+        return await response.json();
+    } catch (error) {
+        throw new Error(error instanceof Error ? `Ошибка доступа к вариантам ответа текущего вопроса: ${error.message}` : "Неизвестная ошибка при доступе к варинату ответа");
+    }
+}
+export async function createQuestionApi(question: string, answers: IAnswers[], answerId: number): Promise<IQuestions> {
+    try {
+        const response = await fetch(`${SERVER_CONFIG.BASE_URL}/${Endpoint.addQuestion}`, {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json",
+            },
+            body: JSON.stringify({
+                question: question,
+                answers: answers,
+                answerId: answerId
+            }),
+        });
+        if (!response.ok) {
+            throw new Error(
+                `Не удалось добавить новый вопрос: ${response.status}`
+            );
+        }
+        return await response.json();
+    } catch (error) {
+        throw new Error(error instanceof Error ? `Ошибка добавления нового вопроса: ${error.message}` : "Неизвестная ошибка при доступе к БД");
+    }
+}
+export async function deleteQuestionApi(questionId: number): Promise<void> {
+    try {
+        const response = await fetch(`${SERVER_CONFIG.BASE_URL}/${Endpoint.delQuestion}/${questionId}`, {
+            method: "DELETE"
+        });
+        if (!response.ok) {
+            throw new Error(
+                `Не удалось удалить вопрос: ${response.status}`
+            );
+        }
+        return;
+    } catch (error) {
+        throw new Error(error instanceof Error ? `Ошибка доступа к вопросам: ${error.message}` : "Неизвестная ошибка при доступе к БД");
+    }
+}

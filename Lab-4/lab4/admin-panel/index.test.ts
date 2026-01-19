@@ -1,13 +1,11 @@
 import {
     setAnswer
 } from "./src/events";
-import { readingQuestions, answerVisible } from "./src/domModules";
-import { ICorrectAnswer, IQuestions, Endpoint, Query } from "../quiz/src/modules/types";
+import { readingQuestions, answerVisible } from "./src/dom-modules";
+import { ICorrectAnswer, IQuestions, Endpoint} from "../shared/types";
 import { icons } from "./src/viki";
 jest.mock("./src/api", () => ({
-    api: jest.fn(),
-    Query: { PUT: "PUT" },
-    Endpoint: { editVariant: "variantAnswer" }
+    updateVariantApi: jest.fn()
 }));
 const setupDOM = () => {
     document.body.innerHTML = `
@@ -23,7 +21,7 @@ describe("CRUD functions of admin-panel", () => {
     let mockApi: jest.Mock;
     beforeEach(() => {
         const apiModule = require("./src/api");
-        mockApi = apiModule.api as jest.Mock;
+        mockApi = apiModule.updateVariantApi as jest.Mock;
         setupDOM();
         const mockQuestions: IQuestions[] = [
             {
@@ -59,7 +57,7 @@ describe("CRUD functions of admin-panel", () => {
         answerVisible(mockCorrectAnswer);
     });
 
-    it("Parametrs for API for editing variants of question", () => {
+    it("Parametrs for updateVariantApi for editing variants of question", () => {
         const collectionButtons = document.querySelectorAll("button");
         expect(collectionButtons.length).toBe(22);
         const editButtons = Array.from(collectionButtons).filter(btn => btn.innerHTML === icons.innerEdit);
@@ -79,10 +77,8 @@ describe("CRUD functions of admin-panel", () => {
         setAnswer(buttonElement);
         expect(mockApi).toHaveBeenCalledTimes(1);
 
-        const [method, endpoint, questionId, answerId, content] = mockApi.mock.calls[0];
+        const [questionId, answerId, content] = mockApi.mock.calls[0];
 
-        expect(method).toBe("PUT");
-        expect(endpoint).toBe("variantAnswer");
         expect(questionId).toBe(1);
         expect(answerId).toBe(1);
         expect(content).toBe("нет");

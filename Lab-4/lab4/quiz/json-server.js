@@ -180,6 +180,7 @@ server.post('/newQuestion', async (req, res) => {
         if (!newAnswers.ok) {
             throw new Error(`Ошибка записи ответа на вопрос с id: ${newId}, к БД ${newAnswers.status}`);
         }
+        res.status(201).json({ success: true });
     } catch (error) {
         console.error('Error in newQuestion endpoint:', error);
     }
@@ -206,7 +207,7 @@ server.delete('/deleteQuestion/:questionId', async (req, res) => {
         await fetch(`http://localhost:${PORT}/correctAnswer/${needId}`, {
             method: 'DELETE',
         });
-
+        res.status(204).json({ success: true });
     } catch (error) {
         console.error('Error in deleteQuestion endpoint:', error);
     }

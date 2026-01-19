@@ -6,12 +6,12 @@
 */
 import { checkElemDOM } from "./utils";
 import { colVar } from "./viki";
-import { api } from "./api";
-import { newQuestionForm } from "./domModules";
-import { Endpoint, Query} from "../../quiz/src/modules/types";
+import { updateQuestionApi, updateVariantApi, createQuestionApi, deleteQuestionApi } from "./api";
+import { newQuestionForm, createMain} from "./dom-modules";
+import { loadQuiz } from "./index";
 
 export function editingAnswer(buttonCheck: HTMLButtonElement) {
-    checkElemDOM(buttonCheck);
+    checkElemDOM(buttonCheck, 'buttonCheck');
     buttonCheck.disabled = false;
     buttonCheck.classList.add("button_active");
     const siblings = buttonCheck.parentElement?.children;
@@ -22,8 +22,8 @@ export function editingAnswer(buttonCheck: HTMLButtonElement) {
 }
 
 export function editingQuestion(buttonCheck: HTMLButtonElement, buttonMinus: HTMLButtonElement) {
-    checkElemDOM(buttonCheck);
-    checkElemDOM(buttonMinus);
+    checkElemDOM(buttonCheck, 'buttonCheck');
+    checkElemDOM(buttonMinus, 'buttonMinus');
 
     buttonCheck.disabled = false;
     buttonCheck.classList.add("button_active");
@@ -47,7 +47,7 @@ export function editingQuestion(buttonCheck: HTMLButtonElement, buttonMinus: HTM
     }
 }
 export function setAnswer(buttonEdit: HTMLButtonElement) {
-    checkElemDOM(buttonEdit);
+    checkElemDOM(buttonEdit, 'buttonEdit');
     buttonEdit.disabled = false;
     buttonEdit.classList.add("button_active");
     const siblings = buttonEdit.parentElement?.children;
@@ -58,11 +58,12 @@ export function setAnswer(buttonEdit: HTMLButtonElement) {
     const questionId = Number(buttonEdit.id);
     const content = inputArea.value;
     const answerId = Number(inputArea.id);
-    api(Query.PUT, Endpoint.editVariant, questionId, answerId, content);
+    //api(Query.PUT, Endpoint.editVariant, questionId, answerId, content);
+    updateVariantApi(questionId, answerId, content);
 }
 export function setQuestion(buttonEdit: HTMLButtonElement, buttonMinus: HTMLButtonElement) {
-    checkElemDOM(buttonEdit);
-    checkElemDOM(buttonMinus);
+    checkElemDOM(buttonEdit, 'buttonEdit');
+    checkElemDOM(buttonMinus, 'buttonMinus');
 
     buttonEdit.disabled = false;
     buttonEdit.classList.add("button_active");
@@ -87,12 +88,13 @@ export function setQuestion(buttonEdit: HTMLButtonElement, buttonMinus: HTMLButt
     textArea.disabled = true;
     const questionId = Number(buttonEdit.id);
     const content = textArea.value;
-    api(Query.PATCH, Endpoint.editQuestion, questionId, content,answerId);
+    //api(Query.PATCH, Endpoint.editQuestion, questionId, content, answerId);
+    updateQuestionApi(questionId, content, answerId);
 }
 export function createQuestion() {
     newQuestionForm();
-    const submitButton = checkElemDOM<HTMLButtonElement>(document.querySelector('button[type="submit"]'));
-    submitButton.addEventListener("click", () => {
+    const submitButton = checkElemDOM<HTMLButtonElement>(document.querySelector('button[type="submit"]'), 'button[type="submit"]');
+    submitButton.addEventListener("click", async () => {
         const newQuestion = {
             question: "Новый вопрос",
             answers: [
@@ -103,10 +105,10 @@ export function createQuestion() {
             ]
         };
         newQuestion.answers.forEach((element, index) => {
-            const textVariant = checkElemDOM(document.getElementById(String(-(index + 1)))) as HTMLInputElement;
+            const textVariant = checkElemDOM(document.getElementById(String(-(index + 1))), `${String(-(index + 1))}`) as HTMLInputElement;
             element.value = textVariant.value;
         });
-        const text = checkElemDOM(document.getElementById("0")) as HTMLTextAreaElement;
+        const text = checkElemDOM(document.getElementById("0"), '0') as HTMLTextAreaElement;
         newQuestion.question = text.value;
         const collectionRadios = document.querySelectorAll('input');
         const radios = Array.from(collectionRadios).filter(rad => rad.name === "*" && rad.type === "radio");
@@ -129,16 +131,25 @@ export function createQuestion() {
             alert('Укажите верный ответ!');
             return;
         }
-        api(Query.POST, Endpoint.addQuestion, newQuestion.question, newQuestion.answers, answerId);
+        //api(Query.POST, Endpoint.addQuestion, newQuestion.question, newQuestion.answers, answerId);
         submitButton.classList.remove("submit_active");
         submitButton.disabled = true;
+
+        await createQuestionApi(newQuestion.question, newQuestion.answers, answerId);
+        console.log("Запись в БД есть");
+        const mainEl = checkElemDOM(document.querySelector('main'), 'main');
+        mainEl.innerHTML = "";
+        createMain();
+        await loadQuiz();
+        // location.reload();
+
         // ⚠️ location.reload() - не лучшая практика. Пользователь теряет состояние страницы.
         // 💡 Лучше обновить DOM: получить ответ от api и добавить новый вопрос в DOM
         // ⚠️ Магическое число 1000мс - почему именно секунда? А если сервер медленный?
-        setTimeout(() => location.reload(), 1000);
+        //setTimeout(() => location.reload(), 1000);
     });
 }
-export function deleteQuestion(deleteId: string) {
+export async function deleteQuestion(deleteId: string) {
     const questionId = Number(deleteId);
     const divElements = document.querySelectorAll(`div[id="${questionId}"]`);
     divElements.forEach((element) => {
@@ -156,7 +167,13 @@ export function deleteQuestion(deleteId: string) {
             input.disabled = true;
         }
     });
-    api(Query.DELETE, Endpoint.delQuestion, questionId);
+    //api(Query.DELETE, Endpoint.delQuestion, questionId);
+    await deleteQuestionApi(questionId);
+    console.log("Запись удалена");
+    const mainEl = checkElemDOM(document.querySelector('main'), 'main');
+    mainEl.innerHTML = "";
+    createMain();
+    await loadQuiz();
     // ⚠️ Аналогично - лучше убрать элементы из DOM вместо reload
-    setTimeout(() => location.reload(), 1000);
+    //setTimeout(() => location.reload(), 1000);
 }

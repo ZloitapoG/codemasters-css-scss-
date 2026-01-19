@@ -1,20 +1,5 @@
 import { SERVER_CONFIG } from "../config";
-import type { IQuestions, IUserAnswers } from "./types.js";
-export async function getQuizData(): Promise<IQuestions[]> {
-    try {
-        const questionsRes = await fetch(`${SERVER_CONFIG.BASE_URL}/questions`);
-        if (!questionsRes.ok) {
-            throw new Error(
-                `Ошибка загрузки данных ${questionsRes.status} : вопросы не загружены`
-            );
-        }
-        const questions: IQuestions[] = await questionsRes.json();
-        return questions;
-    } catch (error) {
-        throw new Error(error instanceof Error ? error.message : "Неизвестная ошибка при загрузке вопросов");
-    }
-}
-
+import type { IQuestions, IUserAnswers } from "../../../shared/types.js";
 export async function getResult(answers: IUserAnswers[]) {
     try {
         const response = await fetch(`${SERVER_CONFIG.BASE_URL}/result`, {

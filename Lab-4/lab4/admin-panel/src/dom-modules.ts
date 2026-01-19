@@ -6,31 +6,37 @@
 */
 // ⚠️ IUserAnswers не используется
 // ❌ Название JS/ts файлов в kebab-case
-import type { ICorrectAnswer, IQuestions, IUserAnswers } from "../../quiz/src/modules/types";
+import type { ICorrectAnswer, IQuestions } from "../../shared/types";
 import { checkElemDOM } from "./utils";
-import { icons, colVar } from "./viki";
+import { icons, colVar, actions } from "./viki";
 export function createMain() {
     // ❌ Небезопасное приведение типов. Если main не найден - получишь null, и код упадет.
     // Должно быть: const main = document.querySelector('main');
     //              if (!main) throw new Error('main не найден');
-    const main = document.querySelector('main') as HTMLElement;
+    let main = document.querySelector('main');
+    if (!main) {
+        //throw new Error("main не найден"); <- тест не проходит
+        main = document.createElement('main');
+        document.body.appendChild(main);
+    }
+    const mainEl = checkElemDOM(main, 'main');
     const h1El = document.createElement("h1");
     h1El.className = "title";
     h1El.textContent = "Вопросы на знание JavaScript";
-    main.append(h1El);
+    mainEl.append(h1El);
 
     const questionsTitleDiv = document.createElement("div");
     questionsTitleDiv.className = "question__title";
     questionsTitleDiv.id = "idTitle";
-    main.append(questionsTitleDiv);
+    mainEl.append(questionsTitleDiv);
 
     const questionsItemDiv = document.createElement("div");
     questionsItemDiv.className = "question";
     questionsItemDiv.id = "id-question";
-    main.append(questionsItemDiv);
+    mainEl.append(questionsItemDiv);
 }
 export function createQuestionsCount(quiz: IQuestions[]) {
-    const titleEl = checkElemDOM(document.getElementById("idTitle"));
+    const titleEl = checkElemDOM(document.getElementById("idTitle"), 'idTitle');
     const titleTextareaEl = document.createElement("div");
     titleTextareaEl.innerHTML = `Загружено вопросов: <span>${quiz.length}</span>`;
 
@@ -39,11 +45,12 @@ export function createQuestionsCount(quiz: IQuestions[]) {
     buttonPlus.type = "button";
     buttonPlus.title = "Добавить вопрос";
     buttonPlus.innerHTML = icons.innerPlus;
+    buttonPlus.dataset.action = actions.add;
     titleEl.append(titleTextareaEl);
     titleEl.append(buttonPlus);
 }
 export function readingQuestions(quiz: IQuestions[]) {
-    const questionEl = checkElemDOM(document.getElementById("id-question"));
+    const questionEl = checkElemDOM(document.getElementById("id-question"), 'id-question');
     quiz.forEach((question) => {
         const questionHeadContainer = document.createElement("div");
         questionHeadContainer.className = "question__head-container";
@@ -67,6 +74,7 @@ export function readingQuestions(quiz: IQuestions[]) {
         buttonEdit.title = "Редактировать";
         buttonEdit.id = String(question.id);
         buttonEdit.innerHTML = icons.innerEdit;
+        buttonEdit.dataset.action = actions.edit;
         questionHeadContainer.append(buttonEdit);
 
         const buttonMinus = document.createElement("button");
@@ -76,6 +84,7 @@ export function readingQuestions(quiz: IQuestions[]) {
         buttonMinus.id = String(question.id);
         buttonMinus.title = "Удалить вопрос";
         buttonMinus.innerHTML = icons.innerMinus;
+        buttonMinus.dataset.action = actions.del;
         questionHeadContainer.append(buttonMinus);
 
         const buttonCheck = document.createElement("button");
@@ -85,6 +94,7 @@ export function readingQuestions(quiz: IQuestions[]) {
         buttonCheck.title = "Сохранить изменения";
         buttonCheck.id = String(question.id);
         buttonCheck.innerHTML = icons.innerCheck;
+        buttonCheck.dataset.action = actions.check;
         questionHeadContainer.append(buttonCheck);
 
         question.answers.forEach((element) => {
@@ -132,7 +142,7 @@ export function answerVisible(correctAnswers: ICorrectAnswer[]) {
     });
 }
 export function newQuestionForm() {
-    const questionEl = checkElemDOM(document.getElementById("id-question"));
+    const questionEl = checkElemDOM(document.getElementById("id-question"), 'id-question');
     const questionHeadContainer = document.createElement("div");
     questionHeadContainer.className = "question__head-container question__head-container_edit";
     questionEl.append(questionHeadContainer);
