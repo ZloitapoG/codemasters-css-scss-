@@ -1,9 +1,9 @@
 import { Component, signal } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
-import { MatSlideToggleModule } from '@angular/material/slide-toggle';
+import { BeerList } from './beer-list/beer-list';
+import { GridComponent } from './grid-component/grid-component'; 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet, MatSlideToggleModule],
+  imports: [ BeerList, GridComponent],
   templateUrl: './app.html',
   styleUrl: './app.scss'
 })
