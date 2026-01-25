@@ -1,8 +1,15 @@
 <mat-grid-list cols="6" rowHeight= 50px>
-  @for (tile of tiles; track tile) {
+  @for (tile of tiles; track tile; let i = $index) {
     <mat-grid-tile
       [colspan]="tile.cols"
       [rowspan]="tile.rows"
-      [style.background]="tile.color">{{tile.text}}</mat-grid-tile>
+      [style.background]="tile.color">{{tile.text}}
+       @if (i === 0){
+        <app-header-img></app-header-img>
+       }
+       @if (i===2) {
+       <app-beer-list></app-beer-list>
+       }
+    </mat-grid-tile>
   }
 </mat-grid-list>

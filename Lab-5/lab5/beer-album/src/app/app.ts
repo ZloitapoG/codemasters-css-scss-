@@ -1,9 +1,8 @@
 import { Component, signal } from '@angular/core';
-import { BeerList } from './beer-list/beer-list';
 import { GridComponent } from './grid-component/grid-component'; 
 @Component({
   selector: 'app-root',
-  imports: [ BeerList, GridComponent],
+  imports: [ GridComponent],
   templateUrl: './app.html',
   styleUrl: './app.scss'
 })
