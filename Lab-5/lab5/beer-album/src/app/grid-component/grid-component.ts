@@ -16,10 +16,10 @@ export interface Tile {
 })
 export class GridComponent {
   tiles: Tile[] = [
-    {cols: 6, rows: 4},
+    {cols: 10, rows: 4},
     {cols: 1, rows: 13},
-    {cols: 4, rows: 13},
+    {cols: 8, rows: 13},
     {cols: 1, rows: 13},
-    {text: 'Употребление оставьте профессионалам', cols: 6, rows: 1},
+    {text: 'Употребление оставьте профессионалам', cols: 10, rows: 1},
   ];
 }

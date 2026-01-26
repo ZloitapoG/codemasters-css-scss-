@@ -26,12 +26,23 @@ body {
   // Set a default background, font and text colors for the application using
   // Angular Material's system-level CSS variables. Learn more about these
   // variables at https://material.angular.dev/guide/system-variables
-  background-color: var(--mat-sys-on-tertiary-container);
-  color: var(--mat-sys-surface);
-  font-family: cursive;
-  font: var(--mat-sys-body-medium);
-
+  background-color: var(--mat-sys-background);
+  font-family: cursive;  
   // Reset the user agent margin.
   margin: 0;
   height: 100%;
+}
+* {
+  padding: 0;
+  box-sizing: border-box;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  margin: 0;
+  padding: 0;
+  font-weight: inherit;
+  line-height: inherit;
+  color: inherit;
+  text-align: inherit;
+  opacity: inherit;
 }
