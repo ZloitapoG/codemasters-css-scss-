@@ -13,7 +13,7 @@ html {
       primary: mat.$cyan-palette,
       tertiary: mat.$orange-palette,
     ),
-    typography: Roboto,
+    typography: cursive,
     density: 0,
   ));
 }
@@ -22,12 +22,13 @@ body {
   // Default the application to a light color theme. This can be changed to
   // `dark` to enable the dark color theme, or to `light dark` to defer to the
   // user's system settings.
-  color-scheme: dark;
+  color-scheme: light;
   // Set a default background, font and text colors for the application using
   // Angular Material's system-level CSS variables. Learn more about these
   // variables at https://material.angular.dev/guide/system-variables
-  background-color: var(--mat-sys-surface-variant);
+  background-color: var(--mat-sys-on-tertiary-container);
   color: var(--mat-sys-surface);
+  font-family: cursive;
   font: var(--mat-sys-body-medium);
 
   // Reset the user agent margin.
