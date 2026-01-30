@@ -1,0 +1,116 @@
+{
+    "beers": [
+        {
+            "id": 1,
+            "name": "APA",
+            "brewery": "Волковская пивоварня",
+            "avb": 5.5,
+            "og": 13,
+            "ibu": 27,
+            "picture": "./apa.jpg",
+            "type": "ALE",
+            "food-pairing": "Благодаря умеренной горечи (27 IBU) и фруктовому аромату (хмели Azacca и Pekko), этот сорт считается универсальным для большинства основных блюд.",
+            "subjective characteristics": {
+                "taste": "Цветочно-фруктовый",
+                "artertaste": "Достаточно солодовое",
+                "additionally": "Хорошо в жару. Водянистость присутствует, но оно в тему"
+            },
+            "price-history": [
+                {
+                    "id": 1,
+                    "date": "05.10.2025",
+                    "price": "99"
+                },
+                {
+                    "id": 2,
+                    "date": "15.11.2025",
+                    "price": "105"
+                }
+            ]
+        },
+        {
+            "id": 2,
+            "name": "Балтика 3",
+            "brewery": "ПК Балтика",
+            "avb": 4.8,
+            "og": 12,
+            "ibu": 28,
+            "picture": "./baltika_3zb.jpg",
+            "type": "LAGER",
+            "food-pairing": "Желтый полосатик",
+            "subjective characteristics": {
+                "taste": "Обычный хмельной",
+                "artertaste": "солодово-водянистое",
+                "additionally": "Базовая база, совсем не плотное"
+            },
+            "price-history": [
+                {
+                    "id": 1,
+                    "date": "04.06.2025",
+                    "price": "88"
+                },
+                {
+                    "id": 2,
+                    "date": "25.12.2025",
+                    "price": "89"
+                }
+            ]
+        },
+        {
+            "id": 3,
+            "name": "BUD",
+            "brewery": "AB InBev Efes",
+            "avb": 5,
+            "og": 11,
+            "ibu": 10.5,
+            "picture": "./bud.jpg",
+            "type": "LAGER",
+            "food-pairing": "Желтый полосатик",
+            "subjective characteristics": {
+                "taste": "Горькая вода",
+                "artertaste": "Никакое",
+                "additionally": "Вкус и запах очень блеклый и не выразительный"
+            },
+            "price-history": [
+                {
+                    "id": 1,
+                    "date": "04.06.2025",
+                    "price": "77"
+                },
+                {
+                    "id": 2,
+                    "date": "25.12.2025",
+                    "price": "83"
+                }
+            ]
+        },
+        {
+            "id": 4,
+            "name": "BUD",
+            "brewery": "AB InBev Efes",
+            "avb": 5,
+            "og": 11,
+            "ibu": 10.5,
+            "picture": "./bud.jpg",
+            "type": "LAGER",
+            "food-pairing": "Желтый полосатик",
+            "subjective characteristics": {
+                "taste": "Горькая вода",
+                "artertaste": "Никакое",
+                "additionally": "Вкус и запах очень блеклый и не выразительный"
+            },
+            "price-history": [
+                {
+                    "id": 1,
+                    "date": "04.06.2025",
+                    "price": "77"
+                },
+                {
+                    "id": 2,
+                    "date": "25.12.2025",
+                    "price": "83"
+                }
+            ]
+        }    
+    ]
+}

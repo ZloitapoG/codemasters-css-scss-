@@ -6,7 +6,8 @@
     "start": "ng serve",
     "build": "ng build",
     "watch": "ng build --watch --configuration development",
-    "test": "ng test"
+    "test": "ng test",
+    "json-server": "node server/json-server.js"
   },
   "prettier": {
     "printWidth": 100,
@@ -40,6 +41,7 @@
     "@angular/compiler-cli": "^21.1.0",
     "@angular/material": "^21.1.1",
     "jsdom": "^27.1.0",
+    "json-server": "^0.17.4",
     "typescript": "~5.9.2",
     "vitest": "^4.0.8"
   }

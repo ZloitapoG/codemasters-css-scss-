@@ -10,5 +10,7 @@ import {MatButtonModule} from '@angular/material/button';
     changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class BeerCardInfo {
-
+  public logHello() : void {
+    console.log("Открыть карточку пива");
+  }
 }
