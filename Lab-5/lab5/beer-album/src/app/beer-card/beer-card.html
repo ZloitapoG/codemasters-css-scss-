@@ -1,4 +1,14 @@
 <mat-card class="mat-card">
-  <img class = "app-beer-card-img" src="./apa.jpg" alt="APA">
-  <app-beer-card-info></app-beer-card-info>
+  <img class = "app-beer-card-img" [src]="album.picture" alt="album.name">
+  <div>
+    <h2>{{album.name}}</h2>
+    <mat-card-subtitle>{{album.brewery}}</mat-card-subtitle>
+    <mat-label>Крепость (ABV, %):<span> {{album.avb}}</span></mat-label>
+    <mat-label>Плотность ЭНС (%): <span>{{album.og}}</span></mat-label>
+    <mat-label>Горечь IBU: <span>{{album.ibu}}</span></mat-label>
+        <button matButton type="button" (click)="logHello()">
+            OPEN
+        </button>
+    
+</div>
 </mat-card>

@@ -1,4 +1,5 @@
-<app-beer-card></app-beer-card>
-<app-beer-card></app-beer-card>
-<app-beer-card></app-beer-card>
-<app-beer-card></app-beer-card>
+@if(album$ | async; as album ){
+    @for(beer of album; track beer.id){
+        <app-beer-card [album]="beer"></app-beer-card>
+    }
+}
