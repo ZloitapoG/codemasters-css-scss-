@@ -10,7 +10,7 @@ import { DataService, IBeer } from '../services/data.service';
   styleUrl: './beer-container.scss',
 })
 export class BeerContainer implements OnInit {
-public album$: Observable<IBeer[]> = new Observable;
+public album$ = new Observable<IBeer[]>()
 
 private _dataService = inject(DataService);
 public ngOnInit(): void {
