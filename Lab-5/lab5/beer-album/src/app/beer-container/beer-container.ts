@@ -1,4 +1,4 @@
-import { Component, inject, OnInit } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject, OnInit } from '@angular/core';
 import { BeerCard } from '../beer-card/beer-card';
 import { AsyncPipe } from '@angular/common';
 import { Observable } from 'rxjs';
@@ -8,6 +8,7 @@ import { DataService, IBeer } from '../services/data.service';
   imports: [BeerCard, AsyncPipe],
   templateUrl: './beer-container.html',
   styleUrl: './beer-container.scss',
+  changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class BeerContainer implements OnInit {
 public album$ = new Observable<IBeer[]>()
