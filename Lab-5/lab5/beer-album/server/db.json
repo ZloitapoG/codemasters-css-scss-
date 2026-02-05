@@ -7,7 +7,7 @@
             "avb": 5.5,
             "og": 13,
             "ibu": 27,
-            "picture": "./apa.jpg",
+            "picture": "./assets/image/apa.jpg ",
             "type": "ALE",
             "food_pairing": "Благодаря умеренной горечи (27 IBU) и фруктовому аромату (хмели Azacca и Pekko), этот сорт считается универсальным для большинства основных блюд.",
             "subjective characteristics": {
@@ -35,7 +35,7 @@
             "avb": 4.8,
             "og": 12,
             "ibu": 28,
-            "picture": "./baltika_3zb.jpg",
+            "picture": "./assets/image/baltika_3zb.jpg",
             "type": "LAGER",
             "food-pairing": "Желтый полосатик",
             "subjective characteristics": {
@@ -63,7 +63,7 @@
             "avb": 5,
             "og": 11,
             "ibu": 10.5,
-            "picture": "./bud.jpg",
+            "picture": "./assets/image/bud.jpg",
             "type": "LAGER",
             "food-pairing": "Желтый полосатик",
             "subjective characteristics": {
@@ -91,7 +91,7 @@
             "avb": 4.2,
             "og": 10.3,
             "ibu": 29,
-            "picture": "./krus.jpg",
+            "picture": "./assets/image/krus.jpg",
             "type": "LAGER",
             "food-pairing": "Шашлык",
             "subjective characteristics": {

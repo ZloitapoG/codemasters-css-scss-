@@ -1,0 +1,33 @@
+export interface IPrice {
+  id: number;
+  date: Date;
+  value: number;
+}
+export interface ISubChar {
+  taste: string;
+  aftertaste: string;
+  additionally: string;
+}
+export interface IBeer {
+  id: number;
+  name: string;
+  brewery: string;
+  avb: number;
+  og: number;
+  ibu: number;
+  picture: string;
+  type: string;
+  food_pairing: string;
+  subjective_characteristics: ISubChar;
+  price_history: IPrice[];
+}
+export const enum AppRoutes{
+    HOME = "home",
+    WIEW = "wiew",
+    ADD = "add"
+}
+export const enum serverAssets {
+    PICPATCH = "./assets/image/",
+    DEVPORT = 3000,
+    DEVPATH = "http://localhost",
+}
