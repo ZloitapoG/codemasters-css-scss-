@@ -1,9 +1,10 @@
 .page404 {
     display: flex;
     align-items: center;
+    height: 300px;
     width: 100%;
     max-width: clamp(800px, 85vw, 1550px);
-
+    z-index: 20;
     @media(max-width: 540px) {
         width: 95%;
     }

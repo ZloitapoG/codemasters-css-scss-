@@ -1,28 +1,30 @@
 export interface IPrice {
-  id: number;
-  date: Date;
-  value: number;
+    id: number;
+    date: Date;
+    value: number;
 }
 export interface ISubChar {
-  taste: string;
-  aftertaste: string;
-  additionally: string;
+    taste: string;
+    aftertaste: string;
+    additionally: string;
 }
 export interface IBeer {
-  id: number;
-  name: string;
-  brewery: string;
-  avb: number;
-  og: number;
-  ibu: number;
-  picture: string;
-  type: string;
-  food_pairing: string;
-  subjective_characteristics: ISubChar;
-  price_history: IPrice[];
+    id: number;
+    name: string;
+    brewery: string;
+    avb: number;
+    og: number;
+    ibu: number;
+    picture: string;
+    type: string;
+    food_pairing: string;
+    subjective_characteristics: ISubChar;
+    price_history: IPrice[];
 }
-export const enum AppRoutes{
-    HOME = "home",
+export enum AppRoutes {
+    HOME = "home"
+}
+export enum HomeRoutes {
     WIEW = "wiew",
     ADD = "add"
 }

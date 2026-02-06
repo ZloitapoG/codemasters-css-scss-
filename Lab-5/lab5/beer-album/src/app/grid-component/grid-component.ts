@@ -2,6 +2,7 @@ import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { MatGridListModule } from '@angular/material/grid-list';
 import { HeaderImg } from '../header-img/header-img';
 import { BeerContainer } from '../beer-container/beer-container';
+import { RouterModule } from '@angular/router';
 export interface Tile {
   color?: string;
   cols: number;
@@ -10,7 +11,7 @@ export interface Tile {
 }
 @Component({
   selector: 'app-grid-component',
-  imports: [MatGridListModule, HeaderImg, BeerContainer],
+  imports: [MatGridListModule, HeaderImg, BeerContainer, RouterModule],
   templateUrl: './grid-component.html',
   styleUrl: './grid-component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush

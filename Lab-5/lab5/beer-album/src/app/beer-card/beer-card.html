@@ -1,16 +1,17 @@
 <article class="beer">
     <div class="avatar">
-         <img class = "avatar-img" [src]="album.picture" alt="Этикетка">
+        <img class="avatar-img" [src]="album.picture" alt="Этикетка">
     </div>
-  <div class="beer-info">
-    <h2 class="beer-name">{{album.name}}</h2>
-    <label class="beer-brew">{{album.brewery}}</label>
-    <label class="beer-param">Крепость (ABV, %):<span> {{album.avb}}</span></label>
-    <label class="beer-param">Плотность ЭНС (%): <span>{{album.og}}</span></label>
-    <label class="beer-param">Горечь IBU: <span>{{album.ibu}}</span></label>
-        <button matButton type="button" (click)="logHello()">
+    <div class="beer-info">
+        <h2 class="beer-name">{{album.name}}</h2>
+        <label class="beer-brew">{{album.brewery}}</label>
+        <label class="beer-param">Крепость (ABV, %):<span> {{album.avb}}</span></label>
+        <label class="beer-param">Плотность ЭНС (%): <span>{{album.og}}</span></label>
+        <label class="beer-param">Горечь IBU: <span>{{album.ibu}}</span></label>
+        <button matButton type="button" (click)="logHello()" [routerLink]="appRoutes.home.wiew" [queryParams]="{id:3}"
+            [fragment]="'beers'">
             OPEN
         </button>
-    
-</div>
+
+    </div>
 </article>

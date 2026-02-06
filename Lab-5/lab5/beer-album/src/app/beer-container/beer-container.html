@@ -1,5 +1,7 @@
+<h1>Знакомое пенное</h1>
 @if(album$ | async; as album ){
-    @for(beer of album; track beer.id){
-        <app-beer-card [album]="beer"></app-beer-card>
-    }
+@for(beer of album; track beer.id){
+<app-beer-card [album]="beer"></app-beer-card>
 }
+}
+<a [routerLink]="appRoutes.home.add" routerLinkActive="add-link_active" class="add-link">Добавить</a>
