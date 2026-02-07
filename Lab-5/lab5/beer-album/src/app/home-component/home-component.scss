@@ -1,0 +1,15 @@
+app-beer-card {
+    min-height: 170px;
+    max-height: 190px;
+    width: 340px;
+}
+.beer-container__value{
+    width: 100%;
+    display: flex;
+    flex-wrap: wrap;
+    max-height: 490px;
+    min-height: 400px;
+    justify-content: center;
+    gap: 20px;
+    overflow-y: auto;
+}
