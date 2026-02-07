@@ -13,7 +13,4 @@ import { appRoutes } from '../router.service';
 export class BeerCard {
    appRoutes = appRoutes;
   @Input() album!: IBeer
-  public logHello(): void {
-    console.log("Открыть карточку");
-  }
 }

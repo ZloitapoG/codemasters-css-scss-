@@ -8,10 +8,9 @@
         <label class="beer-param">Крепость (ABV, %):<span> {{album.avb}}</span></label>
         <label class="beer-param">Плотность ЭНС (%): <span>{{album.og}}</span></label>
         <label class="beer-param">Горечь IBU: <span>{{album.ibu}}</span></label>
-        <button matButton type="button" (click)="logHello()" [routerLink]="appRoutes.wiew" [queryParams]="{id:3}"
+        <button matButton type="button" [routerLink]="appRoutes.wiew" [queryParams]="{id:album.id}"
             [fragment]="'beers'">
             OPEN
         </button>
-
     </div>
 </article>

@@ -1,1 +1,20 @@
-<p class = wiew>wiew-component works!</p>
+<div class="wiew">
+    @if(beer$ | async; as beer ){
+    <article class="beer">
+        <div class="avatar">
+            <img class="avatar-img" [src]="beer.picture" alt="Этикетка">
+        </div>
+        <div class="beer-info">
+            <h2 class="beer-name">{{beer.name}}</h2>
+            <label class="beer-brew">{{beer.brewery}}</label>
+            <label class="beer-param">Крепость (ABV, %):<span> {{beer.avb}}</span></label>
+            <label class="beer-param">Плотность ЭНС (%): <span>{{beer.og}}</span></label>
+            <label class="beer-param">Горечь IBU: <span>{{beer.ibu}}</span></label>
+        </div>
+    </article>
+    <p>wiew-component works!</p>
+    <!--<div>
+    <canvasjs-chart [options]="chartOptions" [styles]="{width: '100%', height:'360px'}"></canvasjs-chart>    
+</div> -->
+    }
+</div>
