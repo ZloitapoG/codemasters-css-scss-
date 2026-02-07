@@ -1,9 +1,9 @@
 app-beer-card {
-    min-height: 170px;
-    max-height: 190px;
+    max-height: clamp(190px, 10vw, 170px);
     width: 340px;
 }
-.beer-container__value{
+
+.beer-container__value {
     width: 100%;
     display: flex;
     flex-wrap: wrap;

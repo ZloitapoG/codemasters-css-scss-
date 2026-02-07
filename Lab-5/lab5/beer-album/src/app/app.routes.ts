@@ -9,16 +9,14 @@ export const routes: Routes = [
     {
         path: AppRoutes.HOME,
         component: HomeComponent,
-        children: [
-            {
-                path: HomeRoutes.ADD,
-                component: AddComponent,
-            },
-            {
-                path: HomeRoutes.WIEW,
-                component: WiewComponent,
-            }
-        ]
+    },
+    {
+        path: HomeRoutes.ADD,
+        component: AddComponent,
+    },
+    {
+        path: HomeRoutes.WIEW,
+        component: WiewComponent,
     },
     {
         path: '',
