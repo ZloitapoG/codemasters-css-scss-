@@ -1,1 +1,58 @@
-<p>add-component works!</p>
+<div class="add">
+    <h2>New Beer</h2>
+    <form class="param">
+        <mat-form-field class="param__item">
+            <mat-label>Name of new beer</mat-label>
+            <input matInput>
+        </mat-form-field>
+
+        <mat-form-field class="param__item">
+            <mat-label>Brewery</mat-label>
+            <input matInput>
+        </mat-form-field>
+
+        <mat-form-field>
+            <mat-label>Variety</mat-label>
+            <mat-select>
+                @for (variety of variety; track variety ) {
+                <mat-option [value]="variety.value">{{variety.viewValue}}</mat-option>
+                }
+            </mat-select>
+        </mat-form-field>
+    </form>
+
+    <form class="param_short">
+        <mat-form-field class="param__item">
+            <mat-label>avb</mat-label>
+            <input matInput>
+        </mat-form-field>
+        <mat-form-field class="param__item">
+            <mat-label>og</mat-label>
+            <input matInput>
+        </mat-form-field>
+        <mat-form-field class="param__item">
+            <mat-label>ibu</mat-label>
+            <input matInput>
+        </mat-form-field>
+        <mat-form-field class="param__item">
+            <mat-label>type</mat-label>
+            <input matInput>
+        </mat-form-field>
+    </form>
+    <form class="param">
+        <div class="prewiew">
+            <img src="./404-balalaika.png" alt="prewiew-pic">
+        </div>
+        <mat-form-field class="param__item_area">
+            <mat-label> Food pairing: </mat-label> <textarea matInput class="param__memo"> </textarea> </mat-form-field>
+    </form>
+
+    <mat-form-field class="example-form-field">
+        <mat-label>Upload beer label</mat-label>
+        <input matInput type="text" [(ngModel)]="imagePath" readonly>
+
+        <!-- Кнопка загрузки ВСЕГДА видна -->
+        <a matSuffix (click)="Hello()" class="upload-label"> ...
+        </a>
+    </mat-form-field>
+</div>

@@ -21,6 +21,10 @@ export interface IBeer {
     subjective_characteristics: ISubChar;
     price_history: IPrice[];
 }
+export interface IVariety{
+    value: string;
+    viewValue: string;
+}
 export enum AppRoutes {
     HOME = "home"
 }
