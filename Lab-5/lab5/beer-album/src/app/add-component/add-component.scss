@@ -1,32 +1,82 @@
 .add {
     display: flex;
-    align-items: center;
     max-height: 490px;
-    gap: 5px;
+    gap: 25px;
     min-height: 400px;
     width: 100%;
+    overflow: hidden;
     background-color: var(--mat-sys-background);
     border-radius: 15px;
     color: var(--mat-sys-primary);
     max-width: clamp(800px, 85vw, 1550px);
-
     @media(max-width: 540px) {
         width: 95%;
     }
 }
-
+.container__memo{
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: 500px;
+}
+.container__pic{
+    display: flex;
+    align-items: center;
+    gap:10px;
+    flex-direction: column;
+    width: 300px;
+    padding-bottom: 5px;
+    padding-top: 10px;
+}
+.container__char{
+    display: flex;
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 10px;
+    width: 550px;
+    padding-top: 10px;
+}
+.container__sub{
+    display: flex;
+    align-items: flex-start;
+    gap: 5px;
+    width: 100%;
+}
 .param {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    margin: 10px;
     min-width: 70px;
-    max-width: 250px;
+    max-width: 270px;
     border: 2px solid var(--mat-sys-primary);
     border-radius: 15px;
-    padding: 10px;
-    margin: 15px;
-
+    padding-top: 10px;
+    padding-left: 10px;
+    padding-right: 10px;
     &_short {
         @extend .param;
-        min-width: 70px;
-        max-width: 125px;
+        flex-direction: row;
+        justify-content: center;
+    }
+    &_sub {
+         @extend .param;
+        flex-direction: row;
+        max-width: unset;
+        width: 100%;
+    }
+    &_char {
+         @extend .param;
+        align-items: flex-start;
+        max-width: unset;
+        gap:unset;
+        width: 100%;
+    }
+    &_foodprice{
+        @extend .param;
+        max-width: unset;
+        width: 100%;
     }
 }
 
@@ -40,10 +90,13 @@
     font-size: 14px;
     height: 180px;
 }
-
+.param__item_char {
+    width: 100%;
+    font-size: 14px;
+    height: 150px;
+}
 .param__memo {
     resize: none;
-    height: 100%;
 }
 
 .prewiew {
@@ -66,5 +119,7 @@
     cursor: pointer;
     border: 1px solid var(--mat-sys-primary);
     background-color: color-mix(in srgb, var(--mat-sys-primary) 5%, transparent);
-    ;
+}
+.variety{
+    width: 100%;
 }

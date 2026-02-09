@@ -9,7 +9,7 @@
 
 .beer-container__head-title {
     color: #006a6a;
-    font-size: 26px;
+    font-size: 22px;
 }
 .add-link {
     display: flex;
@@ -17,7 +17,7 @@
     align-items: center;
     text-align: center;
     width: 140px;
-    height: 55px;
+    height: 30px;
     font-size: clamp(12px, 5vw, 20px);
     text-decoration: none;
     border-radius: 15px;
@@ -25,5 +25,6 @@
 
     &_active{
         background-color: color-mix(in srgb, var(--mat-sys-primary) 5%, transparent);
+        cursor: default;
     }
 }

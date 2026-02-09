@@ -31,8 +31,9 @@
     background-color: var(--mat-sys-secondary);
     border-radius: 20px;
     margin: 35px;
-    gap: 10px;
+    gap: 5px;
     padding: 25px;
+    overflow: hidden;
     box-shadow: 0 0 25px rgba(0, 0, 0, 0.3);
     @media(max-width: 425px) {
         padding: 10px;

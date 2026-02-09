@@ -3,14 +3,17 @@ import { MatInputModule } from '@angular/material/input';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatSelectModule } from '@angular/material/select';
 import { FormsModule } from '@angular/forms';
+import { RouterLink } from "@angular/router";
 import { IVariety } from '../types';
+import { appRoutes } from '../router.service';
 @Component({
   selector: 'app-add-component',
-  imports: [FormsModule, MatFormFieldModule, MatInputModule, MatSelectModule],
+  imports: [FormsModule, MatFormFieldModule, MatInputModule, MatSelectModule, RouterLink],
   templateUrl: './add-component.html',
   styleUrl: './add-component.scss',
 })
 export class AddComponent {
+appRoutes = appRoutes;
   variety: IVariety[] = [
     { value: 'lager', viewValue: 'LAGER' },
     { value: 'ale', viewValue: 'ALE' }, 
