@@ -1,39 +1,44 @@
 <div class="add">
     <div class="container__pic">
         <h3>New Beer</h3>
-        <form class="param">
+        @if(form1){
+        <form [formGroup]="form1" class="param">
             <div class="prewiew">
                 <img src="./404-balalaika.png" alt="prewiew-pic">
             </div>
             <mat-form-field>
                 <mat-label>Upload beer label</mat-label>
-                <input matInput name="imagePath" type="text" [(ngModel)]="imagePath" readonly>
-
+                <input matInput formControlName="picture" placeholder="./404-balalaika.png" value="./404-balalaika.png"
+                    name="imagePath" type="text" [(ngModel)]="imagePath">
                 <a matSuffix (click)="Hello()" class="upload-label"> ...
                 </a>
             </mat-form-field>
         </form>
-        <form class="param_short">
+        }
+        @if(form2){
+        <form [formGroup]="form2" class="param_short">
             <mat-form-field class="param__item">
                 <mat-label>avb(%)</mat-label>
-                <input matInput>
+                <input formControlName="avb" matInput />
             </mat-form-field>
             <mat-form-field class="param__item">
                 <mat-label>og(%)</mat-label>
-                <input matInput>
+                <input formControlName="og" matInput />
             </mat-form-field>
             <mat-form-field class="param__item">
                 <mat-label>ibu</mat-label>
-                <input matInput>
+                <input formControlName="ibu" matInput />
             </mat-form-field>
         </form>
+        }
     </div>
     <div class="container__char">
         <h3>General Information</h3>
-        <form class="param_char">
+        @if(form3){
+        <form [formGroup]="form3" class="param_char">
             <mat-form-field class="variety">
                 <mat-label>Variety</mat-label>
-                <mat-select>
+                <mat-select formControlName="variety">
                     @for (variety of variety; track variety ) {
                     <mat-option [value]="variety.value">{{variety.viewValue}}</mat-option>
                     }
@@ -42,52 +47,62 @@
             <div class="container__sub">
                 <mat-form-field class="param__item">
                     <mat-label>Name of new beer</mat-label>
-                    <input matInput>
+                    <input formControlName="name" matInput>
                 </mat-form-field>
 
                 <mat-form-field class="param__item">
                     <mat-label>Brewery</mat-label>
-                    <input matInput>
+                    <input formControlName="brewery" matInput>
                 </mat-form-field>
             </div>
         </form>
+        }
         <h3>Subjective characteristics</h3>
-        <form class="param_sub">
+        @if(form4){
+        <form [formGroup]="form4" class="param_sub">
             <mat-form-field class="param__item_char">
                 <mat-label> Taste: </mat-label>
-                <textarea matInput placeholder="Обычный хмельной" class="param__memo" rows="5"></textarea>
+                <textarea formControlName="taste" matInput placeholder="Обычный хмельной" class="param__memo"
+                    rows="5"></textarea>
             </mat-form-field>
             <mat-form-field class="param__item_char">
                 <mat-label> Aftertaste: </mat-label>
-                <textarea matInput placeholder="Цветочно-фруктовый" class="param__memo" rows="5"></textarea>
+                <textarea formControlName="aftertaste" matInput placeholder="Цветочно-фруктовый" class="param__memo"
+                    rows="5"></textarea>
             </mat-form-field>
             <mat-form-field class="param__item_char">
                 <mat-label> Additionally: </mat-label>
-                <textarea matInput placeholder="Приемлемо, можно брать" class="param__memo" rows="5"></textarea>
+                <textarea formControlName="additionaly" matInput placeholder="Приемлемо, можно брать"
+                    class="param__memo" rows="5"></textarea>
             </mat-form-field>
         </form>
+        }
     </div>
     <div class="container__memo">
         <h3>Food & Price</h3>
-        <form class="param_foodprice">
+        @if(form5){
+           <form [formGroup]="form5" class="param_foodprice">
             <mat-form-field class="param__item_area">
                 <mat-label> Food pairing: </mat-label>
-                <textarea matInput placeholder="Желтый полосатик" class="param__memo" rows="5"></textarea>
+                <textarea formControlName="foodPairing" matInput placeholder="Желтый полосатик" class="param__memo" rows="5"></textarea>
             </mat-form-field>
-            <mat-form-field class="param__item">
+            <mat-form-field floatLabel="always" class="param__item">
                 <mat-label>How much?</mat-label>
-                <input matInput>
+                <input formControlName="price" matInput type="text" placeholder="0" />
+                <span matTextPrefix>₽&nbsp;</span>
+                <span matTextSuffix>.00</span>
             </mat-form-field>
-            <div>
+            <div class="container__button">
                 <button matButton type="button" [routerLink]="appRoutes.index">
                     No safe
                 </button>
-                <button matButton type="button" [routerLink]="appRoutes.index">
+                <button matButton (click)="submitForm2()" type="submit">
                     Safe
                 </button>
             </div>
 
         </form>
+        }
     </div>
 
 </div>
