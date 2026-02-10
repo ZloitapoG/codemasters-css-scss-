@@ -1,6 +1,6 @@
 export interface IPrice {
     id: number;
-    date: Date;
+    date: string;
     value: number;
 }
 export interface ISubChar {

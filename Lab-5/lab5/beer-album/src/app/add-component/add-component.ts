@@ -1,22 +1,27 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { MatInputModule } from '@angular/material/input';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatSelectModule } from '@angular/material/select';
 import { FormBuilder, FormControl, FormGroup, FormsModule, Validators } from '@angular/forms';
-import { RouterLink } from "@angular/router";
+import { Router, RouterLink } from "@angular/router";
 import { IVariety } from '../types';
 import { appRoutes } from '../router.service';
 import { MatAnchor } from "@angular/material/button";
 import { MatButtonModule } from '@angular/material/button';
 import { ReactiveFormsModule } from '@angular/forms';
+import { Addition } from '../services/addition';
+import { CommonModule } from '@angular/common';
 @Component({
   selector: 'app-add-component',
-  imports: [FormsModule, MatFormFieldModule, MatInputModule, MatSelectModule, RouterLink, MatAnchor, MatButtonModule, ReactiveFormsModule],
+  imports: [FormsModule, MatFormFieldModule, MatInputModule, MatSelectModule, RouterLink, MatAnchor, MatButtonModule, ReactiveFormsModule, CommonModule],
   templateUrl: './add-component.html',
   styleUrl: './add-component.scss',
 })
 export class AddComponent {
+  [x: string]: any;
   appRoutes = appRoutes;
+  private _AdditionBeer = inject(Addition);
+  private _Router = inject(Router);
   variety: IVariety[] = [
     { value: 'lager', viewValue: 'LAGER' },
     { value: 'ale', viewValue: 'ALE' },
@@ -47,13 +52,13 @@ export class AddComponent {
     brewery: FormControl<string>;
   }> | undefined;
 
-    public form4: FormGroup<{
+  public form4: FormGroup<{
     taste: FormControl<string>;
     aftertaste: FormControl<string>;
     additionaly: FormControl<string>;
   }> | undefined;
 
-   public form5: FormGroup<{
+  public form5: FormGroup<{
     foodPairing: FormControl<string>;
     price: FormControl<string>;
   }> | undefined;
@@ -78,29 +83,28 @@ export class AddComponent {
       aftertaste: ['', [Validators.maxLength(70), Validators.required]],
       additionaly: ['', [Validators.maxLength(70), Validators.required]]
     })
-     this.form5 = this._formBuilder.nonNullable.group({
+    this.form5 = this._formBuilder.nonNullable.group({
       foodPairing: ['', [Validators.maxLength(140), Validators.required]],
       price: ['', [Validators.maxLength(7), Validators.required]]
     })
-
   }
-  public submitForm2() {
-    if (!this.form1 || !this.form2 || !this.form3 || !this.form4 || !this.form5) return;
-    if (this.form1.invalid || this.form2.invalid || this.form3.invalid || this.form4.invalid || this.form5.invalid) {
-      alert('Форма содержит ошибки');
-      return;
-    }
-    console.log(this.form1.value.picture);
-    console.log(this.form2.value.avb);
-    console.log(this.form2.value.og);
-    console.log(this.form2.value.ibu);
-    console.log(this.form3.value.variety);
-    console.log(this.form3.value.name);
-    console.log(this.form3.value.brewery);
-    console.log(this.form4.value.taste);
-    console.log(this.form4.value.aftertaste);
-    console.log(this.form4.value.additionaly);
-    console.log(this.form5.value.foodPairing);
-    console.log(this.form5.value.price);
+  public submitBeer() {
+    this._AdditionBeer.AdditionBeer(
+      this.form1!,
+      this.form2!,
+      this.form3!,
+      this.form4!,
+      this.form5!
+    )?.subscribe({
+      next: (newBeer) => {
+        alert(`Пиво "${newBeer.name}" успешно добавлено!`);
+        this.form1?.reset();
+        this.form2?.reset();
+        this.form3?.reset();
+        this.form4?.reset();
+        this.form5?.reset()
+      },
+      error: (error) => alert('Ошибка: ' + error.message)
+    })
   }
 }

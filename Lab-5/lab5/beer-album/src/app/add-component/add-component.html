@@ -81,10 +81,11 @@
     <div class="container__memo">
         <h3>Food & Price</h3>
         @if(form5){
-           <form [formGroup]="form5" class="param_foodprice">
+        <form [formGroup]="form5" class="param_foodprice">
             <mat-form-field class="param__item_area">
                 <mat-label> Food pairing: </mat-label>
-                <textarea formControlName="foodPairing" matInput placeholder="Желтый полосатик" class="param__memo" rows="5"></textarea>
+                <textarea formControlName="foodPairing" matInput placeholder="Желтый полосатик" class="param__memo"
+                    rows="5"></textarea>
             </mat-form-field>
             <mat-form-field floatLabel="always" class="param__item">
                 <mat-label>How much?</mat-label>
@@ -96,7 +97,7 @@
                 <button matButton type="button" [routerLink]="appRoutes.index">
                     No safe
                 </button>
-                <button matButton (click)="submitForm2()" type="submit">
+                <button matButton (click)="submitBeer()" type="submit">
                     Safe
                 </button>
             </div>
