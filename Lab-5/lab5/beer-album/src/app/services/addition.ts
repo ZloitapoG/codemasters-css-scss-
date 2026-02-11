@@ -21,7 +21,7 @@ export class Addition {
       avb: Number(form2.value.avb),
       og: Number(form2.value.og),
       ibu: Number(form2.value.ibu),
-      picture: form1.value.picture,
+      picture: `./assets/image/${form1?.value.picture || '404-balalaika.png'}`,
       type: form3.value.variety,
       food_pairing: form5.value.foodPairing,
       subjective_characteristics: {

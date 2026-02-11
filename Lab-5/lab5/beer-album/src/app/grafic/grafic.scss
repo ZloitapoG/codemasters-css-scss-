@@ -1,0 +1,27 @@
+.grafic{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    width: 250px;
+    border: 2px solid var(--mat-sys-primary);
+    font-size: 20px;
+
+    &__head{
+        @extend .grafic;
+        flex-direction: row;
+        justify-content: space-around;
+        gap: unset;
+        border: 1px solid var(--mat-sys-primary);
+        font-size: 18px;
+    }
+
+     &__item{
+        @extend .grafic;
+        flex-direction: row;
+        justify-content: space-around;
+        gap: unset;
+        border: 1px solid var(--mat-sys-primary);
+        font-size: 18px;
+    }
+}

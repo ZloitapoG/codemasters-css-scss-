@@ -19,6 +19,7 @@ import { CommonModule } from '@angular/common';
 })
 export class AddComponent {
   [x: string]: any;
+  imagePath: string = './404-balalaika.png';
   appRoutes = appRoutes;
   private _AdditionBeer = inject(Addition);
   private _Router = inject(Router);
@@ -32,10 +33,6 @@ export class AddComponent {
     { value: 'pilsner', viewValue: 'PILSNER' },
     { value: 'other', viewValue: 'other...' },
   ];
-  imagePath: string = '';
-  public Hello() {
-    console.log("Форма для загрузки картинки");
-  }
   public form1: FormGroup<{
     picture: FormControl<string>;
   }> | undefined;
@@ -87,6 +84,17 @@ export class AddComponent {
       foodPairing: ['', [Validators.maxLength(140), Validators.required]],
       price: ['', [Validators.maxLength(7), Validators.required]]
     })
+  }
+  onFileSelected(event: any) {
+    const file: File = event.target.files[0];
+    if (file) {
+      // Сохраняем только имя файла
+      this.form1?.patchValue({
+        picture: file.name
+      });
+      this.imagePath = `./assets/image/${file.name}`;
+      console.log(this.imagePath);
+    }
   }
   public submitBeer() {
     this._AdditionBeer.AdditionBeer(

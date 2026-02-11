@@ -10,21 +10,21 @@
       "picture": "./assets/image/apa.jpg ",
       "type": "ALE",
       "food_pairing": "Благодаря умеренной горечи (27 IBU) и фруктовому аромату (хмели Azacca и Pekko), этот сорт считается универсальным для большинства основных блюд.",
-      "subjective characteristics": {
+      "subjective_characteristics": {
         "taste": "Цветочно-фруктовый",
-        "artertaste": "Достаточно солодовое",
+        "aftertaste": "Достаточно солодовое",
         "additionally": "Хорошо в жару. Водянистость присутствует, но оно в тему"
       },
-      "price-history": [
+      "price_history": [
         {
           "id": 1,
           "date": "05.10.2025",
-          "price": "99"
+          "value": 99
         },
         {
           "id": 2,
           "date": "15.11.2025",
-          "price": "105"
+          "value": 105
         }
       ]
     },
@@ -37,22 +37,22 @@
       "ibu": 28,
       "picture": "./assets/image/baltika_3zb.jpg",
       "type": "LAGER",
-      "food-pairing": "Желтый полосатик",
-      "subjective characteristics": {
+      "food_pairing": "Желтый полосатик",
+      "subjective_characteristics": {
         "taste": "Обычный хмельной",
-        "artertaste": "солодово-водянистое",
+        "aftertaste": "солодово-водянистое",
         "additionally": "Базовая база, совсем не плотное"
       },
-      "price-history": [
+      "price_history": [
         {
           "id": 1,
           "date": "04.06.2025",
-          "price": "88"
+          "value": 88
         },
         {
           "id": 2,
           "date": "25.12.2025",
-          "price": "89"
+          "value": 89
         }
       ]
     },
@@ -65,22 +65,22 @@
       "ibu": 10.5,
       "picture": "./assets/image/bud.jpg",
       "type": "LAGER",
-      "food-pairing": "Желтый полосатик",
-      "subjective characteristics": {
+      "food_pairing": "Желтый полосатик",
+      "subjective_characteristics": {
         "taste": "Горькая вода",
-        "artertaste": "Никакое",
+        "aftertaste": "Никакое",
         "additionally": "Вкус и запах очень блеклый и не выразительный"
       },
-      "price-history": [
+      "price_history": [
         {
           "id": 1,
           "date": "04.06.2025",
-          "price": "77"
+          "value": 77
         },
         {
           "id": 2,
           "date": "25.12.2025",
-          "price": "83"
+          "value": 83
         }
       ]
     },
@@ -93,44 +93,44 @@
       "ibu": 29,
       "picture": "./assets/image/krus.jpg",
       "type": "LAGER",
-      "food-pairing": "Шашлык",
-      "subjective characteristics": {
-        "taste": "Приятный хмельной вкус",
-        "artertaste": "Солодовое послевкусие без дефектов",
-        "additionally": "Идеально на пикник для компании"
-      },
-      "price-history": [
-        {
-          "id": 1,
-          "date": "04.06.2025",
-          "price": "77"
-        },
-        {
-          "id": 2,
-          "date": "25.12.2025",
-          "price": "83"
-        }
-      ]
-    },
-    {
-      "name": "кен",
-      "brewery": "протим",
-      "avb": 3,
-      "og": 3,
-      "ibu": 3,
-      "picture": "картинка",
-      "type": "pale-ale",
-      "food_pairing": "вавпапрпвиррртрт  кеыпвкепрвер",
+      "food_pairing": "Шашлык",
       "subjective_characteristics": {
-        "taste": "вапвап",
-        "aftertaste": "вапавпр",
-        "additionally": "парпарпро"
+        "taste": "Приятный хмельной вкус",
+        "aftertaste": "Солодовое послевкусие без дефектов",
+        "additionally": "Идеально на пикник для компании"
       },
       "price_history": [
         {
           "id": 1,
-          "date": "10.02.2026",
-          "value": 555
+          "date": "04.06.2025",
+          "value": 77
+        },
+        {
+          "id": 2,
+          "date": "25.12.2025",
+          "value": 83
+        }
+      ]
+    },
+    {
+      "name": "апап",
+      "brewery": "арапр",
+      "avb": 5,
+      "og": 5,
+      "ibu": 5,
+      "picture": "./assets/image/zatg.jpg",
+      "type": "pale-ale",
+      "food_pairing": "вап рпа ароап оапрап",
+      "subjective_characteristics": {
+        "taste": "апрапроар п оапор о",
+        "aftertaste": " апрт ап апоа ",
+        "additionally": " аа ра ьаопа ро "
+      },
+      "price_history": [
+        {
+          "id": 1,
+          "date": "11.02.2026",
+          "value": 666
         }
       ],
       "id": 5

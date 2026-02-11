@@ -4,7 +4,7 @@
     gap: 25px;
     min-height: 400px;
     width: 100%;
-    overflow: hidden;
+    overflow-y: auto;
     background-color: var(--mat-sys-background);
     border-radius: 15px;
     color: var(--mat-sys-primary);

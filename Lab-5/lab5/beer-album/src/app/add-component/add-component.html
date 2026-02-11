@@ -4,13 +4,13 @@
         @if(form1){
         <form [formGroup]="form1" class="param">
             <div class="prewiew">
-                <img src="./404-balalaika.png" alt="prewiew-pic">
+                <img [src]="imagePath" alt="prewiew-pic">
             </div>
             <mat-form-field>
                 <mat-label>Upload beer label</mat-label>
-                <input matInput formControlName="picture" placeholder="./404-balalaika.png" value="./404-balalaika.png"
-                    name="imagePath" type="text" [(ngModel)]="imagePath">
-                <a matSuffix (click)="Hello()" class="upload-label"> ...
+                <input type="file" #fileInput accept="image/*" (change)="onFileSelected($event)" style="display: none;">
+                <input matInput formControlName="picture" placeholder="./404-balalaika.png" value="./404-balalaika.png" type="text" readonly>
+                <a matSuffix (click)="fileInput.click()" class="upload-label"> ...
                 </a>
             </mat-form-field>
         </form>

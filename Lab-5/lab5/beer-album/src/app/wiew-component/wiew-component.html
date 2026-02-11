@@ -1,20 +1,41 @@
 <div class="wiew">
     @if(beer$ | async; as beer ){
-    <article class="beer">
+    <div class="beer">
         <div class="avatar">
             <img class="avatar-img" [src]="beer.picture" alt="Этикетка">
         </div>
         <div class="beer-info">
-            <h2 class="beer-name">{{beer.name}}</h2>
-            <label class="beer-brew">{{beer.brewery}}</label>
-            <label class="beer-param">Крепость (ABV, %):<span> {{beer.avb}}</span></label>
-            <label class="beer-param">Плотность ЭНС (%): <span>{{beer.og}}</span></label>
-            <label class="beer-param">Горечь IBU: <span>{{beer.ibu}}</span></label>
+            <div>
+                <h2 class="beer-name">{{beer.name}}</h2>
+                <label class="beer-brew">{{beer.brewery}}</label>
+            </div>
+            <div>
+                <label class="beer-param">Сорт:<span> {{beer.type}}</span></label><br>
+                <label class="beer-param">Крепость (ABV, %):<span> {{beer.avb}}</span></label><br>
+                <label class="beer-param">Плотность ЭНС (%): <span>{{beer.og}}</span></label><br>
+                <label class="beer-param">Горечь IBU: <span>{{beer.ibu}}</span></label>
+            </div>
         </div>
-    </article>
-    <p>wiew-component works!</p>
-    <!--<div>
-    <canvasjs-chart [options]="chartOptions" [styles]="{width: '100%', height:'360px'}"></canvasjs-chart>    
-</div> -->
+    </div>
+    <div class="beer_param">
+        <label class="beer-info">Food pairing:</label>
+        <div>Angular — это современный фреймворк для создания динамических веб-приложений. Он использует TypeScript и
+            предлагает мощные инструменты для разработки.</div>
+        <label class="beer-param">Taste:<span>Angular — это платформа для разработки мобильных и
+                веб-приложений.</span></label>
+        <label class="beer-param">Aftertaste:<span>Angular — это платформа для разработки мобильных и
+                веб-приложений.</span></label>
+        <label class="beer-param">Additionaly:<span>Angular — это платформа для разработки мобильных и
+                веб-приложений.</span></label>
+    </div>
+    <div class="beer_price">
+        <h3>Здесь должен быть график цены, по canvas не задался</h3>
+        <app-grafic [priceHistory]="beer.price_history"></app-grafic>
+        <div>
+            <button matButton type="button" [routerLink]="appRoutes.index">
+                HOME
+            </button>
+        </div>
+    </div>
     }
 </div>

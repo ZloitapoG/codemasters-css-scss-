@@ -1,0 +1,19 @@
+<div class="grafic">
+    @if(priceHistory && priceHistory.length > 0){
+    <article>
+        <div>
+            <div class="grafic__head">
+                <label>Дата</label><label>Цена</label>
+            </div>
+            @for(price of priceHistory; track price.id){
+            <div class="grafic__item">
+                <label>{{price.date}}</label>
+                <label>{{price.value}} ₽</label>
+            </div>
+            }
+        </div>
+    </article>
+    } @else {
+    <p>Нет данных об истории цен</p>
+    }
+</div>
