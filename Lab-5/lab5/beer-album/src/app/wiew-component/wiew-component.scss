@@ -116,9 +116,18 @@
         height: 150px;
     }
 }
-
 .avatar-img {
     max-height: 100%;
     max-width: 100%;
     object-fit: contain;
+}
+.add-link {
+    font-size: clamp(10px, 7vw, 14px);
+    color: var(--mat-sys-primary);
+    text-decoration: none;
+    margin: 10px;
+    &_active{
+        background-color: color-mix(in srgb, var(--mat-sys-primary) 5%, transparent);
+        cursor: default;
+    }
 }

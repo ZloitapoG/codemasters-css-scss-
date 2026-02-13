@@ -116,9 +116,9 @@
                 <span matTextSuffix>.00</span>
             </mat-form-field>
             <div class="container__button">
-                <button matButton type="button" [routerLink]="appRoutes.index">
-                    No safe
-                </button>
+                <a type="button" [routerLink]="appRoutes.index" class="add-link" routerLinkActive="add-link_active">
+                    No safe 
+                </a>
                 <button matButton (click)="submitBeer()" type="submit">
                     Safe
                 </button>

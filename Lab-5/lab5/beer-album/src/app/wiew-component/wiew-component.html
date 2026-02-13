@@ -39,9 +39,9 @@
         <h3>Здесь должен быть график цены, по canvas не задался</h3>
         <app-grafic class="beer__grafic" [priceHistory]="beer.price_history"></app-grafic>
         <div>
-            <button matButton type="button" [routerLink]="appRoutes.index">
+            <a type="button" [routerLink]="appRoutes.index" class="add-link" routerLinkActive="add-link_active">
                 HOME
-            </button>
+            </a>
         </div>
     </div>
     }

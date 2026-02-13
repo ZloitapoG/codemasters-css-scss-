@@ -202,3 +202,13 @@
     color: red;
     font-size: 14px;
 }
+.add-link {
+    font-size: clamp(10px, 7vw, 14px);
+    color: var(--mat-sys-primary);
+    text-decoration: none;
+    margin: 10px;
+    &_active{
+        background-color: color-mix(in srgb, var(--mat-sys-primary) 5%, transparent);
+        cursor: default;
+    }
+}

@@ -46,3 +46,13 @@
     max-width: 100%;
     object-fit: contain;
 }
+.add-link {
+    font-size: clamp(12px, 7vw, 16px);
+    color: var(--mat-sys-primary);
+    text-decoration: none;
+    margin-top: 15px;
+    &_active{
+        background-color: color-mix(in srgb, var(--mat-sys-primary) 5%, transparent);
+        cursor: default;
+    }
+}

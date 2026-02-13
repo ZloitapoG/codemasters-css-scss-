@@ -7,10 +7,9 @@ import { RouterLink } from "@angular/router";
 import { IBeer } from '../types';
 import { appRoutes } from '../router.service';
 import { Grafic } from "../grafic/grafic";
-import { MatButton } from '@angular/material/button';
 @Component({
   selector: 'app-wiew-component',
-  imports: [AsyncPipe, RouterLink, Grafic, MatButton],
+  imports: [AsyncPipe, RouterLink, Grafic],
   templateUrl: './wiew-component.html',
   styleUrl: './wiew-component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush

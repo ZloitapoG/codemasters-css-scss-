@@ -15,3 +15,14 @@
         width: 95%;
     }
 }
+.add-link {
+    width: 180px;
+    height: 30px;
+    font-size: clamp(12px, 7vw, 20px);
+    color: var(--mat-sys-primary);
+
+    &_active{
+        background-color: color-mix(in srgb, var(--mat-sys-primary) 5%, transparent);
+        cursor: default;
+    }
+}
