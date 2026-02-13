@@ -11,6 +11,7 @@ import { MatButtonModule } from '@angular/material/button';
 import { ReactiveFormsModule } from '@angular/forms';
 import { Addition } from '../services/addition';
 import { CommonModule } from '@angular/common';
+import { createBeerCharValidator } from '../symbol-col.validator';
 @Component({
   selector: 'app-add-component',
   imports: [FormsModule, MatFormFieldModule, MatInputModule, MatSelectModule, RouterLink, MatAnchor, MatButtonModule, ReactiveFormsModule, CommonModule],
@@ -72,23 +73,22 @@ export class AddComponent {
     })
     this.form3 = this._formBuilder.nonNullable.group({
       variety: [''],
-      name: ['', [Validators.maxLength(30), Validators.required]],
-      brewery: ['', [Validators.maxLength(30), Validators.required]]
+      name: ['', [createBeerCharValidator(30), Validators.required]],
+      brewery: ['', [createBeerCharValidator(30), Validators.required]]
     })
     this.form4 = this._formBuilder.nonNullable.group({
-      taste: ['', [Validators.maxLength(70), Validators.required]],
-      aftertaste: ['', [Validators.maxLength(70), Validators.required]],
-      additionaly: ['', [Validators.maxLength(70), Validators.required]]
+      taste: ['', [createBeerCharValidator(70), Validators.required]],
+      aftertaste: ['', [createBeerCharValidator(70), Validators.required]],
+      additionaly: ['', [createBeerCharValidator(70), Validators.required]]
     })
     this.form5 = this._formBuilder.nonNullable.group({
-      foodPairing: ['', [Validators.maxLength(140), Validators.required]],
-      price: ['', [Validators.maxLength(7), Validators.required]]
+      foodPairing: ['', [createBeerCharValidator(140), Validators.required]],
+      price: ['', [createBeerCharValidator(7), Validators.required]]
     })
   }
   onFileSelected(event: any) {
     const file: File = event.target.files[0];
     if (file) {
-      // Сохраняем только имя файла
       this.form1?.patchValue({
         picture: file.name
       });

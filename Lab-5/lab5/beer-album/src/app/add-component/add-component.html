@@ -9,7 +9,8 @@
             <mat-form-field class="upload">
                 <mat-label>Upload beer label</mat-label>
                 <input type="file" #fileInput accept="image/*" (change)="onFileSelected($event)" style="display: none;">
-                <input matInput formControlName="picture" placeholder="./404-balalaika.png" value="./404-balalaika.png" type="text" readonly>
+                <input matInput formControlName="picture" placeholder="./404-balalaika.png" value="./404-balalaika.png"
+                    type="text" readonly>
                 <a matSuffix (click)="fileInput.click()" class="upload-label"> ...
                 </a>
             </mat-form-field>
@@ -49,11 +50,16 @@
                     <mat-label>Name of new beer</mat-label>
                     <input formControlName="name" matInput>
                 </mat-form-field>
-
+                @if (form3.controls.name.errors?.['maxLengthWithSpaces']) {
+                <div class="error-valid">Введите менее 30 символов</div>
+                }
                 <mat-form-field class="param__item">
                     <mat-label>Brewery</mat-label>
                     <input formControlName="brewery" matInput>
                 </mat-form-field>
+                @if (form3.controls.brewery.errors?.['maxLengthWithSpaces']) {
+                <div class="error-valid">Введите менее 30 символов</div>
+                }
             </div>
         </form>
         }
@@ -62,19 +68,28 @@
         <form [formGroup]="form4" class="param_sub">
             <mat-form-field class="param__item_char">
                 <mat-label> Taste: </mat-label>
-                <textarea maxlength="70" formControlName="taste" matInput placeholder="Обычный хмельной" class="param__memo"
-                    rows="5"></textarea>
-            </mat-form-field>
-            <mat-form-field class="param__item_char">
-                <mat-label> Aftertaste: </mat-label>
-                <textarea maxlength="70" formControlName="aftertaste" matInput placeholder="Цветочно-фруктовый" class="param__memo"
-                    rows="5"></textarea>
-            </mat-form-field>
-            <mat-form-field class="param__item_char">
-                <mat-label> Additionally: </mat-label>
-                <textarea maxlength="70" formControlName="additionaly" matInput placeholder="Приемлемо, можно брать"
+                <textarea formControlName="taste" matInput placeholder="Обычный хмельной"
                     class="param__memo" rows="5"></textarea>
             </mat-form-field>
+            @if (form4.controls.taste.errors?.['maxLengthWithSpaces']) {
+                <div class="error-valid">Введите менее 70 символов</div>
+                }
+            <mat-form-field class="param__item_char">
+                <mat-label> Aftertaste: </mat-label>
+                <textarea formControlName="aftertaste" matInput placeholder="Цветочно-фруктовый"
+                    class="param__memo" rows="5"></textarea>
+            </mat-form-field>
+             @if (form4.controls.aftertaste.errors?.['maxLengthWithSpaces']) {
+                <div class="error-valid">Введите менее 70 символов</div>
+                }
+            <mat-form-field class="param__item_char">
+                <mat-label> Additionally: </mat-label>
+                <textarea formControlName="additionaly" matInput placeholder="Приемлемо, можно брать"
+                    class="param__memo" rows="5"></textarea>
+            </mat-form-field>
+             @if (form4.controls.additionaly.errors?.['maxLengthWithSpaces']) {
+                <div class="error-valid">Введите менее 70 символов</div>
+                }
         </form>
         }
     </div>
@@ -84,12 +99,19 @@
         <form [formGroup]="form5" class="param_foodprice">
             <mat-form-field class="param__item_area">
                 <mat-label> Food pairing: </mat-label>
-                <textarea maxlength="140" formControlName="foodPairing" matInput placeholder="Желтый полосатик" class="param__memo"
-                    rows="5"></textarea>
+                <textarea formControlName="foodPairing" matInput placeholder="Желтый полосатик" class="param__memo"
+                    rows="5"
+                    [class.param__memo_er]="form5.controls.foodPairing.errors?.['maxLengthWithSpaces']"></textarea>
             </mat-form-field>
+            @if (form5.controls.foodPairing.errors?.['maxLengthWithSpaces']) {
+                <div class="error-valid">Введите менее 140 символов</div>
+                }
             <mat-form-field floatLabel="always" class="param__item">
                 <mat-label>How much?</mat-label>
                 <input formControlName="price" matInput type="text" placeholder="0" />
+                @if (form5.controls.price.errors?.['maxLengthWithSpaces']) {
+                <div class="error-valid">Введите менее 7 символов</div>
+                }
                 <span matTextPrefix>₽&nbsp;</span>
                 <span matTextSuffix>.00</span>
             </mat-form-field>

@@ -160,6 +160,9 @@
 
 .param__memo {
     resize: none;
+    &_er{
+        background-color: chocolate;
+    }
 }
 
 .prewiew {
@@ -194,4 +197,8 @@
 
 .upload {
     width: 100%;
+}
+.error-valid{
+    color: red;
+    font-size: 14px;
 }
