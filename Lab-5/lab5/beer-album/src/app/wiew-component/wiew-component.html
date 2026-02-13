@@ -10,27 +10,34 @@
                 <label class="beer-brew">{{beer.brewery}}</label>
             </div>
             <div>
-                <label class="beer-param">Сорт:<span> {{beer.type}}</span></label><br>
-                <label class="beer-param">Крепость (ABV, %):<span> {{beer.avb}}</span></label><br>
-                <label class="beer-param">Плотность ЭНС (%): <span>{{beer.og}}</span></label><br>
-                <label class="beer-param">Горечь IBU: <span>{{beer.ibu}}</span></label>
+                <label>Сорт:<span class="param-value"> {{beer.type}}</span></label><br>
+                <label>Крепость (ABV, %):<span class="param-value"> {{beer.avb}}</span></label><br>
+                <label>Плотность ЭНС (%): <span class="param-value">{{beer.og}}</span></label><br>
+                <label>Горечь IBU: <span class="param-value">{{beer.ibu}}</span></label>
             </div>
         </div>
     </div>
-    <div class="beer_param">
-        <label class="beer-info">Food pairing:</label>
-        <div>Angular — это современный фреймворк для создания динамических веб-приложений. Он использует TypeScript и
-            предлагает мощные инструменты для разработки.</div>
-        <label class="beer-param">Taste:<span>Angular — это платформа для разработки мобильных и
-                веб-приложений.</span></label>
-        <label class="beer-param">Aftertaste:<span>Angular — это платформа для разработки мобильных и
-                веб-приложений.</span></label>
-        <label class="beer-param">Additionaly:<span>Angular — это платформа для разработки мобильных и
-                веб-приложений.</span></label>
+    <div class="beer__param">
+        <div class="beer__param__food">
+            <label class="beer-info">Food pairing:</label>
+            {{beer.food_pairing}}
+        </div>
+        <div class="beer__param__value">
+            <label>Taste:</label>
+           {{beer.subjective_characteristics.taste}}
+        </div>
+        <div class="beer__param__value">
+            <label>Aftertaste:</label>
+            {{beer.subjective_characteristics.aftertaste}}
+        </div>
+        <div class="beer__param__value">
+            <label>Additionaly:</label>
+            {{beer.subjective_characteristics.additionally}}
+        </div>
     </div>
-    <div class="beer_price">
+    <div class="beer__price">
         <h3>Здесь должен быть график цены, по canvas не задался</h3>
-        <app-grafic [priceHistory]="beer.price_history"></app-grafic>
+        <app-grafic class="beer__grafic" [priceHistory]="beer.price_history"></app-grafic>
         <div>
             <button matButton type="button" [routerLink]="appRoutes.index">
                 HOME

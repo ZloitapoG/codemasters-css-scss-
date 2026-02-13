@@ -19,7 +19,7 @@ export interface Tile {
 export class App {
   //protected readonly title = signal('beer-album');
     tiles: Tile[] = [
-      { cols: 10, rows: 4 },
+      { cols: 10, rows:  4},
       { cols: 10, rows: 13 },
       { cols: 10, rows: 1 },
     ];
