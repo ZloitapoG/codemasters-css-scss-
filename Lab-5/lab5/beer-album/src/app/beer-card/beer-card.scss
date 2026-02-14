@@ -47,6 +47,9 @@
     object-fit: contain;
 }
 .add-link {
+    display: flex;
+    justify-content: center;
+    border-radius: 10px;
     font-size: clamp(12px, 7vw, 16px);
     color: var(--mat-sys-primary);
     text-decoration: none;

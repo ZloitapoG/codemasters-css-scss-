@@ -7,9 +7,10 @@ import { RouterLink } from "@angular/router";
 import { IBeer } from '../types';
 import { appRoutes } from '../router.service';
 import { Grafic } from "../grafic/grafic";
+import { BackgroundDirective } from '../background.directive';
 @Component({
   selector: 'app-wiew-component',
-  imports: [AsyncPipe, RouterLink, Grafic],
+  imports: [AsyncPipe, RouterLink, Grafic, BackgroundDirective],
   templateUrl: './wiew-component.html',
   styleUrl: './wiew-component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush

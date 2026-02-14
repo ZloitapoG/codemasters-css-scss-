@@ -12,9 +12,10 @@ import { ReactiveFormsModule } from '@angular/forms';
 import { Addition } from '../services/addition';
 import { CommonModule } from '@angular/common';
 import { createBeerCharValidator } from '../symbol-col.validator';
+import { BackgroundDirective } from '../background.directive';
 @Component({
   selector: 'app-add-component',
-  imports: [FormsModule, MatFormFieldModule, MatInputModule, MatSelectModule, RouterLink, MatAnchor, MatButtonModule, ReactiveFormsModule, CommonModule],
+  imports: [FormsModule, MatFormFieldModule, MatInputModule, MatSelectModule, RouterLink, MatAnchor, MatButtonModule, ReactiveFormsModule, CommonModule, BackgroundDirective],
   templateUrl: './add-component.html',
   styleUrl: './add-component.scss',
 })
