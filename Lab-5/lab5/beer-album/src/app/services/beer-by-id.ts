@@ -5,6 +5,7 @@ import { IBeer, serverAssets } from '../types';
 @Injectable({
   providedIn: 'root',
 })
+// Не забывай добавлять окончание Service в конец класса
 export class BeerById {
   private _URL = `${serverAssets.DEVPATH}:${serverAssets.DEVPORT}/album`;
 

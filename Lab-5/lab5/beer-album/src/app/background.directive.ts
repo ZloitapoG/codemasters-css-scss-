@@ -1,5 +1,6 @@
 import { Directive, ElementRef, inject, Renderer2} from '@angular/core';
 
+// Идея хорошая, и реалищовано неплохо, но учитывая, что эта директива добавляется только для ссылок, хватило бы просто :hover. Но в принципе, для тестовых целей и так хорошо
 @Directive({
   selector: '[appBackground]',
   standalone: true,

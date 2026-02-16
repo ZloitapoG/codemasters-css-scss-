@@ -13,7 +13,7 @@ import { AsyncPipe } from '@angular/common';
   changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class HomeComponent implements OnInit{
-  public album$ = new Observable<IBeer[]>()
+  public album$ = new Observable<IBeer[]>() // Хорошо сделано
 
   private _dataService = inject(DataService);
   public ngOnInit(): void {

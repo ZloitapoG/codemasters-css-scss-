@@ -1,3 +1,4 @@
+// Отлично
 export interface IPrice {
     id: number;
     date: string;

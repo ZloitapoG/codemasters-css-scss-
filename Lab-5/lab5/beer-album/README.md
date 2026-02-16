@@ -1,59 +1,81 @@
-# BeerAlbum
+# Проект Beer Album
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.1.1.
+- Проект является некой коллекцией-справочником пенного как массмаркета так и крафта. В приложении можно просмотреть коллекцию того что уже поробовали и вспомнить нормально было или нет. А также добавить новый опыт.
+- Реализация выполнена в фреймворке Angular, с использованием его различных возможностей таких как: 
 
-## Development server
+- 💫 Angular Material
+- 💫 Импортируемые кастомные сервисы
+- 💫 Кастомный валидатор
+- 💫 Кастомная атрибутивная директива
+- 💫 Работа с формами
+- 💫 Роутинг
+## 📖 Общая архитектура, использование технологий:
 
-To start a local development server, run:
+- Angular material,  scss
+- Angular 20
+- ESLint
+- Верстка адаптирована для 2560px, 1440px, 768px, > 425px
 
-```bash
-ng serve
-```
+## 📦 Предварительные требования
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+Перед запуском убедитесь, что установлены:
 
-## Code scaffolding
+- [Node.js](https://nodejs.org/)
+- npm (comes with Node.js)
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+## 🚀 Установка и запуск
 
-```bash
-ng generate component component-name
-```
+_Клонируйте или скачайте репозиторий_
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
-
-```bash
-ng generate --help
-```
-
-## Building
-
-To build the project run:
-
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
+## Установка зависимостей
 
 ```bash
-ng test
+npm install
 ```
 
-## Running end-to-end tests
+## Запуск (в двух терминалах)
 
-For end-to-end (e2e) testing, run:
+### Tерминал 1 - Beer Album Dev Server(4200)
 
 ```bash
-ng e2e
+npm run start
 ```
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
+### Терминал 2 - JSON Server (3000)
 
-## Additional Resources
+```bash
+npm run json-server
+```
 
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+##  Как пользоваться Альбомом
+
+_Домашняя страница_:
+
+- 💫 Обзор альбома с полосой прокрутки
+- 💫 Каждую карточку можно открыть для полного обзора
+- 💫 Ссылка Add More для добавления новой карточки
+
+_Карточка_:
+
+- 💫 Обзор полных характеристик:
+- 💫 Возможность вернуться на домашнюю страницу
+
+_Добавление новой карточки_:
+
+- 💫 Чтобы добавить для карточки этикетку, следует ее предварительно загрузить в директрию : 
+./src/assets/image/
+- 💫 Все поля обязательны для ввода.
+
+_404_:
+
+- 💫 Если ввести не верный URL, отобразится страница с ошибкой и возможностью перейти на домашнюю страницу.
+
+
+## 🎨 Кастомизация стилей
+
+### Приложение использует Angular Material и SCSS для стилизации.
+
+_Для изменения внешнего вида_:
+
+- Редактируйте файлы стилей соответствующих компонентов.
+- Возможно можно изменить тему в настройках Angular Material.

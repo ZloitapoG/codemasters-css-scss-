@@ -7,8 +7,9 @@
             </div>
             @for(price of priceHistory; track price.id){
             <div class="grafic__item">
+                <!--  Label Должен быть связан с элементом формы. Просто так его использовать не имеет никакого смысла -->
                 <label>{{price.date}}</label>
-                <label>{{price.value}}</label>
+                <label>{{price.value}}</label> <!-- Здесь хорошо подошел бы currency pipe -->
             </div>
             }
         </div>

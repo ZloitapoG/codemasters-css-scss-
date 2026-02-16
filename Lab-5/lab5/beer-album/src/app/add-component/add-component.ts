@@ -20,11 +20,10 @@ import { BackgroundDirective } from '../background.directive';
   styleUrl: './add-component.scss',
 })
 export class AddComponent {
-  [x: string]: any;
   imagePath: string = './404-balalaika.png';
   appRoutes = appRoutes;
+  // Названия переменных/свойств класса/методов всегда с маленькой буквы. С большой будут только имена классов 
   private _AdditionBeer = inject(Addition);
-  private _Router = inject(Router);
   variety: IVariety[] = [
     { value: 'lager', viewValue: 'LAGER' },
     { value: 'ale', viewValue: 'ALE' },
@@ -35,6 +34,10 @@ export class AddComponent {
     { value: 'pilsner', viewValue: 'PILSNER' },
     { value: 'other', viewValue: 'other...' },
   ];
+  /*
+    1. Молодец, что используешь реактивные формы 
+    2. Это всё одна большая форма (FormGroup) в которой будут несколько других formGroup 
+   */
   public form1: FormGroup<{
     picture: FormControl<string>;
   }> | undefined;
@@ -94,7 +97,6 @@ export class AddComponent {
         picture: file.name
       });
       this.imagePath = `./assets/image/${file.name}`;
-      console.log(this.imagePath);
     }
   }
   public submitBeer() {
@@ -106,7 +108,7 @@ export class AddComponent {
       this.form5!
     )?.subscribe({
       next: (newBeer) => {
-        alert(`Пиво "${newBeer.name}" успешно добавлено!`);
+        alert(`Пиво "${newBeer.name}" успешно добавлено!`); // Лучше избежать использование alert. Вместо этого можешь использовать toast нотификации из angular material.  Alert - нативное решение, оно имеет, мягко говоря, не очень красивый UI. Вместо этого старайся использовать модалки/toast нотификации и прочее
         this.form1?.reset();
         this.form2?.reset();
         this.form3?.reset();

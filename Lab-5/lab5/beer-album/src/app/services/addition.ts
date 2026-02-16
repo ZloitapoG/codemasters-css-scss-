@@ -9,6 +9,8 @@ export class Addition {
   private _URL = `${serverAssets.DEVPATH}:${serverAssets.DEVPORT}/album`;
   private _http = inject(HttpClient);
 
+  // Методы называют с маленькой буквы (camelCase)
+  // А чем form1, form2 и тп отличаются друг от друга? Почему бы просто не передавать сюда один объект с фиксированным интерфейсом?
   AdditionBeer(form1: FormGroup, form2: FormGroup, form3: FormGroup, form4: FormGroup, form5: FormGroup) {
     if (!form1 || !form2 || !form3 || !form4 || !form5) return;
     if (form1.invalid || form2.invalid || form3.invalid || form4.invalid || form5.invalid) {

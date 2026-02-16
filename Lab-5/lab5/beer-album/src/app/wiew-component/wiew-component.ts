@@ -8,6 +8,8 @@ import { IBeer } from '../types';
 import { appRoutes } from '../router.service';
 import { Grafic } from "../grafic/grafic";
 import { BackgroundDirective } from '../background.directive';
+
+// View
 @Component({
   selector: 'app-wiew-component',
   imports: [AsyncPipe, RouterLink, Grafic, BackgroundDirective],

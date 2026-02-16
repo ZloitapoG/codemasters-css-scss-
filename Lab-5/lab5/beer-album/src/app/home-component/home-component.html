@@ -1,7 +1,7 @@
 <div  class="beer-container__value">
-@if(album$ | async; as album ){
-@for(beer of album; track beer.id){
-<app-beer-card [album]="beer"></app-beer-card>
-}
-}
+    @if(album$ | async; as album ){
+        @for(beer of album; track beer.id){
+            <app-beer-card [album]="beer"></app-beer-card>
+        }
+    }
 </div>
