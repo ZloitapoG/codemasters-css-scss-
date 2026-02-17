@@ -38,13 +38,13 @@
     <div class="beer__price">
         <!-- Не обязательно реализовывать графики самой, уже есть готовые библиотеки. Например https://www.amcharts.com/ 
          По хорошему всегда стоит искать и использовать готовые решения, там уже все продумали за нас (если речь про нормальные и большие библиотеки)-->
-        <h3>Здесь должен быть график цены, по canvas не задался</h3>
+        <!--<h3>Здесь должен быть график цены, по canvas не задался</h3>
         <app-grafic class="beer__grafic" [priceHistory]="beer.price_history"></app-grafic>
-        <div>
-            <a appBackground type="button" [routerLink]="appRoutes.index" class="add-link" routerLinkActive="add-link_active">
+        -->
+        <app-chart [priceHistory]="beer.price_history"></app-chart>
+         <a appBackground type="button" [routerLink]="appRoutes.index" class="add-link" routerLinkActive="add-link_active">
                 HOME
             </a>
-        </div>
     </div>
     }
 </div>

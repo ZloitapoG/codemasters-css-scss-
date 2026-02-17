@@ -9,10 +9,12 @@ import { appRoutes } from '../router.service';
 import { MatAnchor } from "@angular/material/button";
 import { MatButtonModule } from '@angular/material/button';
 import { ReactiveFormsModule } from '@angular/forms';
-import { Addition } from '../services/addition';
+import { AdditionService } from '../services/addition';
 import { CommonModule } from '@angular/common';
 import { createBeerCharValidator } from '../symbol-col.validator';
 import { BackgroundDirective } from '../background.directive';
+import { MatSnackBar } from '@angular/material/snack-bar';
+import { Dialog } from '@angular/cdk/dialog';
 @Component({
   selector: 'app-add-component',
   imports: [FormsModule, MatFormFieldModule, MatInputModule, MatSelectModule, RouterLink, MatAnchor, MatButtonModule, ReactiveFormsModule, CommonModule, BackgroundDirective],
@@ -23,7 +25,9 @@ export class AddComponent {
   imagePath: string = './404-balalaika.png';
   appRoutes = appRoutes;
   // Названия переменных/свойств класса/методов всегда с маленькой буквы. С большой будут только имена классов 
-  private _AdditionBeer = inject(Addition);
+  private _additionBeer = inject(AdditionService);
+  private _snackBar = inject(MatSnackBar);
+  durationInSeconds = 5;
   variety: IVariety[] = [
     { value: 'lager', viewValue: 'LAGER' },
     { value: 'ale', viewValue: 'ALE' },
@@ -100,7 +104,7 @@ export class AddComponent {
     }
   }
   public submitBeer() {
-    this._AdditionBeer.AdditionBeer(
+    this._additionBeer.additionBeer(
       this.form1!,
       this.form2!,
       this.form3!,
@@ -108,14 +112,16 @@ export class AddComponent {
       this.form5!
     )?.subscribe({
       next: (newBeer) => {
-        alert(`Пиво "${newBeer.name}" успешно добавлено!`); // Лучше избежать использование alert. Вместо этого можешь использовать toast нотификации из angular material.  Alert - нативное решение, оно имеет, мягко говоря, не очень красивый UI. Вместо этого старайся использовать модалки/toast нотификации и прочее
+        //alert(`Пиво "${newBeer.name}" успешно добавлено!`); // Лучше избежать использование alert. Вместо этого можешь использовать toast нотификации из angular material.  Alert - нативное решение, оно имеет, мягко говоря, не очень красивый UI. Вместо этого старайся использовать модалки/toast нотификации и прочее
+        this._snackBar.open(`Пиво "${newBeer.name}" успешно добавлено!`, 'Close', { duration: this.durationInSeconds * 1000 });
         this.form1?.reset();
         this.form2?.reset();
         this.form3?.reset();
         this.form4?.reset();
         this.form5?.reset()
       },
-      error: (error) => alert('Ошибка: ' + error.message)
+      // error: (error) => alert('Ошибка: ' + error.message)
+      error: (error) => this._snackBar.open(`Ошибка` + error.message, 'Close', { duration: this.durationInSeconds * 1000 })
     })
   }
 }

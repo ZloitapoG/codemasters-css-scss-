@@ -1,18 +1,18 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { WiewComponent } from './wiew-component';
+import { Chart } from './chart';
 
-describe('WiewComponent', () => {
-  let component: WiewComponent;
-  let fixture: ComponentFixture<WiewComponent>;
+describe('Chart', () => {
+  let component: Chart;
+  let fixture: ComponentFixture<Chart>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [WiewComponent]
+      imports: [Chart]
     })
     .compileComponents();
 
-    fixture = TestBed.createComponent(WiewComponent);
+    fixture = TestBed.createComponent(Chart);
     component = fixture.componentInstance;
     await fixture.whenStable();
   });

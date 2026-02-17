@@ -1,6 +1,6 @@
 import { Routes } from '@angular/router';
 import { NotFoundComponent } from './not-found-component/not-found-component';
-import { WiewComponent } from './wiew-component/wiew-component';
+import { WiewComponent } from './view-component/view-component';
 import { HomeComponent } from './home-component/home-component';
 import { AddComponent } from './add-component/add-component';
 import { AppRoutes, HomeRoutes } from './types';

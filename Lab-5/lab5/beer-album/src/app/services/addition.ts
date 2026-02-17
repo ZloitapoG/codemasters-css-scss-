@@ -2,19 +2,23 @@ import { inject, Injectable } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { IBeer, serverAssets } from '../types';
 import { HttpClient } from '@angular/common/http';
+import { MatSnackBar } from '@angular/material/snack-bar';
 @Injectable({
   providedIn: 'root',
 })
-export class Addition {
+export class AdditionService {
   private _URL = `${serverAssets.DEVPATH}:${serverAssets.DEVPORT}/album`;
   private _http = inject(HttpClient);
+  private _snackBar = inject(MatSnackBar);
+  durationInSeconds = 5;
 
   // Методы называют с маленькой буквы (camelCase)
   // А чем form1, form2 и тп отличаются друг от друга? Почему бы просто не передавать сюда один объект с фиксированным интерфейсом?
-  AdditionBeer(form1: FormGroup, form2: FormGroup, form3: FormGroup, form4: FormGroup, form5: FormGroup) {
+  additionBeer(form1: FormGroup, form2: FormGroup, form3: FormGroup, form4: FormGroup, form5: FormGroup) {
     if (!form1 || !form2 || !form3 || !form4 || !form5) return;
     if (form1.invalid || form2.invalid || form3.invalid || form4.invalid || form5.invalid) {
-      alert('Форма содержит ошибки');
+      //alert('Форма содержит ошибки');
+      this._snackBar.open(`Форма содержит ошибки`, 'Close', { duration: this.durationInSeconds * 1000 });
       return;
     }
     const beerData: Omit<IBeer, 'id'> = {

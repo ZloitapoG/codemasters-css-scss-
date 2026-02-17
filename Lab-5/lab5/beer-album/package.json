@@ -26,6 +26,7 @@
   "private": true,
   "packageManager": "npm@11.0.0",
   "dependencies": {
+    "@amcharts/amcharts5": "^5.15.6",
     "@angular/cdk": "~21.1.1",
     "@angular/common": "^21.1.0",
     "@angular/compiler": "^21.1.0",

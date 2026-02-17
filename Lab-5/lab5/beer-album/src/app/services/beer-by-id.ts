@@ -6,7 +6,7 @@ import { IBeer, serverAssets } from '../types';
   providedIn: 'root',
 })
 // Не забывай добавлять окончание Service в конец класса
-export class BeerById {
+export class BeerByIdService {
   private _URL = `${serverAssets.DEVPATH}:${serverAssets.DEVPORT}/album`;
 
   private _http = inject(HttpClient);
