@@ -1,0 +1,17 @@
+@if(loginForm){
+<form [formGroup]="loginForm" class="container__signin">
+    <mat-form-field class="login">
+        <mat-label>Login:</mat-label>
+        <input formControlName = "login" matInput>
+    </mat-form-field>
+    <mat-form-field class="login">
+        <mat-label>Password:</mat-label>
+        <input matInput formControlName = "password" [type]="hide() ? 'password' : 'text'" />
+        <button matIconButton matSuffix (click)="clickEvent($event)" [attr.aria-label]="'Hide password'"
+            [attr.aria-pressed]="hide()">
+            <mat-icon>{{hide() ? 'visibility_off' : 'visibility'}}</mat-icon>
+        </button>
+    </mat-form-field>
+    <button matButton (click)="checkUser()">SIGN IN</button>
+</form>
+}

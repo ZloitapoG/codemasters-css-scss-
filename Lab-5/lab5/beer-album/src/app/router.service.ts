@@ -7,8 +7,10 @@ export const toHome: string[] = [...toApp, AppRoutes.HOME];
 // Хорошо сделано
 export const appRoutes = {
   index: toApp,
+  home: toHome,
   add: [...toApp,HomeRoutes.ADD],
-  wiew: [...toApp, HomeRoutes.WIEW]
+  wiew: [...toApp, HomeRoutes.WIEW],
+  signIn: [...toApp, HomeRoutes.SIGNIN]
 }
 @Injectable({
   providedIn: 'root'

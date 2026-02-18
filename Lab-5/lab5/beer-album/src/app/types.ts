@@ -1,4 +1,9 @@
 // Отлично
+export interface IUser {
+    id: number;
+    login: string;
+    password: string;
+}
 export interface IPrice {
     id: number;
     date: string;
@@ -32,7 +37,8 @@ export enum AppRoutes {
 }
 export enum HomeRoutes {
     WIEW = "wiew",
-    ADD = "add"
+    ADD = "add",
+    SIGNIN = "signIn",
 }
 export const enum serverAssets {
     PICPATCH = "./assets/image/",

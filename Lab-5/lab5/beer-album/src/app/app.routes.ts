@@ -4,6 +4,7 @@ import { WiewComponent } from './view-component/view-component';
 import { HomeComponent } from './home-component/home-component';
 import { AddComponent } from './add-component/add-component';
 import { AppRoutes, HomeRoutes } from './types';
+import { SignIn } from './sign-in/sign-in';
 
 export const routes: Routes = [
     {
@@ -18,9 +19,13 @@ export const routes: Routes = [
         path: HomeRoutes.WIEW,
         component: WiewComponent,
     },
+     {
+        path: HomeRoutes.SIGNIN,
+        component: SignIn,
+    },
     {
         path: '',
-        redirectTo: `/${AppRoutes.HOME}`,
+        redirectTo: `/${HomeRoutes.SIGNIN}`,
         pathMatch: 'full'
     },
     {

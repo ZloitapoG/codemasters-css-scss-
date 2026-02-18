@@ -1,0 +1,20 @@
+.container__signin {
+    display: flex;
+    align-items: center;
+    justify-self: center;
+    justify-content: center;
+    flex-direction: column;
+    max-height: 490px;
+    gap: 5px;
+    min-height: 400px;
+    width: 100%;
+    background-color: var(--mat-sys-background);
+    border-radius: 15px;
+    max-width: clamp(350px, 35vw, 400px);
+    @media(max-width: 540px) {
+        width: 95%;
+    }
+}
+.login {
+    width: 70%;
+}

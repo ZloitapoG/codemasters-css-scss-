@@ -31,10 +31,6 @@ export class AddComponent {
   durationInSeconds = 5;
   beerRating: number = 3;
 
-  onRatingChange(rating: number) {
-    console.log('Новый рейтинг:', rating);
-    // Здесь можете сохранять значение
-  }
   variety: IVariety[] = [
     { value: 'lager', viewValue: 'LAGER' },
     { value: 'ale', viewValue: 'ALE' },
@@ -49,7 +45,6 @@ export class AddComponent {
     1. Молодец, что используешь реактивные формы 
     2. Это всё одна большая форма (FormGroup) в которой будут несколько других formGroup 
    */
-
   public addBeerForm: FormGroup<{
     picture: FormControl<string>;
     avb: FormControl<string>;
