@@ -1,0 +1,10 @@
+<igc-rating
+  [value]="value"
+  [min]="min"
+  [max]="max"
+  [step]="step"
+  [readonly]="readonly || disabled"
+  [disabled]="disabled"
+  [hoverPreview]="!readonly && !disabled"
+  (igcChange)="onRatingChange($event)">
+</igc-rating>

@@ -7,6 +7,7 @@
       "avb": 5.5,
       "og": 13,
       "ibu": 27,
+      "rating": 6,
       "picture": "./assets/image/apa.jpg ",
       "type": "ALE",
       "food_pairing": "Благодаря умеренной горечи (27 IBU) и фруктовому аромату (хмели Azacca и Pekko), этот сорт считается универсальным для большинства основных блюд.",
@@ -35,6 +36,7 @@
       "avb": 4.8,
       "og": 12,
       "ibu": 28,
+      "rating": 4,
       "picture": "./assets/image/baltika_3zb.jpg",
       "type": "LAGER",
       "food_pairing": "Желтый полосатик",
@@ -63,6 +65,7 @@
       "avb": 5,
       "og": 11,
       "ibu": 10.5,
+      "rating": 2,
       "picture": "./assets/image/bud.jpg",
       "type": "LAGER",
       "food_pairing": "Желтый полосатик",
@@ -91,6 +94,7 @@
       "avb": 4.2,
       "og": 10.3,
       "ibu": 29,
+      "rating": 5,
       "picture": "./assets/image/krus.jpg",
       "type": "LAGER",
       "food_pairing": "Шашлык",
@@ -118,6 +122,7 @@
       "avb": 5,
       "og": 5,
       "ibu": 5,
+      "rating": 3,
       "picture": "./assets/image/zatg.jpg",
       "type": "pale-ale",
       "food_pairing": "вап рпа ароап оапрап",
@@ -141,6 +146,7 @@
       "avb": 5,
       "og": 6,
       "ibu": 7,
+      "rating": 4,
       "picture": "./assets/image/krus.jpg",
       "type": "stout",
       "food_pairing": "fgfdg",
@@ -157,6 +163,30 @@
         }
       ],
       "id": 6
+    },
+    {
+      "name": "Балалайка",
+      "brewery": "Балалаешная",
+      "avb": 3,
+      "og": 3,
+      "ibu": 3,
+      "rating": 5,
+      "picture": "./assets/image/404-balalaika.png",
+      "type": "other",
+      "food_pairing": "к гуслям",
+      "subjective_characteristics": {
+        "taste": "деревянный",
+        "aftertaste": "лако-красочное",
+        "additionally": "можно брать"
+      },
+      "price_history": [
+        {
+          "id": 1,
+          "date": "18.02.2026",
+          "value": 999
+        }
+      ],
+      "id": 7
     }
   ]
 }

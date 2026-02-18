@@ -1,8 +1,9 @@
-<div class="add">
+@if(addBeerForm){
+<form [formGroup]="addBeerForm" class="add">
     <div class="container__pic">
         <h3>New Beer</h3>
-        @if(form1){
-        <form [formGroup]="form1" class="param">
+
+        <div class="param">
             <div class="prewiew">
                 <img [src]="imagePath" alt="prewiew-pic" class="prewiew-img">
             </div>
@@ -14,10 +15,10 @@
                 <a matSuffix (click)="fileInput.click()" class="upload-label"> ...
                 </a>
             </mat-form-field>
-        </form>
-        }
-        @if(form2){
-        <form [formGroup]="form2" class="param_short">
+        </div>
+
+
+        <div class="param_short">
             <mat-form-field class="param__item">
                 <mat-label>avb(%)</mat-label>
                 <input formControlName="avb" matInput />
@@ -30,13 +31,12 @@
                 <mat-label>ibu</mat-label>
                 <input formControlName="ibu" matInput />
             </mat-form-field>
-        </form>
-        }
+        </div>
     </div>
     <div class="container__char">
         <h3>General Information</h3>
-        @if(form3){
-        <form [formGroup]="form3" class="param_char">
+
+        <div class="param_char">
             <mat-form-field class="variety">
                 <mat-label>Variety</mat-label>
                 <mat-select formControlName="variety">
@@ -50,82 +50,87 @@
                     <mat-label>Name of new beer</mat-label>
                     <input formControlName="name" matInput>
                 </mat-form-field>
-                @if (form3.controls.name.errors?.['maxLengthWithSpaces']) {
+                @if (addBeerForm.controls.name.errors?.['maxLengthWithSpaces']) {
                 <div class="error-valid">Введите менее 30 символов</div>
                 }
                 <mat-form-field class="param__item">
                     <mat-label>Brewery</mat-label>
                     <input formControlName="brewery" matInput>
                 </mat-form-field>
-                @if (form3.controls.brewery.errors?.['maxLengthWithSpaces']) {
+                @if (addBeerForm.controls.brewery.errors?.['maxLengthWithSpaces']) {
                 <div class="error-valid">Введите менее 30 символов</div>
                 }
             </div>
-        </form>
-        }
+        </div>
         <h3>Subjective characteristics</h3>
-        @if(form4){
-        <form [formGroup]="form4" class="param_sub">
+
+        <div class="param_sub">
             <mat-form-field class="param__item_char">
                 <mat-label> Taste: </mat-label>
-                <textarea formControlName="taste" matInput placeholder="Обычный хмельной"
-                    class="param__memo" rows="5"></textarea>
+                <textarea formControlName="taste" matInput placeholder="Обычный хмельной" class="param__memo"
+                    rows="5"></textarea>
             </mat-form-field>
-            @if (form4.controls.taste.errors?.['maxLengthWithSpaces']) {
-                <div class="error-valid">Введите менее 70 символов</div>
-                }
+            @if (addBeerForm.controls.taste.errors?.['maxLengthWithSpaces']) {
+            <div class="error-valid">Введите менее 70 символов</div>
+            }
             <mat-form-field class="param__item_char">
                 <mat-label> Aftertaste: </mat-label>
-                <textarea formControlName="aftertaste" matInput placeholder="Цветочно-фруктовый"
-                    class="param__memo" rows="5"></textarea>
+                <textarea formControlName="aftertaste" matInput placeholder="Цветочно-фруктовый" class="param__memo"
+                    rows="5"></textarea>
             </mat-form-field>
-             @if (form4.controls.aftertaste.errors?.['maxLengthWithSpaces']) {
-                <div class="error-valid">Введите менее 70 символов</div>
-                }
+            @if (addBeerForm.controls.aftertaste.errors?.['maxLengthWithSpaces']) {
+            <div class="error-valid">Введите менее 70 символов</div>
+            }
             <mat-form-field class="param__item_char">
                 <mat-label> Additionally: </mat-label>
                 <textarea formControlName="additionaly" matInput placeholder="Приемлемо, можно брать"
                     class="param__memo" rows="5"></textarea>
             </mat-form-field>
-             @if (form4.controls.additionaly.errors?.['maxLengthWithSpaces']) {
-                <div class="error-valid">Введите менее 70 символов</div>
-                }
-        </form>
-        }
+            @if (addBeerForm.controls.additionaly.errors?.['maxLengthWithSpaces']) {
+            <div class="error-valid">Введите менее 70 символов</div>
+            }
+        </div>
+
     </div>
     <div class="container__memo">
         <h3>Food & Price</h3>
-        @if(form5){
-        <form [formGroup]="form5" class="param_foodprice">
+
+        <div class="param_foodprice">
             <mat-form-field class="param__item_area">
                 <mat-label> Food pairing: </mat-label>
                 <textarea formControlName="foodPairing" matInput placeholder="Желтый полосатик" class="param__memo"
                     rows="5"
-                    [class.param__memo_er]="form5.controls.foodPairing.errors?.['maxLengthWithSpaces']"></textarea>
+                    [class.param__memo_er]="addBeerForm.controls.foodPairing.errors?.['maxLengthWithSpaces']"></textarea>
             </mat-form-field>
-            @if (form5.controls.foodPairing.errors?.['maxLengthWithSpaces']) {
-                <div class="error-valid">Введите менее 140 символов</div>
-                }
+            @if (addBeerForm.controls.foodPairing.errors?.['maxLengthWithSpaces']) {
+            <div class="error-valid">Введите менее 140 символов</div>
+            }
             <mat-form-field floatLabel="always" class="param__item">
                 <mat-label>How much?</mat-label>
                 <input formControlName="price" matInput type="text" placeholder="0" />
-                @if (form5.controls.price.errors?.['maxLengthWithSpaces']) {
+                @if (addBeerForm.controls.price.errors?.['maxLengthWithSpaces']) {
                 <div class="error-valid">Введите менее 7 символов</div>
                 }
                 <span matTextPrefix>₽&nbsp;</span>
                 <span matTextSuffix>.00</span>
             </mat-form-field>
+            <div>
+                <h4>Rating</h4>
+                <app-rating formControlName="rating"></app-rating>
+            </div>
             <div class="container__button">
-                <a appBackground type="button" [routerLink]="appRoutes.index" class="add-link" routerLinkActive="add-link_active">
-                    Home 
+                <a appBackground type="button" [routerLink]="appRoutes.index" class="add-link"
+                    routerLinkActive="add-link_active">
+                    Home
                 </a>
                 <button matButton (click)="submitBeer()" type="submit">
                     Save
                 </button>
             </div>
 
-        </form>
-        }
+        </div>
+
     </div>
 
-</div>
+</form>
+}

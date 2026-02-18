@@ -16,6 +16,7 @@ export interface IBeer {
     avb: number;
     og: number;
     ibu: number;
+    rating: number;
     picture: string;
     type: string;
     food_pairing: string;

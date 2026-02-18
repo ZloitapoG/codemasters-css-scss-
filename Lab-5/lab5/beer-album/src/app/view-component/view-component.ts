@@ -8,10 +8,11 @@ import { IBeer } from '../types';
 import { appRoutes } from '../router.service';
 import { BackgroundDirective } from '../background.directive';
 import { Chart } from '../chart/chart';
+import { Rating } from '../rating/rating';
 
 @Component({
   selector: 'app-view-component',
-  imports: [AsyncPipe, RouterLink, BackgroundDirective, Chart],
+  imports: [AsyncPipe, RouterLink, BackgroundDirective, Chart, Rating],
   templateUrl: './view-component.html',
   styleUrl: './view-component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush
