@@ -9,11 +9,13 @@ import { DialogAge18 } from '../dialog-age18/dialog-age18';
 import { FormBuilder, FormControl, FormGroup, Validators, ReactiveFormsModule } from '@angular/forms';
 import { FindUserService } from '../services/find-user.service';
 import { MatSnackBar } from '@angular/material/snack-bar';
+import { ActivatedRoute } from '@angular/router';
+import { Spinner } from '../spinner/spinner';
 @Component({
   selector: 'app-sign-in',
   templateUrl: 'sign-in.html',
   styleUrl: 'sign-in.scss',
-  imports: [MatFormFieldModule, MatInputModule, MatButtonModule, MatIconModule, ReactiveFormsModule],
+  imports: [MatFormFieldModule, MatInputModule, MatButtonModule, MatIconModule, ReactiveFormsModule, Spinner],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class SignIn {
@@ -25,10 +27,16 @@ export class SignIn {
   }> | undefined;
   private _checkUser = inject(FindUserService);
   private _snackBar = inject(MatSnackBar);
+  private _activatedRoute = inject(ActivatedRoute);
   durationInSeconds = 5;
+  isLoading = false; 
   constructor(private _formBuilder: FormBuilder) { }
 
   public ngOnInit() {
+    this._activatedRoute.data.subscribe(() => {
+      console.log(this._activatedRoute)
+    })
+
     this.loginForm = this._formBuilder.nonNullable.group({
       login: ['', Validators.required],
       password: ['', Validators.required]
@@ -36,21 +44,29 @@ export class SignIn {
   }
 
   public checkUser() {
+    this.isLoading = true;
     this._checkUser.getUser(
       this.loginForm!
     )?.subscribe({
       next: (userExists) => {
         if (userExists) {
-            this.openDialog();
+          this.isLoading = false;
+          const login = this.loginForm!.value.login;
+          if (login) { localStorage.setItem('currentUser', login); }
+          this.openDialog();
         } else {
           this._snackBar.open(`Неверный логин или пароль`, 'Close', { duration: this.durationInSeconds * 1000 });
         }
         this.loginForm?.reset();
       },
-      error: (error) => this._snackBar.open(`Ошибка` + error.message, 'Close', { duration: this.durationInSeconds * 1000 })
+      
+      error: (error) => {
+        this.isLoading = false;
+        this._snackBar.open(`Ошибка` + error.message, 'Close', { duration: this.durationInSeconds * 1000 })
+      }
     })
   }
- openDialog() {
+  openDialog() {
     this.dialog.open(DialogAge18);
   }
   hide = signal(true);
