@@ -29,7 +29,7 @@ export class SignIn {
   private _snackBar = inject(MatSnackBar);
   private _activatedRoute = inject(ActivatedRoute);
   durationInSeconds = 5;
-  isLoading = false; 
+  isLoading = false;
   constructor(private _formBuilder: FormBuilder) { }
 
   public ngOnInit() {
@@ -55,11 +55,11 @@ export class SignIn {
           if (login) { localStorage.setItem('currentUser', login); }
           this.openDialog();
         } else {
+          this.isLoading = false;
           this._snackBar.open(`Неверный логин или пароль`, 'Close', { duration: this.durationInSeconds * 1000 });
         }
         this.loginForm?.reset();
       },
-      
       error: (error) => {
         this.isLoading = false;
         this._snackBar.open(`Ошибка` + error.message, 'Close', { duration: this.durationInSeconds * 1000 })

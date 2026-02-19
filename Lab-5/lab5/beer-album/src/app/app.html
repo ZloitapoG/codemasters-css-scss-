@@ -1,29 +1,19 @@
-<mat-grid-list cols="10" rowHeight=5.52%>
-    @for (tile of tiles; track tile; let i = $index) {
-    <mat-grid-tile [colspan]="tile.cols" [rowspan]="tile.rows" [style.background]="tile.color" class="">
-        {{tile.text}}
-        @if (i===0){
-        <header class="header">
-            <app-header-img></app-header-img>
-        </header>
-        }
-        @if(i===1){
-        <main class="container">
-            <app-beer-container class="app-beer-container">
-            </app-beer-container>
-        </main>
-        }
-        @if(i===2){
-        <footer class="footer">Упоребление оставьте профессионалам</footer>
-        }
-    </mat-grid-tile>
-    }
+<div class="container">
+<header class="header">
+    <app-header-img></app-header-img>
+</header>
 
-</mat-grid-list>
+<main class="main">
+    <app-beer-container class="app-beer-container">
+    </app-beer-container>
+</main>
 
- <!-- Не совсем понял идею выше с индексами и tiles. Зачем это всё? Почему просто не сделать вот так, например, и навесить стили? 
+<footer class="footer">Упоребление оставьте профессионалам</footer>
+</div>
+
+<!-- Не совсем понял идею выше с индексами и tiles. Зачем это всё? Почему просто не сделать вот так, например, и навесить стили? 
   То что сверху выглядит через чур сложно и не несет никакой пользы -->
- <!-- <header class="header">
+<!-- <header class="header">
      <app-header-img></app-header-img>
  </header>
  <main class="container">

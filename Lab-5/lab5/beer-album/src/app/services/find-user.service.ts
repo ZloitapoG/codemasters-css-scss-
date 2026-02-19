@@ -1,6 +1,6 @@
 import { inject, Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
-import { Observable, map } from 'rxjs';
+import { Observable, map, of } from 'rxjs';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { IUser, serverAssets } from '../types';
 import { FormGroup } from '@angular/forms';
@@ -17,7 +17,7 @@ export class FindUserService {
     if (!form) return;
     if (form.invalid) {
       this._snackBar.open(`Форма содержит ошибки`, 'Close', { duration: this.durationInSeconds * 1000 });
-      return;
+      return of(false);
     }
     const login = form.value.login;
     const password = form.value.password;
