@@ -1,6 +1,5 @@
 import { Component, OnInit, OnDestroy, Inject, PLATFORM_ID, Input } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
-
 declare const am5: any;
 declare const am5xy: any;
 declare const am5themes_Animated: any;
@@ -88,7 +87,8 @@ export class Chart implements OnInit, OnDestroy {
       const yAxis = chart.yAxes.push(am5xy.ValueAxis.new(this.root, {
         renderer: am5xy.AxisRendererY.new(this.root, {
           minGridDistance: 30
-        })
+        }),
+        numberFormat: "#,##0.00 ₽"
       }));
 
       const series = chart.series.push(am5xy.LineSeries.new(this.root, {
@@ -98,7 +98,7 @@ export class Chart implements OnInit, OnDestroy {
         valueYField: "value",
         valueXField: "date",
         tooltip: am5.Tooltip.new(this.root, {
-          labelText: "{valueY}"
+          labelText: "{valueY}₽"
         }),
         stroke: am5.color(0x4CAF50),
         fill: am5.color(0x4CAF50)

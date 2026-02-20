@@ -113,12 +113,12 @@
                 <app-rating formControlName="rating"></app-rating>
             </div>
             <div class="container__button">
-                <a appBackground type="button" [routerLink]="appRoutes.index" class="add-link"
+                <a appBackground [routerLink]="appRoutes.home" class="add-link"
                     routerLinkActive="add-link_active">
-                    Home
+                    HOME
                 </a>
                 <button matButton (click)="submitBeer()" type="submit">
-                    Save
+                    SAVE
                 </button>
             </div>
 

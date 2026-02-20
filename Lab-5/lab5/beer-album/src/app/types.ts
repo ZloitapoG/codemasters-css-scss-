@@ -4,6 +4,11 @@ export interface IUser {
     login: string;
     password: string;
 }
+export interface INewPrice{
+    beerId: number;
+    newPrice: number;
+    date: string;
+}
 export interface IPrice {
     id: number;
     date: string;

@@ -3,7 +3,7 @@ import { MatInputModule } from '@angular/material/input';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatSelectModule } from '@angular/material/select';
 import { FormBuilder, FormControl, FormGroup, FormsModule, Validators } from '@angular/forms';
-import { Router, RouterLink } from "@angular/router";
+import { RouterLink } from "@angular/router";
 import { IVariety } from '../types';
 import { appRoutes } from '../router.service';
 import { MatAnchor } from "@angular/material/button";
@@ -14,7 +14,6 @@ import { CommonModule } from '@angular/common';
 import { createBeerCharValidator } from '../symbol-col.validator';
 import { BackgroundDirective } from '../background.directive';
 import { MatSnackBar } from '@angular/material/snack-bar';
-import { Dialog } from '@angular/cdk/dialog';
 import { Rating } from '../rating/rating';
 @Component({
   selector: 'app-add-component',

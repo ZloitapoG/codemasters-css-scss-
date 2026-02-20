@@ -1,0 +1,9 @@
+<mat-dialog-actions class="container__new-price">
+    <mat-form-field class="new-price">
+        <mat-label>Enter new price</mat-label>
+        <input [formControl]="newPrice" matInput>
+    </mat-form-field>
+    <button matButton mat-dialog-close (click)="addNewPrice()">
+        PUSH
+    </button>
+</mat-dialog-actions>

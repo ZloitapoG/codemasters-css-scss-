@@ -122,10 +122,15 @@
     object-fit: contain;
 }
 .add-link {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 80px;
+    height: 35px;
+    border-radius: 15px;
     font-size: clamp(10px, 7vw, 14px);
     color: var(--mat-sys-primary);
     text-decoration: none;
-    margin: 10px;
     &_active{
         background-color: color-mix(in srgb, var(--mat-sys-primary) 5%, transparent);
         cursor: default;
@@ -136,4 +141,13 @@
   min-width: 300px;
   padding: 10px;
   overflow: visible;
+}
+.container__button {
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    width: 300px;
+    border: 1px solid var(--mat-sys-primary);
+    border-radius: 10px;
+    margin: 20px;
 }

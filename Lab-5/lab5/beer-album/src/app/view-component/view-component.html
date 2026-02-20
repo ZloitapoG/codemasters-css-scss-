@@ -35,7 +35,7 @@
             {{beer.subjective_characteristics.additionally}}
         </div>
         <label>Rating:</label>
-        <app-rating [externalValue]="beer.rating" [readonly] = "true"></app-rating>
+        <app-rating [externalValue]="beer.rating" [readonly]="true"></app-rating>
     </div>
     <div class="beer__price">
         <!-- Не обязательно реализовывать графики самой, уже есть готовые библиотеки. Например https://www.amcharts.com/ 
@@ -45,10 +45,15 @@
         -->
         <h3> Price history</h3>
         <app-chart [priceHistory]="beer.price_history"></app-chart>
-        <a appBackground type="button" [routerLink]="appRoutes.index" class="add-link"
-            routerLinkActive="add-link_active">
-            HOME
-        </a>
+        <div class="container__button">
+            <a appBackground [routerLink]="appRoutes.home" class="add-link" routerLinkActive="add-link_active">
+                HOME
+            </a>
+            <button matButton (click)="openDialog()" type="button">
+                Add price
+            </button>
+        </div>
+
     </div>
     }
 </div>

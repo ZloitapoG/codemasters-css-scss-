@@ -1,8 +1,9 @@
 import { inject, Injectable } from '@angular/core';
-import { FormGroup } from '@angular/forms';
-import { IBeer, serverAssets } from '../types';
+import { FormControl, FormGroup } from '@angular/forms';
+import { IBeer, IPrice, INewPrice, serverAssets } from '../types';
 import { HttpClient } from '@angular/common/http';
 import { MatSnackBar } from '@angular/material/snack-bar';
+import { switchMap } from 'rxjs';
 @Injectable({
   providedIn: 'root',
 })
@@ -47,5 +48,19 @@ export class AdditionService {
     }
    return this._http.post<IBeer>(this._URL, beerData);
   }
+  additionPrice(data: INewPrice) {
+    if (!data) return;
 
+    return this._http.get<IBeer>(`${this._URL}/${data.beerId}`).pipe(
+      switchMap(beer=>{
+        const maxId = Math.max(...beer.price_history.map(p => p.id), 0);
+         beer.price_history.push({
+        id: maxId + 1,
+        date: data.date,
+        value: data.newPrice
+      });
+      return this._http.put<IBeer>(`${this._URL}/${data.beerId}`, beer);
+      })
+    )
+  }
 }
