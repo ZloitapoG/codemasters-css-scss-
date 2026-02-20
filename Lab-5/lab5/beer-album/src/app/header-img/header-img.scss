@@ -1,5 +1,9 @@
 .header-img {
+    display: flex;
     margin-top: 45px;
-    height: auto;
+    height: 100%;
     max-width: clamp(375px, 85vw, 1000px);
+     @media(max-width: 768px) {
+        margin-top: 25px;
+    }
 }

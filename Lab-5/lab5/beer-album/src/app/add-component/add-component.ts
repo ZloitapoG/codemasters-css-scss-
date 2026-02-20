@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, OnInit } from '@angular/core';
 import { MatInputModule } from '@angular/material/input';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatSelectModule } from '@angular/material/select';
@@ -21,14 +21,14 @@ import { Rating } from '../rating/rating';
   templateUrl: './add-component.html',
   styleUrl: './add-component.scss',
 })
-export class AddComponent {
-  imagePath: string = './404-balalaika.png';
+export class AddComponent implements OnInit {
+  imagePath = './404-balalaika.png';
   appRoutes = appRoutes;
   // Названия переменных/свойств класса/методов всегда с маленькой буквы. С большой будут только имена классов 
   private _additionBeer = inject(AdditionService);
   private _snackBar = inject(MatSnackBar);
   durationInSeconds = 5;
-  beerRating: number = 3;
+  beerRating = 3;
 
   variety: IVariety[] = [
     { value: 'lager', viewValue: 'LAGER' },
@@ -60,7 +60,7 @@ export class AddComponent {
     price: FormControl<string>;
   }> | undefined;
 
-  constructor(private _formBuilder: FormBuilder) { }
+  private _formBuilder = inject(FormBuilder);
   public ngOnInit() {
     this.addBeerForm = this._formBuilder.nonNullable.group({
       picture: ['', [Validators.required]],

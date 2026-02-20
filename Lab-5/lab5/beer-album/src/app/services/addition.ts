@@ -1,6 +1,6 @@
 import { inject, Injectable } from '@angular/core';
-import { FormControl, FormGroup } from '@angular/forms';
-import { IBeer, IPrice, INewPrice, serverAssets } from '../types';
+import { FormGroup } from '@angular/forms';
+import { IBeer, INewPrice, serverAssets } from '../types';
 import { HttpClient } from '@angular/common/http';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { switchMap } from 'rxjs';

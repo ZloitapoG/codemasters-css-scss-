@@ -1,31 +1,34 @@
-.wiew{
+.wiew {
     display: grid;
     justify-content: center;
-    gap: 15px;
-    max-height: clamp(490px, 60vw, 1200px);
-    min-height: 400px;
+    gap: 5px;
+    max-height: clamp(450px, 55vh, 800px);
+    min-height: 450px;
     width: 100%;
     overflow-y: auto;
     background-color: var(--mat-sys-background);
     border-radius: 15px;
     color: var(--mat-sys-primary);
-    padding: 40px;
+    padding: 10px;
     max-width: clamp(800px, 85vw, 1550px);
     grid-template-columns: minmax(200px, 250px) minmax(250px, 520px) minmax(200px, 600px);
     grid-template-areas: "A  B  C";
-     @media(max-width: 1024px) {
+
+    @media(max-width: 1024px) {
         grid-template-columns: minmax(200px, 250px) 1fr;
-        grid-template-areas: "A  B"  "C C";
+        grid-template-areas: "A  B" "C C";
     }
+
     @media(max-width: 540px) {
         width: 95%;
         grid-template-columns: 1fr;
-        grid-template-areas: 
+        grid-template-areas:
             "A"
             "B"
             "C";
     }
 }
+
 .beer {
     grid-area: A;
     display: flex;
@@ -38,7 +41,7 @@
     border: 2px solid var(--mat-sys-primary);
     border-radius: 10px;
 
-    &__param{
+    &__param {
         @extend .beer;
         grid-area: B;
         width: 100%;
@@ -46,61 +49,77 @@
         padding: 10px;
         height: auto;
 
-        &__food{
+        &__food {
             @extend .beer__param;
             grid-area: unset;
             width: 100%;
             min-height: 120px;
         }
-        &__value{
+
+        &__value {
             @extend .beer__param;
             grid-area: unset;
             width: 100%;
             min-height: 60px;
         }
     }
-     &__price{
+
+    &__price {
         @extend .beer;
         grid-area: C;
         width: 100%;
+        gap: unset;
         align-items: center;
-        justify-content: space-around;
         min-height: 400px;
     }
-    &__grafic{
+
+    &__grafic {
         grid-area: unset;
         width: 100%;
     }
 }
 
-.beer-info{
+.beer-info {
     display: flex;
     flex-direction: column;
     gap: 10px;
+
+    &__value {
+        display: flex;
+        flex-direction: column;
+    }
 }
-.beer-name{
+
+.beer-name {
     font-size: 20px;
     line-height: 20px;
+
     @media(max-width: 540px) {
         font-size: 18px;
     }
 }
-.beer-brew{
+
+.beer-brew {
     line-height: 15px;
 }
-.beer-param{
+
+.beer-param {
     font-size: 16px;
     text-decoration: underline;
-     @media(max-width: 540px) {
+
+    @media(max-width: 540px) {
         font-size: 14px;
     }
 }
+
 .param__memo {
     resize: none;
 }
-.param-value{
+
+.param-value {
     color: orangered;
 }
+
 .avatar {
     display: flex;
     justify-content: center;
@@ -111,16 +130,19 @@
     flex-shrink: 0;
     border: 2px solid var(--mat-sys-primary);
     border-radius: 5px;
-     @media(max-width: 768px) {
+
+    @media(max-width: 768px) {
         width: 150px;
         height: 150px;
     }
 }
+
 .avatar-img {
     max-height: 100%;
     max-width: 100%;
     object-fit: contain;
 }
+
 .add-link {
     display: flex;
     justify-content: center;
@@ -131,22 +153,18 @@
     font-size: clamp(10px, 7vw, 14px);
     color: var(--mat-sys-primary);
     text-decoration: none;
-    &_active{
+
+    &_active {
         background-color: color-mix(in srgb, var(--mat-sys-primary) 5%, transparent);
         cursor: default;
     }
 }
-.beer__price {
-  width: 100%;
-  min-width: 300px;
-  padding: 10px;
-  overflow: visible;
-}
+
 .container__button {
     display: flex;
     align-items: center;
     justify-content: space-around;
-    width: 300px;
+    width: 100%;
     border: 1px solid var(--mat-sys-primary);
     border-radius: 10px;
     margin: 20px;

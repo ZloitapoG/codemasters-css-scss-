@@ -29,7 +29,7 @@ body {
   margin: 0;
   display: flex;
   justify-content: center;
-  min-height: 100vh;
+  height: 100vh;
   padding: 0 20px;
 }
 
@@ -52,4 +52,10 @@ h6 {
   color: inherit;
   text-align: inherit;
   opacity: inherit;
+}
+app-root {
+  display: block;
+  height: 100vh;
+  width: 100%;
+  overflow: hidden;
 }

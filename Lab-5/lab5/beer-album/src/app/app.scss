@@ -2,8 +2,10 @@
     display: flex;
     flex-direction: column;
     align-items: center;
+    justify-content: space-between;
     margin: 0 auto;
     width: 100%;
+    height: 100vh;
     max-width: clamp(700px, 80vw, 1200px);
 }
 
@@ -12,17 +14,20 @@
     flex-direction: column;
     justify-content: end;
     align-items: center;
-    max-height: 250px;
-    min-height: 150px;
+    margin: 20px 0;
+    height: clamp(100px, 15vh, 200px);
     width: 100%;
     max-width: clamp(420px, 80vw, 1550px);
 }
-
+.header__comp{
+    height: 100%;
+}
 .main {
     display: flex;
     flex-direction: column;
     align-items: center;
     width: 100%;
+    height: 650px;
     max-width: clamp(800px, 85vw, 1550px);
 }
 
@@ -31,14 +36,14 @@
     flex-direction: column;
     align-content: flex-start;
     width: 100%;
-    min-height: 500px;
+    height: 100%;
     background-color: var(--mat-sys-secondary);
     border-radius: 20px;
     margin: 35px;
     gap: 5px;
     padding: 25px;
     box-shadow: 0 0 25px rgba(0, 0, 0, 0.3);
-
+    overflow: hidden;
     @media(max-width: 425px) {
         padding: 10px;
     }
@@ -47,9 +52,12 @@
 .footer {
     display: flex;
     width: 100%;
-    height: 100%;
+    height: 50px;
     justify-content: center;
-
+    align-items: center;
+    @media(max-width: 768px) {
+        height: 70px;
+    }
     @media(max-width: 425px) {
         font-size: 14px;
     }

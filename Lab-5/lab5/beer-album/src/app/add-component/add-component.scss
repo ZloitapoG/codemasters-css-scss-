@@ -3,8 +3,8 @@
     justify-content: center;
     gap: 20px;
     width: 100%;
-    max-height: clamp(480px, 60vw, 1200px);
-    min-height: 400px;
+    max-height: clamp(450px, 55vh, 800px);
+    min-height: 450px;
     overflow-y: auto;
     background-color: var(--mat-sys-background);
     border-radius: 15px;
@@ -35,7 +35,7 @@
     grid-area: C;
     display: flex;
     flex-direction: column;
-    gap: 10px;
+    gap: 5px;
     margin-top: 15px;
     width: 100%;
     height: 100%;
@@ -49,7 +49,6 @@
 .container__pic {
     grid-area: A;
     display: flex;
-    gap: 10px;
     flex-direction: column;
     align-self: center;
     justify-content: center;
@@ -113,6 +112,8 @@
         @extend .param;
         flex-direction: row;
         justify-content: center;
+        margin: unset;
+        margin-left: 10px;
     }
 
     &_sub {

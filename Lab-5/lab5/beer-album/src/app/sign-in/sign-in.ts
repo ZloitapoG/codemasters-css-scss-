@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, signal, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component, signal, inject, OnInit } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatIconModule } from '@angular/material/icon';
@@ -18,7 +18,7 @@ import { Spinner } from '../spinner/spinner';
   imports: [MatFormFieldModule, MatInputModule, MatButtonModule, MatIconModule, ReactiveFormsModule, Spinner],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class SignIn {
+export class SignIn implements OnInit {
   appRoutes = appRoutes;
   readonly dialog = inject(MatDialog);
   public loginForm: FormGroup<{
@@ -30,8 +30,7 @@ export class SignIn {
   private _activatedRoute = inject(ActivatedRoute);
   durationInSeconds = 5;
   isLoading = false;
-  constructor(private _formBuilder: FormBuilder) { }
-
+  private _formBuilder = inject(FormBuilder)
   public ngOnInit() {
     this._activatedRoute.data.subscribe(() => {
       console.log(this._activatedRoute)

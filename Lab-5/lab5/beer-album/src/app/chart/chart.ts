@@ -1,4 +1,4 @@
-import { Component, OnInit, OnDestroy, Inject, PLATFORM_ID, Input } from '@angular/core';
+import { Component, OnInit, OnDestroy, PLATFORM_ID, Input, inject } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
 declare const am5: any;
 declare const am5xy: any;
@@ -11,12 +11,10 @@ declare const am5themes_Animated: any;
   styleUrl: './chart.scss'
 })
 export class Chart implements OnInit, OnDestroy {
-  @Input() priceHistory: Array<{ date: string, value: number }> = [];
+  @Input() priceHistory: { date: string, value: number }[] = [];
 
   private root: any;
-
-  constructor(@Inject(PLATFORM_ID) private platformId: Object) { }
-
+  private platformId: object = inject(PLATFORM_ID)
   ngOnInit() {
     if (isPlatformBrowser(this.platformId)) {
       setTimeout(() => {

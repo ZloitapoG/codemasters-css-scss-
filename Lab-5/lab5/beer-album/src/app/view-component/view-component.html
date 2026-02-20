@@ -7,35 +7,37 @@
         <div class="beer-info">
             <div>
                 <h2 class="beer-name">{{beer.name}}</h2>
-                <label class="beer-brew">{{beer.brewery}}</label>
+                <div class="beer-brew">{{beer.brewery}}</div>
             </div>
-            <div>
-                <label>Сорт:<span class="param-value"> {{beer.type}}</span></label><br>
-                <label>Крепость (ABV, %):<span class="param-value"> {{beer.avb}}</span></label><br>
-                <label>Плотность ЭНС (%): <span class="param-value">{{beer.og}}</span></label><br>
-                <label>Горечь IBU: <span class="param-value">{{beer.ibu}}</span></label>
+            <div class="beer-info__value">
+                <div>Style:<span class="param-value"> {{beer.type}}</span></div>
+                <div>Volume Alc(ABV, %):<span class="param-value"> {{beer.avb}}</span></div>
+                <div>Orig.Grav(OG,%): <span class="param-value">{{beer.og}}</span></div>
+                <div>Int.Bit.Units(IBU): <span class="param-value">{{beer.ibu}}</span></div>
+            </div>
+            <div class="beer-info__value">
+                <div>Rating:</div>
+                <app-rating [externalValue]="beer.rating" [readonly]="true"></app-rating>
             </div>
         </div>
     </div>
     <div class="beer__param">
         <div class="beer__param__food">
-            <label class="beer-info">Food pairing:</label>
+            <div class="beer-info">Food pairing:</div>
             {{beer.food_pairing}}
         </div>
         <div class="beer__param__value">
-            <label>Taste:</label>
+            <div>Taste:</div>
             {{beer.subjective_characteristics.taste}}
         </div>
         <div class="beer__param__value">
-            <label>Aftertaste:</label>
+            <div>Aftertaste:</div>
             {{beer.subjective_characteristics.aftertaste}}
         </div>
         <div class="beer__param__value">
-            <label>Additionaly:</label>
+            <div>Additionaly:</div>
             {{beer.subjective_characteristics.additionally}}
         </div>
-        <label>Rating:</label>
-        <app-rating [externalValue]="beer.rating" [readonly]="true"></app-rating>
     </div>
     <div class="beer__price">
         <!-- Не обязательно реализовывать графики самой, уже есть готовые библиотеки. Например https://www.amcharts.com/ 
@@ -50,7 +52,7 @@
                 HOME
             </a>
             <button matButton (click)="openDialog()" type="button">
-                Add price
+                ADD PRICE
             </button>
         </div>
 

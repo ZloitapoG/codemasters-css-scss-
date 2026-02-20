@@ -10,5 +10,5 @@ import { CommonModule } from '@angular/common';
   styleUrls: ['./spinner.scss']
 })
 export class Spinner {
-  @Input() isLoading: boolean = false;
+  @Input() isLoading = false;
 }

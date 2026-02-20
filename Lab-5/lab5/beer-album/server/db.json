@@ -133,6 +133,11 @@
           "id": 3,
           "date": "20.02.2026",
           "value": 78
+        },
+        {
+          "id": 4,
+          "date": "20.02.2026",
+          "value": 93
         }
       ]
     },
@@ -180,33 +185,14 @@
           "id": 1,
           "date": "17.02.2026",
           "value": 66
+        },
+        {
+          "id": 2,
+          "date": "20.02.2026",
+          "value": 70
         }
       ],
       "id": 6
-    },
-    {
-      "name": "Балалайка",
-      "brewery": "Балалаешная",
-      "avb": 3,
-      "og": 3,
-      "ibu": 3,
-      "rating": 5,
-      "picture": "./assets/image/404-balalaika.png",
-      "type": "other",
-      "food_pairing": "к гуслям",
-      "subjective_characteristics": {
-        "taste": "деревянный",
-        "aftertaste": "лако-красочное",
-        "additionally": "можно брать"
-      },
-      "price_history": [
-        {
-          "id": 1,
-          "date": "18.02.2026",
-          "value": 999
-        }
-      ],
-      "id": 7
     }
   ],
   "users": [

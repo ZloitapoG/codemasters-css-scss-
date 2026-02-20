@@ -4,10 +4,10 @@
     </div>
     <div class="beer-info">
         <h2 class="beer-name">{{album.name}}</h2>
-        <label class="beer-brew">{{album.brewery}}</label>
-        <label class="beer-param">Крепость (ABV, %):<span> {{album.avb}}</span></label>
-        <label class="beer-param">Плотность ЭНС (%): <span>{{album.og}}</span></label>
-        <label class="beer-param">Горечь IBU: <span>{{album.ibu}}</span></label>
+        <div class="beer-brew">{{album.brewery}}</div>
+        <div class="beer-param">Volume Alc(ABV, %):<span> {{album.avb}}</span></div>
+        <div class="beer-param">Orig.Grav(OG,%):<span>{{album.og}}</span></div>
+        <div class="beer-param">Int.Bit.Units(IBU):<span>{{album.ibu}}</span></div>
         <a appBackground [routerLink]="appRoutes.wiew" [queryParams]="{id:album.id}" [fragment]="'beers'"
             class="add-link" routerLinkActive="add-link_active">
             OPEN

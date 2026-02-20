@@ -1,11 +1,14 @@
 <div class="beer-container__head">
     <h1 class="beer-container__head-title">All Beers Documented</h1>
     <div>
-       @if (isAuthenticated()) {
-    <a appBackground [routerLink]="appRoutes.signIn" (click)="logout()" class="add-link"
-        routerLinkActive="add-link_active">Logout </a>
-    <a appBackground [routerLink]="appRoutes.add" class="add-link" routerLinkActive="add-link_active">Add More →</a>
-}
+        @if (isAuthenticated()) {
+        <div class="button-add-logout">
+            <a appBackground [routerLink]="appRoutes.signIn" (click)="logout()" class="add-link"
+                routerLinkActive="add-link_active">Logout </a>
+            <a appBackground [routerLink]="appRoutes.add" class="add-link" routerLinkActive="add-link_active">Add More
+                →</a>
+        </div>
+        }
     </div>
 </div>
 <router-outlet></router-outlet>

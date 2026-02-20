@@ -20,16 +20,16 @@ defineComponents(IgcRatingComponent);
   ]
 })
 export class Rating implements ControlValueAccessor {
-  @Input() min: number = 0;
-  @Input() max: number = 7;
-  @Input() step: number = 1;
-  @Input() readonly: boolean = false;
+  @Input() min = 0;
+  @Input() max = 7;
+  @Input() step = 1;
+  @Input() readonly = false;
   @Input() set externalValue(value: number) {
     this.value = value || 0;
   }
 
-  value: number = 0;
-  disabled: boolean = false;
+  value = 0;
+  disabled = false;
 
   private onChange: (value: number) => void = () => { };
   private onTouched: () => void = () => { };

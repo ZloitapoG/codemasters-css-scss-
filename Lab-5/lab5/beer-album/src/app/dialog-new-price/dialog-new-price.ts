@@ -1,4 +1,4 @@
-import { Component, inject, Inject } from '@angular/core';
+import { Component, inject} from '@angular/core';
 import { MatButton } from '@angular/material/button';
 import { MatFormField } from '@angular/material/input';
 import { MatLabel } from '@angular/material/input';
@@ -17,14 +17,13 @@ import { INewPrice } from '../types';
   styleUrl: './dialog-new-price.scss',
 })
 export class DialogNewPrice {
-  public newPrice: FormControl<number> = new FormControl(0, { nonNullable: true, validators: [Validators.required, Validators.minLength(2)] });
+  public newPrice = new FormControl<number>(0, { nonNullable: true, validators: [Validators.required, Validators.minLength(2)] });
   private _additionPrice = inject(AdditionService)
   private _snackBar = inject(MatSnackBar);
   durationInSeconds = 5;
-  constructor(
-    @Inject(MAT_DIALOG_DATA) public data: { beerId: number },
-    private dialogRef: MatDialogRef<DialogNewPrice>
-  ) { }
+  public data:{ beerId: number } = inject(MAT_DIALOG_DATA);
+  private dialogRef = inject(MatDialogRef<DialogNewPrice>);
+
   public addNewPrice() {
     if (this.newPrice.valid) {
       const data: INewPrice = {
